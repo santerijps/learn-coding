@@ -1,4 +1,5 @@
 import type { Messages } from './fi'
+import { landingEn } from './landing/en'
 
 /** English UI strings. */
 const plural = (n: number, one: string, many: string) => (n === 1 ? one : many)
@@ -147,6 +148,9 @@ export const en: Messages = {
   // Theme
   themeName: { auto: 'Automatic', light: 'Light', dark: 'Dark' },
   themeSwitch: (current, next) => `Theme: ${current}. Switch to ${next}.`,
+
+  // Landing page (#/welcome)
+  landing: landingEn,
 
   // Language
   languageLabel: 'Language',

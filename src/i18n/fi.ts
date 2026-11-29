@@ -1,3 +1,5 @@
+import { landingFi } from './landing/fi'
+
 /**
  * Finnish UI strings. Every language file has this shape (`Messages`); register new ones in ./index.ts.
  * Keep values plain strings (no `as const`) so other languages can use different text.
@@ -149,6 +151,9 @@ export const fi = {
   // Theme
   themeName: { auto: 'Automaattinen', light: 'Vaalea', dark: 'Tumma' },
   themeSwitch: (current: string, next: string) => `Teema: ${current}. Vaihda teemaan ${next}.`,
+
+  // Landing page (#/welcome)
+  landing: landingFi,
 
   // Language
   languageLabel: 'Kieli',
