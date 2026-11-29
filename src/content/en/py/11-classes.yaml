@@ -87,17 +87,17 @@ cards:
   - id: py-class-init
     prompt: Create a class `Person` whose `__init__` stores the parameter `name` in the attribute `name`.
     check: test
-    tests:
-      - 'Person("Ada").name == "Ada"'
+    examples:
+      - { code: 'Person("Ada").name', result: '"Ada"' }
     solution: |
       class Person:
           def __init__(self, name):
               self.name = name
   - id: py-class-method
-    prompt: 'Create a class `Person` that takes a `name` and whose method `greet()` returns the string `"Hi, I''m <name>"`.'
+    prompt: 'Create a class `Person` that takes a `name`, and whose method `greet()` returns a string like `"Hi, I''m Ada"`.'
     check: test
-    tests:
-      - 'Person("Ada").greet() == "Hi, I''m Ada"'
+    examples:
+      - { code: 'Person("Ada").greet()', result: '"Hi, I''m Ada"' }
     solution: |
       class Person:
           def __init__(self, name):
@@ -112,16 +112,26 @@ cards:
       class Car:
           def __init__(self, make):
               self.make = make
+    examples:
+      - { code: 'car.make', result: '"Volvo"' }
     tests:
-      - 'isinstance(car, Car) and car.make == "Volvo"'
+      - 'isinstance(car, Car)'
     solution: |
       car = Car("Volvo")
   - id: py-class-state
     prompt: Create a class `Counter` whose attribute `value` starts at zero and whose method `increment()` increases it by one.
+    steps:
+      - 'In `__init__`, set `self.value` to `0`.'
+      - 'Add a method `increment(self)` that adds one to `self.value`.'
     check: test
-    tests:
-      - 'Counter().value == 0'
-      - '(lambda c: (c.increment(), c.increment(), c.value)[-1])(Counter()) == 2'
+    examples:
+      - { code: 'Counter().value', result: '0' }
+      - code: |
+          c = Counter()
+          c.increment()
+          c.increment()
+          c.value
+        result: '2'
     solution: |
       class Counter:
           def __init__(self):
@@ -132,17 +142,26 @@ cards:
   - id: py-class-default
     prompt: Create a class `Account` whose `__init__` takes a parameter `balance` (default `0`) and stores it in the attribute `balance`.
     check: test
-    tests:
-      - 'Account().balance == 0 and Account(50).balance == 50'
+    examples:
+      - { code: 'Account().balance', result: '0' }
+      - { code: 'Account(50).balance', result: '50' }
     solution: |
       class Account:
           def __init__(self, balance=0):
               self.balance = balance
   - id: py-class-method-param
     prompt: Create a class `Account` whose `balance` starts at zero and whose method `deposit(amount)` increases the balance.
+    steps:
+      - 'In `__init__`, set `self.balance` to `0`.'
+      - 'Add a method `deposit(self, amount)` that adds `amount` to `self.balance`.'
     check: test
-    tests:
-      - '(lambda a: (a.deposit(20), a.deposit(5), a.balance)[-1])(Account()) == 25'
+    examples:
+      - code: |
+          a = Account()
+          a.deposit(20)
+          a.deposit(5)
+          a.balance
+        result: '25'
     solution: |
       class Account:
           def __init__(self):
@@ -152,6 +171,9 @@ cards:
               self.balance += amount
   - id: py-inherit
     prompt: 'Create a class `Cat` that inherits from the existing class `Animal` and whose method `speak()` returns `"Meow"`.'
+    steps:
+      - 'Write `class Cat(Animal):`.'
+      - 'Inside it, add a method `speak(self)` that returns `"Meow"`.'
     check: test
     setup: |
       class Animal:
@@ -160,22 +182,32 @@ cards:
 
           def speak(self):
               return "..."
+    examples:
+      - { code: 'Cat("Tom").speak()', result: '"Meow"' }
+      - { code: 'Cat("Tom").name', result: '"Tom"' }
     tests:
       - 'isinstance(Cat("Tom"), Animal)'
-      - 'Cat("Tom").speak() == "Meow" and Cat("Tom").name == "Tom"'
     solution: |
       class Cat(Animal):
           def speak(self):
               return "Meow"
   - id: py-super
     prompt: Create a class `Student` that inherits from the existing class `Person`. Its `__init__` takes `name` and `school`, passes the name to the parent class with `super()` and stores the school.
+    steps:
+      - 'Write `class Student(Person):`.'
+      - 'Give it `def __init__(self, name, school):`.'
+      - - 'First call `super().__init__(name)`, so `Person` stores the name.'
+        - 'Then set `self.school` to `school`.'
     check: test
     setup: |
       class Person:
           def __init__(self, name):
               self.name = name
+    examples:
+      - { code: 'Student("Ada", "MIT").name', result: '"Ada"' }
+      - { code: 'Student("Ada", "MIT").school', result: '"MIT"' }
     tests:
-      - '(lambda s: isinstance(s, Person) and s.name == "Ada" and s.school == "MIT")(Student("Ada", "MIT"))'
+      - 'isinstance(Student("Ada", "MIT"), Person)'
     solution: |
       class Student(Person):
           def __init__(self, name, school):
@@ -183,9 +215,12 @@ cards:
               self.school = school
   - id: py-str-method
     prompt: Write a class `Point` whose `__init__` takes `x` and `y`, with a `__str__` method that returns a string like `(1, 2)`.
+    steps:
+      - 'In `__init__`, store `x` in `self.x` and `y` in `self.y`.'
+      - 'Add a method `__str__(self)` that returns `f"({self.x}, {self.y})"`.'
     check: test
-    tests:
-      - 'str(Point(1, 2)) == "(1, 2)"'
+    examples:
+      - { code: 'str(Point(1, 2))', result: '"(1, 2)"' }
     solution: |
       class Point:
           def __init__(self, x, y):
@@ -205,16 +240,30 @@ cards:
           pass
 
       pet = Dog()
-    tests:
-      - 'is_animal is True'
+    examples:
+      - { code: 'is_animal', result: 'True' }
     solution: |
       is_animal = isinstance(pet, Animal)
   - id: py-class-cart
-    prompt: 'Create a class `Cart` whose attribute `items` starts as an empty list. Its method `add(name, price)` adds a dictionary `{"name": name, "price": price}` to `items`, and its method `total()` returns the sum of the prices.'
+    prompt: 'Create a class `Cart` that stores items in a list and can add up their prices.'
+    steps:
+      - 'In `__init__`, set `self.items` to an empty list.'
+      - 'Add a method `add(self, name, price)` that appends `{"name": name, "price": price}` to `self.items`.'
+      - 'Add a method `total(self)` that returns the sum of the prices in `self.items`.'
     check: test
-    tests:
-      - '(lambda c: (c.add("tea", 3), c.add("cake", 5), c.total() == 8 and len(c.items) == 2 and c.items[0]["name"] == "tea")[-1])(Cart())'
-      - 'Cart().total() == 0'
+    examples:
+      - { code: 'Cart().total()', result: '0' }
+      - code: |
+          c = Cart()
+          c.add("tea", 3)
+          c.add("cake", 5)
+          c.total()
+        result: '8'
+      - code: |
+          c = Cart()
+          c.add("tea", 3)
+          c.items
+        result: '[{"name": "tea", "price": 3}]'
     solution: |
       class Cart:
           def __init__(self):
@@ -227,10 +276,21 @@ cards:
               return sum([item["price"] for item in self.items])
   - id: py-class-withdraw
     prompt: 'Create a class `Account` whose `__init__` takes `balance` and whose method `withdraw(amount)` raises `ValueError("Insufficient funds")` if the amount is more than the balance, and otherwise subtracts it.'
+    steps:
+      - 'In `__init__`, set `self.balance` to `balance`.'
+      - 'Add a method `withdraw(self, amount)`:'
+      - - 'If `amount` is greater than `self.balance`, raise `ValueError("Insufficient funds")`.'
+        - 'Otherwise, subtract `amount` from `self.balance`.'
     check: test
+    examples:
+      - code: |
+          a = Account(50)
+          a.withdraw(20)
+          a.balance
+        result: '30'
+      - { code: 'Account(10).withdraw(20)', throws: 'Insufficient funds' }
     tests:
-      - '(lambda a: (a.withdraw(20), a.balance)[-1])(Account(50)) == 30'
-      - '__raises(lambda: Account(10).withdraw(20), ValueError, "Insufficient funds")'
+      - '__raises(lambda: Account(10).withdraw(20), ValueError)'
     solution: |
       class Account:
           def __init__(self, balance):
@@ -241,10 +301,29 @@ cards:
                   raise ValueError("Insufficient funds")
               self.balance -= amount
   - id: py-class-todo
-    prompt: 'Create a class `TodoList` with a list `todos`. Its method `add(text)` adds `{"text": text, "done": False}`, `complete(index)` marks the todo at that index done, and `remaining()` returns how many todos are not done.'
+    prompt: 'Create a class `TodoList` that keeps a list of todos, can mark them done and tells how many are left.'
+    steps:
+      - 'In `__init__`, set `self.todos` to an empty list.'
+      - 'Add a method `add(self, text)` that appends `{"text": text, "done": False}` to `self.todos`.'
+      - 'Add a method `complete(self, index)` that sets `"done"` to `True` on the todo at that index.'
+      - 'Add a method `remaining(self)` that returns how many todos have `"done"` set to `False`.'
     check: test
-    tests:
-      - '(lambda t: (t.add("shop"), t.add("cook"), t.add("eat"), t.complete(1), t.remaining() == 2 and t.todos[1]["done"] and t.todos[0]["text"] == "shop")[-1])(TodoList())'
+    examples:
+      - code: |
+          t = TodoList()
+          t.add("shop")
+          t.add("cook")
+          t.add("eat")
+          t.complete(1)
+          t.remaining()
+        result: '2'
+      - code: |
+          t = TodoList()
+          t.add("shop")
+          t.add("cook")
+          t.complete(1)
+          t.todos
+        result: '[{"text": "shop", "done": False}, {"text": "cook", "done": True}]'
     solution: |
       class TodoList:
           def __init__(self):
@@ -258,3 +337,109 @@ cards:
 
           def remaining(self):
               return len([todo for todo in self.todos if not todo["done"]])
+bonus:
+  - id: py-bonus-class-dog
+    prompt: Create a class `Dog` whose `__init__` stores the parameters `name` and `breed` in attributes of the same name.
+    check: test
+    examples:
+      - { code: 'Dog("Rex", "beagle").name', result: '"Rex"' }
+      - { code: 'Dog("Rex", "beagle").breed', result: '"beagle"' }
+    solution: |
+      class Dog:
+          def __init__(self, name, breed):
+              self.name = name
+              self.breed = breed
+  - id: py-bonus-class-rectangle-area
+    prompt: Create a class `Rectangle` whose `__init__` takes `width` and `height`, and whose method `area()` returns their product.
+    steps:
+      - 'In `__init__`, store `width` and `height` in `self.width` and `self.height`.'
+      - 'Add a method `area(self)` that returns `self.width * self.height`.'
+    check: test
+    examples:
+      - { code: 'Rectangle(3, 4).area()', result: '12' }
+      - { code: 'Rectangle(5, 5).area()', result: '25' }
+    solution: |
+      class Rectangle:
+          def __init__(self, width, height):
+              self.width = width
+              self.height = height
+
+          def area(self):
+              return self.width * self.height
+  - id: py-bonus-class-light-toggle
+    prompt: Create a class `Light` whose attribute `on` starts as `False`, and whose method `toggle()` switches it between `True` and `False`.
+    steps:
+      - 'In `__init__`, set `self.on` to `False`.'
+      - 'Add a method `toggle(self)` that sets `self.on` to `not self.on`.'
+    check: test
+    examples:
+      - { code: 'Light().on', result: 'False' }
+      - code: |
+          light = Light()
+          light.toggle()
+          light.on
+        result: 'True'
+      - code: |
+          light = Light()
+          light.toggle()
+          light.toggle()
+          light.on
+        result: 'False'
+    solution: |
+      class Light:
+          def __init__(self):
+              self.on = False
+
+          def toggle(self):
+              self.on = not self.on
+  - id: py-bonus-class-bird
+    prompt: Create a class `Bird` that inherits from the existing class `Animal` and whose method `speak()` returns `"Tweet"`.
+    steps:
+      - 'Write `class Bird(Animal):`.'
+      - 'Inside it, add a method `speak(self)` that returns `"Tweet"`.'
+    check: test
+    setup: |
+      class Animal:
+          def __init__(self, name):
+              self.name = name
+
+          def speak(self):
+              return "..."
+    examples:
+      - { code: 'Bird("Tweety").speak()', result: '"Tweet"' }
+      - { code: 'Bird("Tweety").name', result: '"Tweety"' }
+    tests:
+      - 'isinstance(Bird("Tweety"), Animal)'
+    solution: |
+      class Bird(Animal):
+          def speak(self):
+              return "Tweet"
+  - id: py-bonus-class-scoreboard
+    prompt: 'Create a class `Scoreboard` that keeps a list of scores: `add(score)` adds one, and `best()` returns the highest score (or `0` when there are none).'
+    steps:
+      - 'In `__init__`, set `self.scores` to an empty list.'
+      - 'Add a method `add(self, score)` that appends `score` to `self.scores`.'
+      - 'Add a method `best(self)`:'
+      - ['If `len(self.scores)` is `0`, return `0`.', 'Otherwise, return `max(self.scores)`.']
+    check: test
+    examples:
+      - { code: 'Scoreboard().best()', result: '0' }
+      - code: |
+          board = Scoreboard()
+          board.add(7)
+          board.add(12)
+          board.add(9)
+          board.best()
+        result: '12'
+    solution: |
+      class Scoreboard:
+          def __init__(self):
+              self.scores = []
+
+          def add(self, score):
+              self.scores.append(score)
+
+          def best(self):
+              if len(self.scores) == 0:
+                  return 0
+              return max(self.scores)

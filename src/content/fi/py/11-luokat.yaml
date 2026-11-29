@@ -87,17 +87,17 @@ cards:
   - id: py-class-init
     prompt: Luo luokka `Henkilo`, jonka `__init__` tallentaa parametrin `nimi` ominaisuuteen `nimi`.
     check: test
-    tests:
-      - 'Henkilo("Ada").nimi == "Ada"'
+    examples:
+      - { code: 'Henkilo("Ada").nimi', result: '"Ada"' }
     solution: |
       class Henkilo:
           def __init__(self, nimi):
               self.nimi = nimi
   - id: py-class-method
-    prompt: 'Luo luokka `Henkilo`, joka saa parametrin `nimi` ja jonka metodi `tervehdi()` palauttaa merkkijonon `"Hei, olen <nimi>"`.'
+    prompt: 'Luo luokka `Henkilo`, joka saa parametrin `nimi` ja jonka metodi `tervehdi()` palauttaa merkkijonon kuten `"Hei, olen Ada"`.'
     check: test
-    tests:
-      - 'Henkilo("Ada").tervehdi() == "Hei, olen Ada"'
+    examples:
+      - { code: 'Henkilo("Ada").tervehdi()', result: '"Hei, olen Ada"' }
     solution: |
       class Henkilo:
           def __init__(self, nimi):
@@ -112,16 +112,26 @@ cards:
       class Auto:
           def __init__(self, merkki):
               self.merkki = merkki
+    examples:
+      - { code: 'auto.merkki', result: '"Volvo"' }
     tests:
-      - 'isinstance(auto, Auto) and auto.merkki == "Volvo"'
+      - 'isinstance(auto, Auto)'
     solution: |
       auto = Auto("Volvo")
   - id: py-class-state
     prompt: Luo luokka `Laskuri`, jonka ominaisuus `arvo` alkaa nollasta ja jonka metodi `kasvata()` kasvattaa arvoa yhdellä.
+    steps:
+      - 'Aseta `__init__`-metodissa `self.arvo`-ominaisuuden arvoksi `0`.'
+      - 'Lisää metodi `kasvata(self)`, joka kasvattaa `self.arvo`-ominaisuutta yhdellä.'
     check: test
-    tests:
-      - 'Laskuri().arvo == 0'
-      - '(lambda l: (l.kasvata(), l.kasvata(), l.arvo)[-1])(Laskuri()) == 2'
+    examples:
+      - { code: 'Laskuri().arvo', result: '0' }
+      - code: |
+          l = Laskuri()
+          l.kasvata()
+          l.kasvata()
+          l.arvo
+        result: '2'
     solution: |
       class Laskuri:
           def __init__(self):
@@ -132,17 +142,26 @@ cards:
   - id: py-class-default
     prompt: Luo luokka `Tili`, jonka `__init__` ottaa parametrin `saldo` (oletusarvo `0`) ja tallentaa sen ominaisuuteen `saldo`.
     check: test
-    tests:
-      - 'Tili().saldo == 0 and Tili(50).saldo == 50'
+    examples:
+      - { code: 'Tili().saldo', result: '0' }
+      - { code: 'Tili(50).saldo', result: '50' }
     solution: |
       class Tili:
           def __init__(self, saldo=0):
               self.saldo = saldo
   - id: py-class-method-param
     prompt: Luo luokka `Tili`, jonka `saldo` alkaa nollasta ja jonka metodi `talleta(summa)` kasvattaa saldoa.
+    steps:
+      - 'Aseta `__init__`-metodissa `self.saldo`-ominaisuuden arvoksi `0`.'
+      - 'Lisää metodi `talleta(self, summa)`, joka lisää `summa`-arvon `self.saldo`-ominaisuuteen.'
     check: test
-    tests:
-      - '(lambda t: (t.talleta(20), t.talleta(5), t.saldo)[-1])(Tili()) == 25'
+    examples:
+      - code: |
+          t = Tili()
+          t.talleta(20)
+          t.talleta(5)
+          t.saldo
+        result: '25'
     solution: |
       class Tili:
           def __init__(self):
@@ -152,6 +171,9 @@ cards:
               self.saldo += summa
   - id: py-inherit
     prompt: 'Luo luokka `Kissa`, joka perii valmiin luokan `Elain` ja jonka metodi `aantele()` palauttaa `"Miau"`.'
+    steps:
+      - 'Kirjoita `class Kissa(Elain):`.'
+      - 'Lisää sen sisään metodi `aantele(self)`, joka palauttaa `"Miau"`.'
     check: test
     setup: |
       class Elain:
@@ -160,32 +182,45 @@ cards:
 
           def aantele(self):
               return "..."
+    examples:
+      - { code: 'Kissa("Mirri").aantele()', result: '"Miau"' }
+      - { code: 'Kissa("Mirri").nimi', result: '"Mirri"' }
     tests:
       - 'isinstance(Kissa("Mirri"), Elain)'
-      - 'Kissa("Mirri").aantele() == "Miau" and Kissa("Mirri").nimi == "Mirri"'
     solution: |
       class Kissa(Elain):
           def aantele(self):
               return "Miau"
   - id: py-super
     prompt: Luo luokka `Opiskelija`, joka perii valmiin luokan `Henkilo`. Sen `__init__` ottaa parametrit `nimi` ja `koulu`, välittää nimen yliluokalle `super()`-kutsulla ja tallentaa koulun.
+    steps:
+      - 'Kirjoita `class Opiskelija(Henkilo):`.'
+      - 'Anna sille `def __init__(self, nimi, koulu):`.'
+      - - 'Kutsu ensin `super().__init__(nimi)`, jolloin `Henkilo` tallentaa nimen.'
+        - 'Aseta sitten `self.koulu`-ominaisuuden arvoksi `koulu`.'
     check: test
     setup: |
       class Henkilo:
           def __init__(self, nimi):
               self.nimi = nimi
+    examples:
+      - { code: 'Opiskelija("Ada", "Aalto").nimi', result: '"Ada"' }
+      - { code: 'Opiskelija("Ada", "Aalto").koulu', result: '"Aalto"' }
     tests:
-      - '(lambda o: isinstance(o, Henkilo) and o.nimi == "Ada" and o.koulu == "Aalto")(Opiskelija("Ada", "Aalto"))'
+      - 'isinstance(Opiskelija("Ada", "Aalto"), Henkilo)'
     solution: |
       class Opiskelija(Henkilo):
           def __init__(self, nimi, koulu):
               super().__init__(nimi)
               self.koulu = koulu
   - id: py-str-method
-    prompt: Lisää luokkaan `Piste` metodi `__str__`, joka palauttaa merkkijonon muodossa `(1, 2)`. Kirjoita koko luokka, jonka `__init__` ottaa `x`:n ja `y`:n.
+    prompt: 'Kirjoita luokka `Piste`, jonka `__init__` ottaa `x`:n ja `y`:n, ja jonka metodi `__str__` palauttaa merkkijonon muodossa `(1, 2)`.'
+    steps:
+      - 'Tallenna `__init__`-metodissa `x` ominaisuuteen `self.x` ja `y` ominaisuuteen `self.y`.'
+      - 'Lisää metodi `__str__(self)`, joka palauttaa `f"({self.x}, {self.y})"`.'
     check: test
-    tests:
-      - 'str(Piste(1, 2)) == "(1, 2)"'
+    examples:
+      - { code: 'str(Piste(1, 2))', result: '"(1, 2)"' }
     solution: |
       class Piste:
           def __init__(self, x, y):
@@ -205,16 +240,30 @@ cards:
           pass
 
       lemmikki = Koira()
-    tests:
-      - 'on_elain is True'
+    examples:
+      - { code: 'on_elain', result: 'True' }
     solution: |
       on_elain = isinstance(lemmikki, Elain)
   - id: py-class-cart
-    prompt: 'Luo luokka `Ostoskori`, jonka attribuutti `tuotteet` on aluksi tyhjä lista. Sen metodi `lisaa(nimi, hinta)` lisää `tuotteet`-listaan sanakirjan `{"nimi": nimi, "hinta": hinta}`, ja metodi `summa()` palauttaa hintojen summan.'
+    prompt: 'Luo luokka `Ostoskori`, joka tallentaa tuotteet listaan ja osaa laskea niiden hinnat yhteen.'
+    steps:
+      - 'Aseta `__init__`-metodissa `self.tuotteet`-ominaisuuden arvoksi tyhjä lista.'
+      - 'Lisää metodi `lisaa(self, nimi, hinta)`, joka lisää sanakirjan `{"nimi": nimi, "hinta": hinta}` listaan `self.tuotteet`.'
+      - 'Lisää metodi `summa(self)`, joka palauttaa `self.tuotteet`-listan hintojen summan.'
     check: test
-    tests:
-      - '(lambda k: (k.lisaa("tee", 3), k.lisaa("kakku", 5), k.summa() == 8 and len(k.tuotteet) == 2 and k.tuotteet[0]["nimi"] == "tee")[-1])(Ostoskori())'
-      - 'Ostoskori().summa() == 0'
+    examples:
+      - { code: 'Ostoskori().summa()', result: '0' }
+      - code: |
+          k = Ostoskori()
+          k.lisaa("tee", 3)
+          k.lisaa("kakku", 5)
+          k.summa()
+        result: '8'
+      - code: |
+          k = Ostoskori()
+          k.lisaa("tee", 3)
+          k.tuotteet
+        result: '[{"nimi": "tee", "hinta": 3}]'
     solution: |
       class Ostoskori:
           def __init__(self):
@@ -227,10 +276,21 @@ cards:
               return sum([tuote["hinta"] for tuote in self.tuotteet])
   - id: py-class-withdraw
     prompt: 'Luo luokka `Tili`, jonka `__init__` saa parametrin `saldo` ja jonka metodi `nosta(summa)` heittää virheen `ValueError("Saldo ei riitä")`, jos summa on saldoa suurempi, ja muuten vähentää sen.'
+    steps:
+      - 'Aseta `__init__`-metodissa `self.saldo`-ominaisuuden arvoksi `saldo`.'
+      - 'Lisää metodi `nosta(self, summa)`:'
+      - - 'Jos `summa` on suurempi kuin `self.saldo`, heitä `ValueError("Saldo ei riitä")`.'
+        - 'Muuten vähennä `summa` `self.saldo`-ominaisuudesta.'
     check: test
+    examples:
+      - code: |
+          t = Tili(50)
+          t.nosta(20)
+          t.saldo
+        result: '30'
+      - { code: 'Tili(10).nosta(20)', throws: 'Saldo ei riitä' }
     tests:
-      - '(lambda t: (t.nosta(20), t.saldo)[-1])(Tili(50)) == 30'
-      - '__raises(lambda: Tili(10).nosta(20), ValueError, "Saldo ei riitä")'
+      - '__raises(lambda: Tili(10).nosta(20), ValueError)'
     solution: |
       class Tili:
           def __init__(self, saldo):
@@ -241,10 +301,29 @@ cards:
                   raise ValueError("Saldo ei riitä")
               self.saldo -= summa
   - id: py-class-todo
-    prompt: 'Luo luokka `Tehtavalista`, jolla on lista `tehtavat`. Sen metodi `lisaa(teksti)` lisää sanakirjan `{"teksti": teksti, "tehty": False}`, `merkitse(indeksi)` merkitsee sen kohdan tehtävän tehdyksi ja `jaljella()` palauttaa, montako tehtävää on tekemättä.'
+    prompt: 'Luo luokka `Tehtavalista`, joka pitää listaa tehtävistä, osaa merkitä ne tehdyiksi ja kertoo, montako on jäljellä.'
+    steps:
+      - 'Aseta `__init__`-metodissa `self.tehtavat`-ominaisuuden arvoksi tyhjä lista.'
+      - 'Lisää metodi `lisaa(self, teksti)`, joka lisää sanakirjan `{"teksti": teksti, "tehty": False}` listaan `self.tehtavat`.'
+      - 'Lisää metodi `merkitse(self, indeksi)`, joka asettaa kyseisen indeksin tehtävän `"tehty"`-arvoksi `True`.'
+      - 'Lisää metodi `jaljella(self)`, joka palauttaa, monenko tehtävän `"tehty"` on `False`.'
     check: test
-    tests:
-      - '(lambda l: (l.lisaa("kauppa"), l.lisaa("kokkaa"), l.lisaa("syö"), l.merkitse(1), l.jaljella() == 2 and l.tehtavat[1]["tehty"] and l.tehtavat[0]["teksti"] == "kauppa")[-1])(Tehtavalista())'
+    examples:
+      - code: |
+          l = Tehtavalista()
+          l.lisaa("kauppa")
+          l.lisaa("kokkaa")
+          l.lisaa("syö")
+          l.merkitse(1)
+          l.jaljella()
+        result: '2'
+      - code: |
+          l = Tehtavalista()
+          l.lisaa("kauppa")
+          l.lisaa("kokkaa")
+          l.merkitse(1)
+          l.tehtavat
+        result: '[{"teksti": "kauppa", "tehty": False}, {"teksti": "kokkaa", "tehty": True}]'
     solution: |
       class Tehtavalista:
           def __init__(self):
@@ -258,3 +337,109 @@ cards:
 
           def jaljella(self):
               return len([t for t in self.tehtavat if not t["tehty"]])
+bonus:
+  - id: py-bonus-class-dog
+    prompt: Luo luokka `Koira`, jonka `__init__` tallentaa parametrit `nimi` ja `rotu` samannimisiin ominaisuuksiin.
+    check: test
+    examples:
+      - { code: 'Koira("Rekku", "beagle").nimi', result: '"Rekku"' }
+      - { code: 'Koira("Rekku", "beagle").rotu', result: '"beagle"' }
+    solution: |
+      class Koira:
+          def __init__(self, nimi, rotu):
+              self.nimi = nimi
+              self.rotu = rotu
+  - id: py-bonus-class-rectangle-area
+    prompt: Luo luokka `Suorakulmio`, jonka `__init__` ottaa parametrit `leveys` ja `korkeus` ja jonka metodi `ala()` palauttaa niiden tulon.
+    steps:
+      - 'Tallenna `__init__`-metodissa `leveys` ja `korkeus` ominaisuuksiin `self.leveys` ja `self.korkeus`.'
+      - 'Lisää metodi `ala(self)`, joka palauttaa `self.leveys * self.korkeus`.'
+    check: test
+    examples:
+      - { code: 'Suorakulmio(3, 4).ala()', result: '12' }
+      - { code: 'Suorakulmio(5, 5).ala()', result: '25' }
+    solution: |
+      class Suorakulmio:
+          def __init__(self, leveys, korkeus):
+              self.leveys = leveys
+              self.korkeus = korkeus
+
+          def ala(self):
+              return self.leveys * self.korkeus
+  - id: py-bonus-class-light-toggle
+    prompt: Luo luokka `Valo`, jonka ominaisuus `paalla` on aluksi `False` ja jonka metodi `vaihda()` vaihtaa sen arvoa `True`:n ja `False`:n välillä.
+    steps:
+      - 'Aseta `__init__`-metodissa `self.paalla`-ominaisuuden arvoksi `False`.'
+      - 'Lisää metodi `vaihda(self)`, joka asettaa `self.paalla`-ominaisuuden arvoksi `not self.paalla`.'
+    check: test
+    examples:
+      - { code: 'Valo().paalla', result: 'False' }
+      - code: |
+          valo = Valo()
+          valo.vaihda()
+          valo.paalla
+        result: 'True'
+      - code: |
+          valo = Valo()
+          valo.vaihda()
+          valo.vaihda()
+          valo.paalla
+        result: 'False'
+    solution: |
+      class Valo:
+          def __init__(self):
+              self.paalla = False
+
+          def vaihda(self):
+              self.paalla = not self.paalla
+  - id: py-bonus-class-bird
+    prompt: Luo luokka `Lintu`, joka perii valmiin luokan `Elain` ja jonka metodi `aantele()` palauttaa `"Tsirp"`.
+    steps:
+      - 'Kirjoita `class Lintu(Elain):`.'
+      - 'Lisää sen sisään metodi `aantele(self)`, joka palauttaa `"Tsirp"`.'
+    check: test
+    setup: |
+      class Elain:
+          def __init__(self, nimi):
+              self.nimi = nimi
+
+          def aantele(self):
+              return "..."
+    examples:
+      - { code: 'Lintu("Tipi").aantele()', result: '"Tsirp"' }
+      - { code: 'Lintu("Tipi").nimi', result: '"Tipi"' }
+    tests:
+      - 'isinstance(Lintu("Tipi"), Elain)'
+    solution: |
+      class Lintu(Elain):
+          def aantele(self):
+              return "Tsirp"
+  - id: py-bonus-class-scoreboard
+    prompt: 'Luo luokka `Tulostaulu`, joka pitää listaa tuloksista: `lisaa(tulos)` lisää yhden, ja `paras()` palauttaa suurimman tuloksen (tai `0`, jos tuloksia ei ole).'
+    steps:
+      - 'Aseta `__init__`-metodissa `self.tulokset`-ominaisuuden arvoksi tyhjä lista.'
+      - 'Lisää metodi `lisaa(self, tulos)`, joka lisää `tulos`-arvon listaan `self.tulokset`.'
+      - 'Lisää metodi `paras(self)`:'
+      - ['Jos `len(self.tulokset)` on `0`, palauta `0`.', 'Muuten palauta `max(self.tulokset)`.']
+    check: test
+    examples:
+      - { code: 'Tulostaulu().paras()', result: '0' }
+      - code: |
+          taulu = Tulostaulu()
+          taulu.lisaa(7)
+          taulu.lisaa(12)
+          taulu.lisaa(9)
+          taulu.paras()
+        result: '12'
+    solution: |
+      class Tulostaulu:
+          def __init__(self):
+              self.tulokset = []
+
+          def lisaa(self, tulos):
+              self.tulokset.append(tulos)
+
+          def paras(self):
+              if len(self.tulokset) == 0:
+                  return 0
+              return max(self.tulokset)

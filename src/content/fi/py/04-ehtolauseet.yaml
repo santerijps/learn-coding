@@ -75,21 +75,26 @@ exercises:
 cards:
   - id: py-if-simple
     prompt: Tulosta `Pakkasta`, jos `lampotila` on alle nollan.
+    steps:
+      - 'Jos `lampotila` on pienempi kuin `0`, tulosta `"Pakkasta"`.'
     check: test
     setup: |
       lampotila = -5
-    tests:
-      - '__logs == ["Pakkasta"]'
+    output: |
+      Pakkasta
     solution: |
       if lampotila < 0:
           print("Pakkasta")
   - id: py-if-else
     prompt: Tulosta `Parillinen` tai `Pariton` sen mukaan, onko `luku` parillinen.
+    steps:
+      - 'Jos `luku % 2` on yhtä kuin `0`, tulosta `"Parillinen"`.'
+      - 'Muuten (`else`) tulosta `"Pariton"`.'
     check: test
     setup: |
       luku = 7
-    tests:
-      - '__logs == ["Pariton"]'
+    output: |
+      Pariton
     solution: |
       if luku % 2 == 0:
           print("Parillinen")
@@ -97,11 +102,15 @@ cards:
           print("Pariton")
   - id: py-elif
     prompt: 'Aseta muuttujaan `arvosana` arvo `"A"`, jos `pisteet` ≥ 90, `"B"`, jos `pisteet` ≥ 70, ja muuten `"C"`.'
+    steps:
+      - 'Jos `pisteet` on vähintään `90`, aseta `arvosana`-muuttujan arvoksi `"A"`.'
+      - 'Muuten, jos (`elif`) `pisteet` on vähintään `70`, aseta arvoksi `"B"`.'
+      - 'Muuten (`else`) aseta arvoksi `"C"`.'
     check: test
     setup: |
       pisteet = 75
-    tests:
-      - 'arvosana == "B"'
+    examples:
+      - { code: 'arvosana', result: '"B"' }
     solution: |
       if pisteet >= 90:
           arvosana = "A"
@@ -115,8 +124,8 @@ cards:
     setup: |
       ika = 20
       on_lippu = True
-    tests:
-      - 'paasee_sisaan is True'
+    examples:
+      - { code: 'paasee_sisaan', result: 'True' }
     solution: |
       paasee_sisaan = ika >= 18 and on_lippu
   - id: py-or
@@ -125,8 +134,8 @@ cards:
     setup: |
       on_lauantai = False
       on_sunnuntai = True
-    tests:
-      - 'vapaapaiva is True'
+    examples:
+      - { code: 'vapaapaiva', result: 'True' }
     solution: |
       vapaapaiva = on_lauantai or on_sunnuntai
   - id: py-not
@@ -134,8 +143,8 @@ cards:
     check: test
     setup: |
       sataa = False
-    tests:
-      - 'ei_sada is True'
+    examples:
+      - { code: 'ei_sada', result: 'True' }
     solution: |
       ei_sada = not sataa
   - id: py-chained-comparison
@@ -143,38 +152,49 @@ cards:
     check: test
     setup: |
       luku = 10
-    tests:
-      - 'on_valilla is True'
+    examples:
+      - { code: 'on_valilla', result: 'True' }
     solution: |
       on_valilla = 1 <= luku <= 10
   - id: py-conditional-expression
     prompt: 'Luo muuttuja `tila` ehtolausekkeella: `"auki"`, jos `on_auki` on tosi, muuten `"kiinni"`.'
+    steps:
+      - 'Kirjoita ensin arvo, kun ehto on tosi: `"auki"`.'
+      - 'Sitten `if on_auki`.'
+      - 'Sitten `else` ja arvo, kun ehto on epätosi: `"kiinni"`.'
     check: test
     setup: |
       on_auki = False
-    tests:
-      - 'tila == "kiinni"'
+    examples:
+      - { code: 'tila', result: '"kiinni"' }
     solution: |
       tila = "auki" if on_auki else "kiinni"
   - id: py-truthy
     prompt: Tulosta `Tervetuloa`, jos `kayttaja` ei ole tyhjä merkkijono, ja muuten `Kirjaudu sisään`.
+    steps:
+      - 'Jos `kayttaja` on truthy (ei tyhjä merkkijono), tulosta `"Tervetuloa"`.'
+      - 'Muuten tulosta `"Kirjaudu sisään"`.'
     check: test
     setup: |
       kayttaja = ""
-    tests:
-      - '__logs == ["Kirjaudu sisään"]'
+    output: |
+      Kirjaudu sisään
     solution: |
       if kayttaja:
           print("Tervetuloa")
       else:
           print("Kirjaudu sisään")
   - id: py-sign
-    prompt: 'Aseta muuttujaan `merkki` arvo `"positiivinen"`, `"negatiivinen"` tai `"nolla"` luvun `luku` mukaan.'
+    prompt: 'Aseta muuttujaan `merkki` arvo `"positiivinen"`, `"negatiivinen"` tai `"nolla"` sen mukaan, onko `luku` nollaa suurempi, pienempi vai yhtä suuri.'
+    steps:
+      - 'Jos `luku` on suurempi kuin `0`, aseta `merkki`-muuttujan arvoksi `"positiivinen"`.'
+      - 'Muuten, jos `luku` on pienempi kuin `0`, aseta arvoksi `"negatiivinen"`.'
+      - 'Muuten aseta arvoksi `"nolla"`.'
     check: test
     setup: |
       luku = 0
-    tests:
-      - 'merkki == "nolla"'
+    examples:
+      - { code: 'merkki', result: '"nolla"' }
     solution: |
       if luku > 0:
           merkki = "positiivinen"
@@ -184,39 +204,124 @@ cards:
           merkki = "nolla"
   - id: py-if-password-length
     prompt: 'Tulosta `Liian lyhyt`, jos `salasana`-merkkijonossa on alle 8 merkkiä, ja muuten `OK`.'
+    steps:
+      - 'Jos `len(salasana)` on pienempi kuin `8`, tulosta `"Liian lyhyt"`.'
+      - 'Muuten tulosta `"OK"`.'
     check: test
     setup: |
       salasana = "abc123"
-    tests:
-      - '__logs == ["Liian lyhyt"]'
+    output: |
+      Liian lyhyt
     solution: |
       if len(salasana) < 8:
           print("Liian lyhyt")
       else:
           print("OK")
   - id: py-if-member-discount
-    prompt: 'Luo muuttuja `yhteensa`, joka on `hinta` vähennettynä 10 %:lla, kun `on_jasen` on tosi ja `hinta` on vähintään 50, ja muuten pelkkä `hinta`.'
+    prompt: 'Luo muuttuja `yhteensa` maksettavalle hinnalle: jäsen saa 10 % alennusta, kun `hinta` on vähintään 50.'
+    steps:
+      - 'Luo muuttuja `yhteensa`, jonka arvo on `hinta`.'
+      - 'Jos `on_jasen` on tosi **ja** `hinta` on vähintään `50`, aseta `yhteensa`-muuttujan arvoksi `hinta * 0.9`.'
     check: test
     setup: |
       hinta = 80
       on_jasen = True
-    tests:
-      - 'yhteensa == 72'
+    examples:
+      - { code: 'yhteensa', result: '72' }
     solution: |
       yhteensa = hinta
       if on_jasen and hinta >= 50:
           yhteensa = hinta * 0.9
   - id: py-if-age-input
     prompt: 'Merkkijono `ika_teksti` sisältää iän. Muunna se kokonaisluvuksi muuttujaan `ika` ja tulosta sitten `Aikuinen`, jos ikä on vähintään 18, ja muuten `Alaikäinen`.'
+    steps:
+      - 'Luo muuttuja `ika`, jonka arvo on `int(ika_teksti)`.'
+      - 'Jos `ika` on vähintään `18`, tulosta `"Aikuinen"`.'
+      - 'Muuten tulosta `"Alaikäinen"`.'
     check: test
     setup: |
       ika_teksti = "15"
-    tests:
-      - 'ika == 15'
-      - '__logs == ["Alaikäinen"]'
+    examples:
+      - { code: 'ika', result: '15' }
+    output: |
+      Alaikäinen
     solution: |
       ika = int(ika_teksti)
       if ika >= 18:
           print("Aikuinen")
       else:
           print("Alaikäinen")
+bonus:
+  - id: py-bonus-if-hot
+    prompt: Tulosta `Kuuma`, jos `lampotila` on yli 25.
+    steps:
+      - 'Jos `lampotila` on suurempi kuin `25`, tulosta `"Kuuma"`.'
+    check: test
+    setup: |
+      lampotila = 30
+    output: Kuuma
+    solution: |
+      if lampotila > 25:
+          print("Kuuma")
+  - id: py-bonus-if-pass-fail
+    prompt: Tulosta `Hyväksytty`, jos `pisteet` on vähintään 50, ja muuten `Hylätty`.
+    steps:
+      - 'Jos `pisteet` on vähintään `50`, tulosta `"Hyväksytty"`.'
+      - 'Muuten (`else`) tulosta `"Hylätty"`.'
+    check: test
+    setup: |
+      pisteet = 42
+    output: Hylätty
+    solution: |
+      if pisteet >= 50:
+          print("Hyväksytty")
+      else:
+          print("Hylätty")
+  - id: py-bonus-ticket-price
+    prompt: 'Aseta muuttujan `hinta` arvo iän `ika` mukaan: `0` alle 7-vuotiaille, `5` 7–17-vuotiaille ja muuten `10`.'
+    steps:
+      - 'Jos `ika` on pienempi kuin `7`, aseta `hinta`-muuttujan arvoksi `0`.'
+      - 'Muuten, jos (`elif`) `ika` on pienempi kuin `18`, aseta arvoksi `5`.'
+      - 'Muuten (`else`) aseta arvoksi `10`.'
+    check: test
+    setup: |
+      ika = 12
+    examples:
+      - { code: 'hinta', result: '5' }
+    solution: |
+      if ika < 7:
+          hinta = 0
+      elif ika < 18:
+          hinta = 5
+      else:
+          hinta = 10
+  - id: py-bonus-conditional-light
+    prompt: 'Luo muuttuja `toiminto` ehtolausekkeella: `"aja"`, jos `valo` on `"vihreä"`, muuten `"seis"`.'
+    steps:
+      - 'Kirjoita ensin arvo, kun ehto on tosi: `"aja"`.'
+      - 'Sitten `if valo == "vihreä"`.'
+      - 'Sitten `else "seis"`.'
+    check: test
+    setup: |
+      valo = "punainen"
+    examples:
+      - { code: 'toiminto', result: '"seis"' }
+    solution: |
+      toiminto = "aja" if valo == "vihreä" else "seis"
+  - id: py-bonus-if-username
+    prompt: Tulosta `Liian lyhyt`, jos `kayttajanimi`-merkkijonossa on alle 3 merkkiä, `Liian pitkä`, jos siinä on yli 12 merkkiä, ja muuten `OK`.
+    steps:
+      - 'Jos `len(kayttajanimi)` on pienempi kuin `3`, tulosta `"Liian lyhyt"`.'
+      - 'Muuten, jos `len(kayttajanimi)` on suurempi kuin `12`, tulosta `"Liian pitkä"`.'
+      - 'Muuten tulosta `"OK"`.'
+    check: test
+    setup: |
+      kayttajanimi = "grace_hopper_1906"
+    output: Liian pitkä
+    solution: |
+      if len(kayttajanimi) < 3:
+          print("Liian lyhyt")
+      elif len(kayttajanimi) > 12:
+          print("Liian pitkä")
+      else:
+          print("OK")

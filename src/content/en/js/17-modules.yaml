@@ -130,3 +130,26 @@ cards:
     check: match
     solution: |
       import { api } from "../services/api.js";
+bonus:
+  - id: js-bonus-import-format
+    prompt: Import the named export `formatDate` from the file `./dates.js`.
+    check: match
+    solution: import { formatDate } from "./dates.js";
+  - id: js-bonus-import-default-app
+    prompt: Import the default export of the file `./App.js` as `App`.
+    check: match
+    solution: import App from "./App.js";
+  - id: js-bonus-export-const-max
+    prompt: Export a constant `MAX_USERS` with the value `100` as a named export.
+    check: match
+    solution: export const MAX_USERS = 100;
+  - id: js-bonus-import-two-named
+    prompt: Import the named exports `add` and `subtract` from the file `./math.js`.
+    check: match
+    solution: import { add, subtract } from "./math.js";
+    accepted:
+      - import { subtract, add } from "./math.js";
+  - id: js-bonus-import-rename
+    prompt: Import the named export `get` from `./api.js` so that it's called `fetchData` in your file.
+    check: match
+    solution: import { get as fetchData } from "./api.js";

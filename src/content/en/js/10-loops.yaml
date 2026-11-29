@@ -82,31 +82,48 @@ exercises:
 cards:
   - id: js-for-count
     prompt: Print the numbers 1–5 with a for loop, each on its own line.
+    steps:
+      - 'Start a for loop with `let i = 1`.'
+      - 'Keep looping while `i <= 5`, and add one to `i` after each round (`i++`).'
+      - - 'Inside the loop:'
+        - 'Print `i`.'
     check: test
-    tests:
-      - '__logs.join(",") === "1,2,3,4,5"'
+    output: |
+      1
+      2
+      3
+      4
+      5
     solution: |
       for (let i = 1; i <= 5; i++) {
         console.log(i);
       }
   - id: js-for-of
     prompt: Print each name in the array `names` with a for...of loop.
+    steps:
+      - 'For each `name` of `names`:'
+      - - 'Print `name`.'
     check: test
     setup: |
       const names = ["Ada", "Linus"];
-    tests:
-      - '__logs.join(",") === "Ada,Linus"'
+    output: |
+      Ada
+      Linus
     solution: |
       for (const name of names) {
         console.log(name);
       }
   - id: js-loop-sum
     prompt: Add up the elements of the array `numbers` with a loop into a variable `sum`.
+    steps:
+      - 'Create a variable `sum` with the value `0`.'
+      - 'For each `number` of `numbers`:'
+      - - 'Add `number` to `sum` (`sum += number`).'
     check: test
     setup: |
       const numbers = [4, 8, 15, 16];
-    tests:
-      - 'sum === 43'
+    examples:
+      - { code: 'sum', result: '43' }
     solution: |
       let sum = 0;
       for (const number of numbers) {
@@ -114,11 +131,15 @@ cards:
       }
   - id: js-loop-count-even
     prompt: Count how many even numbers the array `numbers` contains, in a variable `evens`.
+    steps:
+      - 'Create a variable `evens` with the value `0`.'
+      - 'For each `number` of `numbers`:'
+      - - 'If `number % 2` is equal to `0`, add one to `evens`.'
     check: test
     setup: |
       const numbers = [1, 2, 3, 4, 6];
-    tests:
-      - 'evens === 3'
+    examples:
+      - { code: 'evens', result: '3' }
     solution: |
       let evens = 0;
       for (const number of numbers) {
@@ -128,19 +149,32 @@ cards:
       }
   - id: js-for-down
     prompt: Print the numbers 10, 8, 6, 4 and 2 in that order with a loop.
+    steps:
+      - 'Start a for loop with `let i = 10`.'
+      - 'Keep looping while `i > 0`, and subtract two from `i` after each round (`i -= 2`).'
+      - - 'Inside the loop: print `i`.'
     check: test
-    tests:
-      - '__logs.join(",") === "10,8,6,4,2"'
+    output: |
+      10
+      8
+      6
+      4
+      2
     solution: |
       for (let i = 10; i > 0; i -= 2) {
         console.log(i);
       }
   - id: js-loop-find-index
-    prompt: Write a function `find(array, target)` that returns the index of the target using a loop, or `-1` if it isn't found.
+    prompt: 'Write a function `find(array, target)` that returns the index of `target` in `array`, or `-1` if it isn''t there. Use a loop, not `indexOf`.'
+    steps:
+      - 'Loop over the indexes: `for (let i = 0; i < array.length; i++)`.'
+      - - 'If `array[i]` is equal to `target`, return `i`.'
+      - 'After the loop (nothing was found), return `-1`.'
     check: test
+    examples:
+      - { code: 'find([5, 7, 9], 9)', result: '2' }
+      - { code: 'find([1], 3)', result: '-1' }
     tests:
-      - 'find([5, 7, 9], 9) === 2'
-      - 'find([1], 3) === -1'
       - '!String(find).includes("indexOf")'
     solution: |
       function find(array, target) {
@@ -153,9 +187,16 @@ cards:
       }
   - id: js-while-countdown
     prompt: Print the numbers `3`, `2` and `1` in that order with a while loop.
+    steps:
+      - 'Create a variable `i` with the value `3`.'
+      - 'While `i` is greater than `0`:'
+      - - 'Print `i`.'
+        - 'Subtract one from `i` (`i--`).'
     check: test
-    tests:
-      - '__logs.join(",") === "3,2,1"'
+    output: |
+      3
+      2
+      1
     solution: |
       let i = 3;
       while (i > 0) {
@@ -164,11 +205,15 @@ cards:
       }
   - id: js-loop-max
     prompt: Find the largest number in the array `numbers` with a loop and store it in a variable `largest`. Don't use `Math.max`.
+    steps:
+      - 'Create a variable `largest` with the value `numbers[0]`.'
+      - 'For each `number` of `numbers`:'
+      - - 'If `number` is greater than `largest`, set `largest` to `number`.'
     check: test
     setup: |
       const numbers = [3, 17, 8, 12];
-    tests:
-      - 'largest === 17'
+    examples:
+      - { code: 'largest', result: '17' }
     solution: |
       let largest = numbers[0];
       for (const number of numbers) {
@@ -178,11 +223,16 @@ cards:
       }
   - id: js-loop-break
     prompt: Print the elements of the array `numbers` in order, but stop the loop with `break` as soon as you hit a negative number.
+    steps:
+      - 'For each `number` of `numbers`:'
+      - - 'If `number` is less than `0`, stop the loop with `break`.'
+        - 'Otherwise, print `number`.'
     check: test
     setup: |
       const numbers = [4, 7, -1, 9];
-    tests:
-      - '__logs.join(",") === "4,7"'
+    output: |
+      4
+      7
     solution: |
       for (const number of numbers) {
         if (number < 0) {
@@ -192,11 +242,15 @@ cards:
       }
   - id: js-loop-chars
     prompt: Count with a loop how many `"a"` letters the string `word` contains, and store the count in a variable `count`.
+    steps:
+      - 'Create a variable `count` with the value `0`.'
+      - 'For each `letter` of `word`:'
+      - - 'If `letter` is equal to `"a"`, add one to `count`.'
     check: test
     setup: |
       const word = "banana";
-    tests:
-      - 'count === 3'
+    examples:
+      - { code: 'count', result: '3' }
     solution: |
       let count = 0;
       for (const letter of word) {
@@ -205,10 +259,30 @@ cards:
         }
       }
   - id: js-loop-fizzbuzz
-    prompt: 'Print the numbers 1–15 with a loop, but print `Fizz` instead of numbers divisible by 3, `Buzz` instead of numbers divisible by 5, and `FizzBuzz` instead of numbers divisible by both.'
+    prompt: 'Print the numbers 1–15 with a loop, but replace numbers divisible by 3 with `Fizz`, by 5 with `Buzz`, and by both with `FizzBuzz`.'
+    steps:
+      - 'Loop with `i` from `1` to `15`.'
+      - - 'If `i % 15` is `0`, print `"FizzBuzz"`.'
+        - 'Else, if `i % 3` is `0`, print `"Fizz"`.'
+        - 'Else, if `i % 5` is `0`, print `"Buzz"`.'
+        - 'Otherwise, print `i`.'
     check: test
-    tests:
-      - '__logs.join(",") === "1,2,Fizz,4,Buzz,Fizz,7,8,Fizz,Buzz,11,Fizz,13,14,FizzBuzz"'
+    output: |
+      1
+      2
+      Fizz
+      4
+      Buzz
+      Fizz
+      7
+      8
+      Fizz
+      Buzz
+      11
+      Fizz
+      13
+      14
+      FizzBuzz
     solution: |
       for (let i = 1; i <= 15; i++) {
         if (i % 15 === 0) {
@@ -222,11 +296,16 @@ cards:
         }
       }
   - id: js-loop-sum-positive
-    prompt: 'Write a function `sumPositive(numbers)` that adds up only the positive numbers of the array with a loop and returns the sum.'
+    prompt: 'Write a function `sumPositive(numbers)` that returns the sum of the positive numbers in the array.'
+    steps:
+      - 'Create a variable `sum` with the value `0`.'
+      - 'For each `n` of `numbers`:'
+      - - 'If `n` is greater than `0`, add `n` to `sum`.'
+      - 'Return `sum`.'
     check: test
-    tests:
-      - 'sumPositive([3, -2, 5, -1]) === 8'
-      - 'sumPositive([-1, -2]) === 0'
+    examples:
+      - { code: 'sumPositive([3, -2, 5, -1])', result: '8' }
+      - { code: 'sumPositive([-1, -2])', result: '0' }
     solution: |
       function sumPositive(numbers) {
         let sum = 0;
@@ -238,11 +317,16 @@ cards:
         return sum;
       }
   - id: js-loop-longest-word
-    prompt: 'Write a function `longestWord(sentence)` that splits the sentence into words and returns the longest one with a loop. If several are equally long, return the first.'
+    prompt: 'Write a function `longestWord(sentence)` that returns the longest word in the sentence. If several are equally long, return the first one.'
+    steps:
+      - 'Create a variable `longest` with the value `""`.'
+      - 'For each `word` of `sentence.split(" ")`:'
+      - - 'If `word.length` is greater than `longest.length`, set `longest` to `word`.'
+      - 'Return `longest`.'
     check: test
-    tests:
-      - 'longestWord("I love JavaScript a lot") === "JavaScript"'
-      - 'longestWord("cat dog") === "cat"'
+    examples:
+      - { code: 'longestWord("I love JavaScript a lot")', result: '"JavaScript"' }
+      - { code: 'longestWord("cat dog")', result: '"cat"' }
     solution: |
       function longestWord(sentence) {
         let longest = "";
@@ -252,4 +336,92 @@ cards:
           }
         }
         return longest;
+      }
+bonus:
+  - id: js-bonus-for-count-to-three
+    prompt: Print the numbers 0, 1 and 2 with a for loop, each on its own line.
+    steps:
+      - 'Start a for loop with `let i = 0`, loop while `i < 3`, and add one to `i` after each round.'
+      - ['Inside the loop, print `i`.']
+    check: test
+    output: |
+      0
+      1
+      2
+    solution: |
+      for (let i = 0; i < 3; i++) {
+        console.log(i);
+      }
+  - id: js-bonus-loop-product
+    prompt: Multiply all the elements of the array `numbers` together with a loop, into a variable `product`.
+    steps:
+      - 'Create a variable `product` with the value `1`.'
+      - 'For each `number` of `numbers`:'
+      - ['Multiply `product` by `number` (`product *= number`).']
+    check: test
+    setup: |
+      const numbers = [2, 3, 4];
+    examples:
+      - { code: 'product', result: '24' }
+    solution: |
+      let product = 1;
+      for (const number of numbers) {
+        product *= number;
+      }
+  - id: js-bonus-loop-count-long
+    prompt: Count with a loop how many words in the array `words` have more than 4 letters, in a variable `longWords`.
+    steps:
+      - 'Create a variable `longWords` with the value `0`.'
+      - 'For each `word` of `words`:'
+      - ['If `word.length` is greater than `4`, add one to `longWords`.']
+    check: test
+    setup: |
+      const words = ["tea", "coffee", "milk", "juice"];
+    examples:
+      - { code: 'longWords', result: '2' }
+    solution: |
+      let longWords = 0;
+      for (const word of words) {
+        if (word.length > 4) {
+          longWords++;
+        }
+      }
+  - id: js-bonus-loop-skip-negatives
+    prompt: Print the elements of `numbers` in order, but skip the negative ones with `continue`.
+    steps:
+      - 'For each `number` of `numbers`:'
+      - ['If `number` is less than `0`, skip to the next one with `continue`.', 'Print `number`.']
+    check: test
+    setup: |
+      const numbers = [3, -1, 5, -2, 8];
+    output: |
+      3
+      5
+      8
+    solution: |
+      for (const number of numbers) {
+        if (number < 0) {
+          continue;
+        }
+        console.log(number);
+      }
+  - id: js-bonus-loop-reverse-string
+    prompt: Write a function `reverse(text)` that returns the text backwards, built with a loop.
+    steps:
+      - 'Create a variable `result` with the value `""`.'
+      - 'For each `char` of `text`:'
+      - ['Put `char` in front of what you have so far: `result = char + result`.']
+      - 'Return `result`.'
+    check: test
+    examples:
+      - { code: 'reverse("abc")', result: '"cba"' }
+      - { code: 'reverse("level")', result: '"level"' }
+      - { code: 'reverse("")', result: '""' }
+    solution: |
+      function reverse(text) {
+        let result = "";
+        for (const char of text) {
+          result = char + result;
+        }
+        return result;
       }

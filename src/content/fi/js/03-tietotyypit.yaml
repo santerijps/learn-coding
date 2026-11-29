@@ -69,8 +69,8 @@ cards:
   - id: js-typeof-number
     prompt: Luo vakio `tyyppi`, jonka arvo on lausekkeen `typeof 3.14` tulos.
     check: test
-    tests:
-      - 'tyyppi === "number"'
+    examples:
+      - { code: 'tyyppi', result: '"number"' }
     solution: |
       const tyyppi = typeof 3.14;
   - id: js-string-to-number
@@ -78,8 +78,8 @@ cards:
     check: test
     setup: |
       const syote = "42";
-    tests:
-      - 'luku === 42'
+    examples:
+      - { code: 'luku', result: '42' }
     solution: |
       const luku = Number(syote);
   - id: js-number-to-string
@@ -87,25 +87,25 @@ cards:
     check: test
     setup: |
       const vuosi = 2026;
-    tests:
-      - 'teksti === "2026"'
+    examples:
+      - { code: 'teksti', result: '"2026"' }
     solution: |
       const teksti = String(vuosi);
   - id: js-null-undefined
     prompt: Luo vakio `tyhja`, jonka arvo on `null`, ja muuttuja `tuntematon` antamatta sille arvoa.
     check: test
-    tests:
-      - 'tyhja === null'
-      - 'tuntematon === undefined'
+    examples:
+      - { code: 'tyhja', result: 'null' }
+      - { code: 'tuntematon', result: 'undefined' }
     solution: |
       const tyhja = null;
       let tuntematon;
   - id: js-booleans
     prompt: Luo vakio `onTotta`, jonka arvo on tosi, ja vakio `onValetta`, jonka arvo on epätosi.
     check: test
-    tests:
-      - 'onTotta === true'
-      - 'onValetta === false'
+    examples:
+      - { code: 'onTotta', result: 'true' }
+      - { code: 'onValetta', result: 'false' }
     solution: |
       const onTotta = true;
       const onValetta = false;
@@ -114,8 +114,8 @@ cards:
     check: test
     setup: |
       const arvo = "hei";
-    tests:
-      - 'tyyppi === "string"'
+    examples:
+      - { code: 'tyyppi', result: '"string"' }
     solution: |
       const tyyppi = typeof arvo;
   - id: js-string-to-decimal
@@ -123,8 +123,8 @@ cards:
     check: test
     setup: |
       const hintaTeksti = "4.95";
-    tests:
-      - 'hinta === 4.95'
+    examples:
+      - { code: 'hinta', result: '4.95' }
     solution: |
       const hinta = Number(hintaTeksti);
   - id: js-sum-string-numbers
@@ -133,8 +133,8 @@ cards:
     setup: |
       const a = "5";
       const b = "3";
-    tests:
-      - 'summa === 8'
+    examples:
+      - { code: 'summa', result: '8' }
     hint: Muunna molemmat ensin luvuiksi `Number`-funktiolla, muuten `+` yhdistää tekstit.
     solution: |
       const summa = Number(a) + Number(b);
@@ -143,26 +143,34 @@ cards:
     check: test
     setup: |
       const syote = "kissa";
-    tests:
-      - 'eiLuku === true'
+    examples:
+      - { code: 'eiLuku', result: 'true' }
     solution: |
       const eiLuku = Number.isNaN(Number(syote));
   - id: js-concat-number
-    prompt: 'Luo vakio `teksti`, jonka arvo on `"Vuosi 2026"`. Liitä luku `vuosi` merkkijonon `"Vuosi "` perään `+`-operaattorilla.'
+    prompt: 'Luo vakio `teksti`, joka yhdistää merkkijonon `"Vuosi "` ja luvun `vuosi` `+`-operaattorilla.'
     check: test
     setup: |
       const vuosi = 2026;
-    tests:
-      - 'teksti === "Vuosi 2026"'
+    examples:
+      - { code: 'teksti', result: '"Vuosi 2026"' }
     solution: |
       const teksti = "Vuosi " + vuosi;
   - id: js-types-input-double
     prompt: 'Merkkijono `syote` sisältää luvun. Muunna se luvuksi vakioon `luku`, tallenna sen kaksinkertainen arvo vakioon `tupla` ja tulosta `tupla`.'
+    steps:
+      - 'Luo vakio `luku`, jonka arvo on `Number(syote)`.'
+      - 'Luo vakio `tupla`, jonka arvo on `luku * 2`.'
+      - 'Tulosta `tupla`.'
     check: test
     setup: |
       const syote = "21";
+    examples:
+      - { code: 'luku', result: '21' }
+      - { code: 'tupla', result: '42' }
+    output: |
+      42
     tests:
-      - 'luku === 21 && tupla === 42'
       - '__raw.length === 1 && __raw[0][0] === 42'
     solution: |
       const luku = Number(syote);
@@ -173,18 +181,70 @@ cards:
     check: test
     setup: |
       const ikaTeksti = "35";
-    tests:
-      - 'ensiVuonna === 36'
+    examples:
+      - { code: 'ensiVuonna', result: '36' }
     solution: |
       const ensiVuonna = Number(ikaTeksti) + 1;
   - id: js-types-log-type
     prompt: 'Muunna luku `maara` merkkijonoksi vakioon `teksti` ja tulosta sitten `teksti`-vakion tyyppi `typeof`-operaattorilla.'
+    steps:
+      - 'Luo vakio `teksti`, jonka arvo on `String(maara)`.'
+      - 'Tulosta `typeof teksti`.'
     check: test
     setup: |
       const maara = 5;
-    tests:
-      - 'teksti === "5"'
-      - '__logs.join(",") === "string"'
+    examples:
+      - { code: 'teksti', result: '"5"' }
+    output: |
+      string
     solution: |
       const teksti = String(maara);
       console.log(typeof teksti);
+bonus:
+  - id: js-bonus-typeof-boolean
+    prompt: Luo vakio `tyyppi`, jonka arvo on lausekkeen `typeof true` tulos.
+    check: test
+    examples:
+      - { code: 'tyyppi', result: '"boolean"' }
+    solution: |
+      const tyyppi = typeof true;
+  - id: js-bonus-string-to-number-age
+    prompt: Muunna merkkijono `ikaTeksti` luvuksi ja tallenna se vakioon `ika`.
+    check: test
+    setup: |
+      const ikaTeksti = "29";
+    examples:
+      - { code: 'ika', result: '29' }
+    solution: |
+      const ika = Number(ikaTeksti);
+  - id: js-bonus-number-to-string-code
+    prompt: Muunna luku `koodi` merkkijonoksi ja tallenna se vakioon `koodiTeksti`.
+    check: test
+    setup: |
+      const koodi = 404;
+    examples:
+      - { code: 'koodiTeksti', result: '"404"' }
+    solution: |
+      const koodiTeksti = String(koodi);
+  - id: js-bonus-sum-prices
+    prompt: Merkkijonoissa `hinta1` ja `hinta2` on hintoja. Tallenna niiden lukuarvojen summa vakioon `yhteensa`.
+    steps:
+      - 'Muunna molemmat merkkijonot luvuiksi `Number`-funktiolla.'
+      - 'Luo vakio `yhteensa`, joka on niiden summa.'
+    check: test
+    setup: |
+      const hinta1 = "2.5";
+      const hinta2 = "4";
+    examples:
+      - { code: 'yhteensa', result: '6.5' }
+    solution: |
+      const yhteensa = Number(hinta1) + Number(hinta2);
+  - id: js-bonus-label-with-count
+    prompt: Luo vakio `kuvaus`, joka yhdistää luvun `maara` ja merkkijonon `" tuotetta"` `+`-operaattorilla.
+    check: test
+    setup: |
+      const maara = 3;
+    examples:
+      - { code: 'kuvaus', result: '"3 tuotetta"' }
+    solution: |
+      const kuvaus = maara + " tuotetta";

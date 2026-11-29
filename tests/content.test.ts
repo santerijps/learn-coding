@@ -3,6 +3,7 @@ import { Glob } from 'bun'
 import { courses } from '../src/content'
 import type { DeckCard } from '../src/content/schema'
 import { matches, normalize } from '../src/check/normalize'
+import { cardTests } from '../src/check/cardTests'
 import { ROUND_SIZE } from '../src/session/buildRound'
 import { runJs, runPythonBatch, type RunResult } from './runners'
 
@@ -15,15 +16,20 @@ import { runJs, runPythonBatch, type RunResult } from './runners'
 const locales = Object.keys(courses) as (keyof typeof courses)[]
 
 // Python cards run in one python3 process up front: model answer and empty answer for each.
-const pythonCards = locales.flatMap((l) => courses[l].deck.filter((c): c is Extract<DeckCard, { check: 'test' }> => c.check === 'test' && c.language === 'python').map((c) => ({ l, c })))
-const pythonRuns = runPythonBatch(pythonCards.flatMap(({ c }) => [{ setup: c.setup, code: c.solution, tests: c.tests }, { setup: c.setup, code: '', tests: c.tests }]))
+const pythonCards = locales.flatMap((l) => [...courses[l].deck, ...courses[l].bonusDeck].filter((c): c is Extract<DeckCard, { check: 'test' }> => c.check === 'test' && c.language === 'python').map((c) => ({ l, c })))
+const pythonRuns = runPythonBatch(
+  pythonCards.flatMap(({ c }) => {
+    const tests = cardTests(c, 'python')
+    return [{ setup: c.setup, code: c.solution, tests }, { setup: c.setup, code: '', tests }]
+  }),
+)
 const pythonResult = new Map<string, { solution: RunResult; empty: RunResult }>(
   pythonCards.map(({ l, c }, i) => [`${l}:${c.id}`, { solution: pythonRuns[2 * i]!, empty: pythonRuns[2 * i + 1]! }]),
 )
 
 async function run(locale: string, card: Extract<DeckCard, { check: 'test' }>, which: 'solution' | 'empty'): Promise<RunResult> {
   if (card.language === 'python') return pythonResult.get(`${locale}:${card.id}`)![which]
-  return runJs(card.setup, which === 'solution' ? card.solution : '', card.tests)
+  return runJs(card.setup, which === 'solution' ? card.solution : '', cardTests(card, card.language))
 }
 
 describe('languages', () => {
@@ -35,6 +41,7 @@ describe('languages', () => {
         lessons: t.lessons.map((lesson) => ({
           id: lesson.id,
           cards: lesson.cards.map((c) => `${c.id}:${c.check}`),
+          bonus: lesson.bonus.map((c) => `${c.id}:${c.check}`),
           exercises: lesson.exercises.map((e) => e.type),
         })),
       }))
@@ -59,11 +66,18 @@ for (const locale of locales) {
       }
     })
 
+    test('every programming lesson has at least 5 bonus exercises', () => {
+      for (const track of course.tracks) {
+        if (track.language === 'shell') continue
+        for (const lesson of track.lessons) expect([lesson.id, lesson.bonus.length >= 5]).toEqual([lesson.id, true])
+      }
+    })
+
     test('lesson and card ids are prefixed with their track', () => {
       for (const track of course.tracks) {
         for (const lesson of track.lessons) {
           expect(lesson.id.startsWith(`${track.id}-`)).toBe(true)
-          for (const card of lesson.cards) expect([card.id, card.id.startsWith(`${track.id}-`)]).toEqual([card.id, true])
+          for (const card of [...lesson.cards, ...lesson.bonus]) expect([card.id, card.id.startsWith(`${track.id}-`)]).toEqual([card.id, true])
         }
       }
     })
@@ -72,12 +86,12 @@ for (const locale of locales) {
   for (const track of course.tracks) {
     for (const lesson of track.lessons) {
       describe(`${locale}: ${lesson.id}`, () => {
-        for (const card of lesson.cards) {
+        for (const card of [...lesson.cards, ...lesson.bonus]) {
           if (card.check === 'test') {
-            const deckCard = course.cardById.get(card.id) as Extract<DeckCard, { check: 'test' }>
+            const deckCard = (course.cardById.get(card.id) ?? course.bonusById.get(card.id)) as Extract<DeckCard, { check: 'test' }>
             test(`${card.id}: model answer passes`, async () => {
               const r = await run(locale, deckCard, 'solution')
-              expect(r).toEqual({ ok: true, results: card.tests.map(() => true) })
+              expect(r).toEqual({ ok: true, results: cardTests(deckCard, deckCard.language).map(() => true) })
             })
             test(`${card.id}: empty answer fails`, async () => {
               const r = await run(locale, deckCard, 'empty')

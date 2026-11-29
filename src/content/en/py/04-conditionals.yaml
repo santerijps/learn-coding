@@ -75,21 +75,26 @@ exercises:
 cards:
   - id: py-if-simple
     prompt: Print `Freezing` if `temperature` is below zero.
+    steps:
+      - 'If `temperature` is less than `0`, print `"Freezing"`.'
     check: test
     setup: |
       temperature = -5
-    tests:
-      - '__logs == ["Freezing"]'
+    output: |
+      Freezing
     solution: |
       if temperature < 0:
           print("Freezing")
   - id: py-if-else
     prompt: Print `Even` or `Odd` depending on whether `number` is even.
+    steps:
+      - 'If `number % 2` is equal to `0`, print `"Even"`.'
+      - 'Otherwise (`else`), print `"Odd"`.'
     check: test
     setup: |
       number = 7
-    tests:
-      - '__logs == ["Odd"]'
+    output: |
+      Odd
     solution: |
       if number % 2 == 0:
           print("Even")
@@ -97,11 +102,15 @@ cards:
           print("Odd")
   - id: py-elif
     prompt: 'Set the variable `grade` to `"A"` if `points` ≥ 90, `"B"` if `points` ≥ 70, and `"C"` otherwise.'
+    steps:
+      - 'If `points` is at least `90`, set `grade` to `"A"`.'
+      - 'Else, if (`elif`) `points` is at least `70`, set `grade` to `"B"`.'
+      - 'Otherwise (`else`), set `grade` to `"C"`.'
     check: test
     setup: |
       points = 75
-    tests:
-      - 'grade == "B"'
+    examples:
+      - { code: 'grade', result: '"B"' }
     solution: |
       if points >= 90:
           grade = "A"
@@ -115,8 +124,8 @@ cards:
     setup: |
       age = 20
       has_ticket = True
-    tests:
-      - 'can_enter is True'
+    examples:
+      - { code: 'can_enter', result: 'True' }
     solution: |
       can_enter = age >= 18 and has_ticket
   - id: py-or
@@ -125,8 +134,8 @@ cards:
     setup: |
       is_saturday = False
       is_sunday = True
-    tests:
-      - 'day_off is True'
+    examples:
+      - { code: 'day_off', result: 'True' }
     solution: |
       day_off = is_saturday or is_sunday
   - id: py-not
@@ -134,8 +143,8 @@ cards:
     check: test
     setup: |
       raining = False
-    tests:
-      - 'not_raining is True'
+    examples:
+      - { code: 'not_raining', result: 'True' }
     solution: |
       not_raining = not raining
   - id: py-chained-comparison
@@ -143,38 +152,49 @@ cards:
     check: test
     setup: |
       number = 10
-    tests:
-      - 'in_range is True'
+    examples:
+      - { code: 'in_range', result: 'True' }
     solution: |
       in_range = 1 <= number <= 10
   - id: py-conditional-expression
     prompt: 'Create a variable `state` with a conditional expression: `"open"` if `is_open` is true, otherwise `"closed"`.'
+    steps:
+      - 'Write the value when the condition is true first: `"open"`.'
+      - 'Then `if is_open`.'
+      - 'Then `else` and the value when it is false: `"closed"`.'
     check: test
     setup: |
       is_open = False
-    tests:
-      - 'state == "closed"'
+    examples:
+      - { code: 'state', result: '"closed"' }
     solution: |
       state = "open" if is_open else "closed"
   - id: py-truthy
     prompt: Print `Welcome` if `user` is not an empty string, and `Please log in` otherwise.
+    steps:
+      - 'If `user` is truthy (not an empty string), print `"Welcome"`.'
+      - 'Otherwise, print `"Please log in"`.'
     check: test
     setup: |
       user = ""
-    tests:
-      - '__logs == ["Please log in"]'
+    output: |
+      Please log in
     solution: |
       if user:
           print("Welcome")
       else:
           print("Please log in")
   - id: py-sign
-    prompt: 'Set the variable `sign` to `"positive"`, `"negative"` or `"zero"` depending on `number`.'
+    prompt: 'Set the variable `sign` to `"positive"`, `"negative"` or `"zero"` depending on whether `number` is above, below or equal to zero.'
+    steps:
+      - 'If `number` is greater than `0`, set `sign` to `"positive"`.'
+      - 'Else, if `number` is less than `0`, set `sign` to `"negative"`.'
+      - 'Otherwise, set `sign` to `"zero"`.'
     check: test
     setup: |
       number = 0
-    tests:
-      - 'sign == "zero"'
+    examples:
+      - { code: 'sign', result: '"zero"' }
     solution: |
       if number > 0:
           sign = "positive"
@@ -184,39 +204,124 @@ cards:
           sign = "zero"
   - id: py-if-password-length
     prompt: 'Print `Too short` if `password` has fewer than 8 characters, and `OK` otherwise.'
+    steps:
+      - 'If `len(password)` is less than `8`, print `"Too short"`.'
+      - 'Otherwise, print `"OK"`.'
     check: test
     setup: |
       password = "abc123"
-    tests:
-      - '__logs == ["Too short"]'
+    output: |
+      Too short
     solution: |
       if len(password) < 8:
           print("Too short")
       else:
           print("OK")
   - id: py-if-member-discount
-    prompt: 'Create a variable `total` that is `price` minus 10% when `is_member` is true and `price` is at least 50, and just `price` otherwise.'
+    prompt: 'Create a variable `total` for the price to pay: members get 10% off when `price` is at least 50.'
+    steps:
+      - 'Create a variable `total` with the value `price`.'
+      - 'If `is_member` is true **and** `price` is at least `50`, set `total` to `price * 0.9`.'
     check: test
     setup: |
       price = 80
       is_member = True
-    tests:
-      - 'total == 72'
+    examples:
+      - { code: 'total', result: '72' }
     solution: |
       total = price
       if is_member and price >= 50:
           total = price * 0.9
   - id: py-if-age-input
     prompt: 'The string `age_text` contains an age. Convert it to an integer in a variable `age`, then print `Adult` if the age is at least 18 and `Minor` otherwise.'
+    steps:
+      - 'Create a variable `age` with the value `int(age_text)`.'
+      - 'If `age` is at least `18`, print `"Adult"`.'
+      - 'Otherwise, print `"Minor"`.'
     check: test
     setup: |
       age_text = "15"
-    tests:
-      - 'age == 15'
-      - '__logs == ["Minor"]'
+    examples:
+      - { code: 'age', result: '15' }
+    output: |
+      Minor
     solution: |
       age = int(age_text)
       if age >= 18:
           print("Adult")
       else:
           print("Minor")
+bonus:
+  - id: py-bonus-if-hot
+    prompt: Print `Hot` if `temperature` is above 25.
+    steps:
+      - 'If `temperature` is greater than `25`, print `"Hot"`.'
+    check: test
+    setup: |
+      temperature = 30
+    output: Hot
+    solution: |
+      if temperature > 25:
+          print("Hot")
+  - id: py-bonus-if-pass-fail
+    prompt: Print `Pass` if `score` is at least 50, and `Fail` otherwise.
+    steps:
+      - 'If `score` is at least `50`, print `"Pass"`.'
+      - 'Otherwise (`else`), print `"Fail"`.'
+    check: test
+    setup: |
+      score = 42
+    output: Fail
+    solution: |
+      if score >= 50:
+          print("Pass")
+      else:
+          print("Fail")
+  - id: py-bonus-ticket-price
+    prompt: 'Set the variable `price` by `age`: `0` for children under 7, `5` for ages 7–17, and `10` otherwise.'
+    steps:
+      - 'If `age` is less than `7`, set `price` to `0`.'
+      - 'Else, if (`elif`) `age` is less than `18`, set `price` to `5`.'
+      - 'Otherwise (`else`), set `price` to `10`.'
+    check: test
+    setup: |
+      age = 12
+    examples:
+      - { code: 'price', result: '5' }
+    solution: |
+      if age < 7:
+          price = 0
+      elif age < 18:
+          price = 5
+      else:
+          price = 10
+  - id: py-bonus-conditional-light
+    prompt: 'Create a variable `action` with a conditional expression: `"go"` if `light` is `"green"`, otherwise `"stop"`.'
+    steps:
+      - 'Write the value when the condition is true first: `"go"`.'
+      - 'Then `if light == "green"`.'
+      - 'Then `else "stop"`.'
+    check: test
+    setup: |
+      light = "red"
+    examples:
+      - { code: 'action', result: '"stop"' }
+    solution: |
+      action = "go" if light == "green" else "stop"
+  - id: py-bonus-if-username
+    prompt: Print `Too short` if `username` has fewer than 3 characters, `Too long` if it has more than 12, and `OK` otherwise.
+    steps:
+      - 'If `len(username)` is less than `3`, print `"Too short"`.'
+      - 'Else, if `len(username)` is greater than `12`, print `"Too long"`.'
+      - 'Otherwise, print `"OK"`.'
+    check: test
+    setup: |
+      username = "grace_hopper_1906"
+    output: Too long
+    solution: |
+      if len(username) < 3:
+          print("Too short")
+      elif len(username) > 12:
+          print("Too long")
+      else:
+          print("OK")

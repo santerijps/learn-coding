@@ -62,10 +62,15 @@ exercises:
 cards:
   - id: js-throw-error
     prompt: 'Kirjoita funktio `jaa(a, b)`, joka heittää virheen `new Error("Nollalla ei voi jakaa")`, jos `b` on nolla, ja muuten palauttaa osamäärän.'
+    steps:
+      - 'Jos `b` on yhtä kuin `0`, heitä virhe `new Error("Nollalla ei voi jakaa")`.'
+      - 'Muuten palauta `a / b`.'
     check: test
+    examples:
+      - { code: 'jaa(6, 3)', result: '2' }
+      - { code: 'jaa(1, 0)', throws: 'Nollalla ei voi jakaa' }
     tests:
-      - 'jaa(6, 3) === 2'
-      - '(() => { try { jaa(1, 0); return false; } catch (e) { return e instanceof Error && e.message === "Nollalla ei voi jakaa"; } })()'
+      - '(() => { try { jaa(1, 0); return false; } catch (e) { return e instanceof Error; } })()'
     solution: |
       function jaa(a, b) {
         if (b === 0) {
@@ -75,11 +80,15 @@ cards:
       }
   - id: js-try-catch-json
     prompt: Jäsennä merkkijono `json` muuttujaan `data` käyttäen `JSON.parse`-funktiota. Jos jäsennys epäonnistuu, aseta muuttujan `data` arvoksi `null`.
+    steps:
+      - 'Luo `let`-muuttuja `data`.'
+      - 'Aseta `try`-lohkossa `data`-muuttujan arvoksi `JSON.parse(json)`.'
+      - 'Aseta `catch`-lohkossa `data`-muuttujan arvoksi `null`.'
     check: test
     setup: |
       const json = "{ rikki";
-    tests:
-      - 'data === null'
+    examples:
+      - { code: 'data', result: 'null' }
     solution: |
       let data;
       try {
@@ -89,10 +98,13 @@ cards:
       }
   - id: js-catch-message
     prompt: Kirjoita funktio `turvallinen(f)`, joka kutsuu funktiota `f` ja palauttaa sen paluuarvon. Jos `f` heittää virheen, funktio palauttaa virheen viestin (`message`).
+    steps:
+      - 'Palauta `try`-lohkossa `f()`.'
+      - 'Palauta `catch (virhe)`-lohkossa `virhe.message`.'
     check: test
-    tests:
-      - 'turvallinen(() => 1) === 1'
-      - 'turvallinen(() => { throw new Error("hups"); }) === "hups"'
+    examples:
+      - { code: 'turvallinen(() => 1)', result: '1' }
+      - { code: 'turvallinen(() => { throw new Error("hups"); })', result: '"hups"' }
     solution: |
       function turvallinen(f) {
         try {
@@ -103,6 +115,10 @@ cards:
       }
   - id: js-finally
     prompt: Kutsu funktiota `riskialtis()` niin, että sen heittämä virhe otetaan kiinni, ja tulosta `Valmis` finally-lohkossa.
+    steps:
+      - 'Kutsu `try`-lohkossa `riskialtis()`.'
+      - 'Tulosta `catch (virhe)`-lohkossa `virhe.message`.'
+      - 'Tulosta `finally`-lohkossa `"Valmis"`.'
     check: test
     setup: |
       function riskialtis() {
@@ -120,19 +136,26 @@ cards:
       }
   - id: js-error-object
     prompt: 'Luo vakio `virhe`, joka on uusi `Error`-olio viestillä `"Hups"`, ja tulosta virheen viesti.'
+    steps:
+      - 'Luo vakio `virhe`, jonka arvo on `new Error("Hups")`.'
+      - 'Tulosta `virhe.message`.'
     check: test
+    output: |
+      Hups
     tests:
       - 'virhe instanceof Error && virhe.message === "Hups"'
-      - '__logs[0] === "Hups"'
     solution: |
       const virhe = new Error("Hups");
       console.log(virhe.message);
   - id: js-throw-validate
     prompt: 'Kirjoita funktio `tarkistaIka(ika)`, joka heittää virheen `new Error("Ikä ei voi olla negatiivinen")`, jos ikä on alle nollan, ja muuten palauttaa iän.'
+    steps:
+      - 'Jos `ika` on pienempi kuin `0`, heitä virhe `new Error("Ikä ei voi olla negatiivinen")`.'
+      - 'Muuten palauta `ika`.'
     check: test
-    tests:
-      - 'tarkistaIka(30) === 30'
-      - '(() => { try { tarkistaIka(-1); return false; } catch (e) { return e.message === "Ikä ei voi olla negatiivinen"; } })()'
+    examples:
+      - { code: 'tarkistaIka(30)', result: '30' }
+      - { code: 'tarkistaIka(-1)', throws: 'Ikä ei voi olla negatiivinen' }
     solution: |
       function tarkistaIka(ika) {
         if (ika < 0) {
@@ -142,13 +165,16 @@ cards:
       }
   - id: js-catch-log
     prompt: Kutsu funktiota `lataa()` try/catch-rakenteen sisällä ja tulosta virheen viesti, jos kutsu epäonnistuu.
+    steps:
+      - 'Kutsu `try`-lohkossa `lataa()`.'
+      - 'Tulosta `catch (virhe)`-lohkossa `virhe.message`.'
     check: test
     setup: |
       function lataa() {
         throw new Error("Tiedostoa ei löytynyt");
       }
-    tests:
-      - '__logs[0] === "Tiedostoa ei löytynyt"'
+    output: |
+      Tiedostoa ei löytynyt
     solution: |
       try {
         lataa();
@@ -157,10 +183,14 @@ cards:
       }
   - id: js-parse-number-or-throw
     prompt: 'Kirjoita funktio `lueLuku(teksti)`, joka palauttaa `Number(teksti)`, mutta heittää virheen `new Error("Ei luku")`, jos tulos on NaN.'
+    steps:
+      - 'Luo vakio `luku`, jonka arvo on `Number(teksti)`.'
+      - 'Jos `Number.isNaN(luku)` on tosi, heitä virhe `new Error("Ei luku")`.'
+      - 'Muuten palauta `luku`.'
     check: test
-    tests:
-      - 'lueLuku("5") === 5'
-      - '(() => { try { lueLuku("kissa"); return false; } catch (e) { return e.message === "Ei luku"; } })()'
+    examples:
+      - { code: 'lueLuku("5")', result: '5' }
+      - { code: 'lueLuku("kissa")', throws: 'Ei luku' }
     solution: |
       function lueLuku(teksti) {
         const luku = Number(teksti);
@@ -171,10 +201,13 @@ cards:
       }
   - id: js-parse-or-default
     prompt: Kirjoita funktio `jasenna(json)`, joka palauttaa `JSON.parse(json)`-kutsun tuloksen, tai tyhjän olion `{}`, jos jäsennys epäonnistuu.
+    steps:
+      - 'Palauta `try`-lohkossa `JSON.parse(json)`.'
+      - 'Palauta `catch`-lohkossa `{}`.'
     check: test
-    tests:
-      - 'jasenna(''{"a": 1}'').a === 1'
-      - 'JSON.stringify(jasenna("rikki")) === "{}"'
+    examples:
+      - { code: 'jasenna(''{"a": 1}'')', result: '{ a: 1 }' }
+      - { code: 'jasenna("rikki")', result: '{}' }
     solution: |
       function jasenna(json) {
         try {
@@ -185,11 +218,15 @@ cards:
       }
   - id: js-try-flag
     prompt: Aseta muuttujan `onnistui` arvoksi `true`, jos `JSON.parse(syote)` onnistuu, ja `false`, jos se heittää virheen.
+    steps:
+      - 'Luo `let`-muuttuja `onnistui`.'
+      - 'Kutsu `try`-lohkossa `JSON.parse(syote)` ja aseta sen jälkeen `onnistui`-muuttujan arvoksi `true`.'
+      - 'Aseta `catch`-lohkossa `onnistui`-muuttujan arvoksi `false`.'
     check: test
     setup: |
       const syote = '{"ok": true}';
-    tests:
-      - 'onnistui === true'
+    examples:
+      - { code: 'onnistui', result: 'true' }
     solution: |
       let onnistui;
       try {
@@ -200,10 +237,21 @@ cards:
       }
   - id: js-error-withdraw
     prompt: 'Luo luokka `Tili`, jonka konstruktori saa parametrin `saldo` ja jonka metodi `nosta(summa)` heittää virheen `new Error("Saldo ei riitä")`, jos summa on saldoa suurempi, ja muuten vähentää sen.'
+    steps:
+      - 'Aseta konstruktorissa `this.saldo`-ominaisuuden arvoksi `saldo`.'
+      - 'Lisää metodi `nosta(summa)`:'
+      - - 'Jos `summa` on suurempi kuin `this.saldo`, heitä virhe `new Error("Saldo ei riitä")`.'
+        - 'Muuten vähennä `summa` `this.saldo`-ominaisuudesta.'
     check: test
+    examples:
+      - code: |
+          const t = new Tili(50);
+          t.nosta(20);
+          t.saldo
+        result: '30'
+      - { code: 'new Tili(10).nosta(20)', throws: 'Saldo ei riitä' }
     tests:
-      - '(() => { const t = new Tili(50); t.nosta(20); return t.saldo === 30; })()'
-      - '(() => { const t = new Tili(10); try { t.nosta(20); return false; } catch (e) { return e.message === "Saldo ei riitä" && t.saldo === 10; } })()'
+      - '(() => { const t = new Tili(10); try { t.nosta(20); } catch {} return t.saldo === 10; })()'
     solution: |
       class Tili {
         constructor(saldo) {
@@ -217,11 +265,18 @@ cards:
         }
       }
   - id: js-error-parse-numbers
-    prompt: 'Kirjoita funktio `luvuiksi(tekstit)`, joka muuntaa merkkijonotaulukon luvuiksi `Number`-funktiolla ja palauttaa ne. Jos jokin niistä on NaN, heitä virhe `` new Error(`Ei luku: ${teksti}`) ``.'
+    prompt: 'Kirjoita funktio `luvuiksi(tekstit)`, joka muuntaa merkkijonotaulukon luvuiksi. Jos jokin merkkijono ei ole luku, heitä virhe, joka kertoo sen.'
+    steps:
+      - 'Luo tyhjä taulukko `luvut`.'
+      - 'Jokaiselle `teksti`-alkiolle taulukossa `tekstit`:'
+      - - 'Luo vakio `n`, jonka arvo on `Number(teksti)`.'
+        - 'Jos `Number.isNaN(n)`, heitä `` new Error(`Ei luku: ${teksti}`) ``.'
+        - 'Muuten lisää `n` taulukkoon `luvut`.'
+      - 'Palauta `luvut`.'
     check: test
-    tests:
-      - 'luvuiksi(["1", "2.5"]).join(",") === "1,2.5"'
-      - '(() => { try { luvuiksi(["1", "x"]); return false; } catch (e) { return e.message === "Ei luku: x"; } })()'
+    examples:
+      - { code: 'luvuiksi(["1", "2.5"])', result: '[1, 2.5]' }
+      - { code: 'luvuiksi(["1", "x"])', throws: 'Ei luku: x' }
     solution: |
       function luvuiksi(tekstit) {
         const luvut = [];
@@ -236,10 +291,13 @@ cards:
       }
   - id: js-error-read-setting
     prompt: 'Kirjoita funktio `lueAsetus(json, avain)`, joka jäsentää JSON-merkkijonon ja palauttaa ominaisuuden `avain` arvon. Jos jäsentäminen epäonnistuu, palauta `null`.'
+    steps:
+      - 'Jäsennä `try`-lohkossa `json` vakioon `asetukset` ja palauta `asetukset[avain]`.'
+      - 'Palauta `catch`-lohkossa `null`.'
     check: test
-    tests:
-      - 'lueAsetus(''{"teema":"tumma"}'', "teema") === "tumma"'
-      - 'lueAsetus("hups", "teema") === null'
+    examples:
+      - { code: 'lueAsetus(''{"teema":"tumma"}'', "teema")', result: '"tumma"' }
+      - { code: 'lueAsetus("hups", "teema")', result: 'null' }
     solution: |
       function lueAsetus(json, avain) {
         try {
@@ -248,4 +306,111 @@ cards:
         } catch {
           return null;
         }
+      }
+bonus:
+  - id: js-bonus-throw-empty-name
+    prompt: 'Kirjoita funktio `tarkistaNimi(nimi)`, joka heittää virheen `new Error("Nimi puuttuu")`, jos `nimi` on tyhjä merkkijono, ja muuten palauttaa nimen.'
+    steps:
+      - 'Jos `nimi` on yhtä kuin `""`, heitä virhe `new Error("Nimi puuttuu")`.'
+      - 'Muuten palauta `nimi`.'
+    check: test
+    examples:
+      - { code: 'tarkistaNimi("Ada")', result: '"Ada"' }
+      - { code: 'tarkistaNimi("")', throws: 'Nimi puuttuu' }
+    solution: |
+      function tarkistaNimi(nimi) {
+        if (nimi === "") {
+          throw new Error("Nimi puuttuu");
+        }
+        return nimi;
+      }
+  - id: js-bonus-catch-default-number
+    prompt: Kirjoita funktio `luvuksiTaiNolla(teksti)`, joka palauttaa `lueLuku(teksti)`, tai `0`, jos `lueLuku` heittää virheen.
+    steps:
+      - 'Palauta `try`-lohkossa `lueLuku(teksti)`.'
+      - 'Palauta `catch`-lohkossa `0`.'
+    check: test
+    setup: |
+      function lueLuku(teksti) {
+        const n = Number(teksti);
+        if (Number.isNaN(n)) {
+          throw new Error("Ei luku");
+        }
+        return n;
+      }
+    examples:
+      - { code: 'luvuksiTaiNolla("12")', result: '12' }
+      - { code: 'luvuksiTaiNolla("koira")', result: '0' }
+    solution: |
+      function luvuksiTaiNolla(teksti) {
+        try {
+          return lueLuku(teksti);
+        } catch {
+          return 0;
+        }
+      }
+  - id: js-bonus-finally-count
+    prompt: Kutsu funktiota `tallenna()` try/catch-rakenteessa. Tulosta virheen viesti, jos kutsu epäonnistuu, ja kasvata `finally`-lohkossa muuttujaa `yritykset` yhdellä.
+    steps:
+      - 'Kutsu `try`-lohkossa `tallenna()`.'
+      - 'Tulosta `catch (virhe)`-lohkossa `virhe.message`.'
+      - 'Kasvata `finally`-lohkossa `yritykset`-muuttujaa yhdellä.'
+    check: test
+    setup: |
+      let yritykset = 0;
+      function tallenna() {
+        throw new Error("Levy täynnä");
+      }
+    examples:
+      - { code: 'yritykset', result: '1' }
+    output: Levy täynnä
+    solution: |
+      try {
+        tallenna();
+      } catch (virhe) {
+        console.log(virhe.message);
+      } finally {
+        yritykset++;
+      }
+  - id: js-bonus-parse-name
+    prompt: Kirjoita funktio `nimiJsonista(json)`, joka jäsentää JSON-merkkijonon ja palauttaa sen kentän `nimi`. Jos jäsennys epäonnistuu, palauta `"tuntematon"`.
+    steps:
+      - 'Jäsennä `try`-lohkossa `json` vakioon `data` ja palauta `data.nimi`.'
+      - 'Palauta `catch`-lohkossa `"tuntematon"`.'
+    check: test
+    examples:
+      - { code: 'nimiJsonista(''{"nimi": "Ada"}'')', result: '"Ada"' }
+      - { code: 'nimiJsonista("{ hups")', result: '"tuntematon"' }
+    solution: |
+      function nimiJsonista(json) {
+        try {
+          const data = JSON.parse(json);
+          return data.nimi;
+        } catch {
+          return "tuntematon";
+        }
+      }
+  - id: js-bonus-error-count-valid
+    prompt: Kirjoita funktio `kelvollisia(tekstit)`, joka palauttaa, monta taulukon `tekstit` JSON-merkkijonoista voi jäsentää. Laske silmukalla ja try/catch-rakenteella.
+    steps:
+      - 'Luo muuttuja `maara`, jonka arvo on `0`.'
+      - 'Jokaiselle `teksti`-alkiolle taulukossa `tekstit`:'
+      - ['Kutsu `try`-lohkossa `JSON.parse(teksti)` ja kasvata sen jälkeen `maara`-muuttujaa yhdellä.', 'Älä tee `catch`-lohkossa mitään.']
+      - 'Palauta `maara`.'
+    check: test
+    examples:
+      - { code: 'kelvollisia([''{"a": 1}'', "hups", "[1, 2]"])', result: '2' }
+      - { code: 'kelvollisia([])', result: '0' }
+    solution: |
+      function kelvollisia(tekstit) {
+        let maara = 0;
+        for (const teksti of tekstit) {
+          try {
+            JSON.parse(teksti);
+            maara++;
+          } catch {
+            // Ei kelvollista JSONia: ei lasketa.
+          }
+        }
+        return maara;
       }

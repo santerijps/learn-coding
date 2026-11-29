@@ -2,7 +2,9 @@
 
 Learn a new programming language or tool fast, by typing code from memory over and over.
 
-Each lesson is a short piece of theory plus a few quick understanding checks (multiple choice, fill in the blank, find the bug). Finishing a lesson moves its **rapid-fire cards** into a spaced-repetition deck: the learner types the code from memory, misses are retyped from the model answer, and the FSRS algorithm schedules each card's next review just before it would be forgotten.
+Each lesson is a short piece of theory plus a few quick understanding checks (multiple choice, fill in the blank, find the bug). Finishing a lesson moves its **rapid-fire cards** into a spaced-repetition deck: the learner types the code from memory, misses are retyped from the model answer, and the FSRS algorithm schedules each card's next review just before it would be forgotten. Cards show test cases with expected results, and the ones with more logic spell it out step by step.
+
+Every JavaScript and Python lesson also has **bonus exercises**: more cards like the lesson's, for extra repetition. They're practiced from the lesson page as often as the learner likes and never enter the review schedule.
 
 Content, in **Finnish and English**:
 
@@ -34,7 +36,7 @@ Pushing to `main` runs the tests and deploys `dist/` to GitHub Pages (`.github/w
   - Python `test` cards run in [Pyodide](https://pyodide.org) (CPython in WebAssembly) in a Web Worker. The runtime (~14 MB) is copied from the `pyodide` npm package into `dist/pyodide/`, served from the same site and only downloaded when someone practices Python. Tests are Python expressions and can read `__logs` (printed lines) and call `__raises(f, ErrorType, message)`.
   - When the checker is too strict, the learner can press "my answer was right"; those cases are logged so the card can be fixed.
 - **Grading is automatic** (`src/srs/scheduler.ts`): wrong is Again, a hint makes it Hard, fast recall of a known card is Easy, otherwise Good. Missed cards come back once at the end of the round, and the retype step highlights how the answer differs from the model answer (`src/ui/diff.ts`). After a correct answer, the learner's code is shown, with the model answer below it when it was written differently (formatting aside).
-- **Rounds** are always 10 cards (`src/pages/PracticePage.tsx`): a track round (due → new → soonest upcoming), a single-lesson round, or the learner's weakest cards from the stats page (`src/session/weak.ts`).
+- **Rounds** are always 10 cards (`src/pages/PracticePage.tsx`): a track round (due → new → soonest upcoming), a single-lesson round, or the learner's weakest cards from the stats page (`src/session/weak.ts`). A bonus round (`#/bonus/<lesson>`) is all of a lesson's bonus exercises; it's logged with `mode: "bonus"` but doesn't touch the schedule or the stats.
 - **Timed challenge** (`src/pages/ChallengePage.tsx`): as many correct answers as possible in 60 seconds, with a personal best per track. It's logged for the stats but doesn't change review scheduling.
 - **Data for the teacher:** the "download answer history (JSON)" button on the home page exports every attempt (answer, correct, time, hint, override), so struggling cards can be spotted.
 
@@ -53,20 +55,37 @@ exercises:                   # understanding checks, in order
   - type: blank              # code with ___ per blank, blanks: [[accepted, ...], ...]
   - type: bug                # code + bugLine (1-based)
 cards:                       # rapid-fire cards (at least 10)
-  - id: js-array-push
-    prompt: Add the number `4` to the end of the array `numbers`.
+  - id: js-array-add-unique
+    prompt: Write a function `addUnique(list, item)` that adds `item` to the end of `list` if it isn't in the list yet, and returns the list.
+    steps:                   # optional: the logic step by step, for cards with branches, loops or several operations
+      - 'If `list` does **not** include `item`, push `item` to the end of `list`.'
+      - 'Return `list`.'
     check: test              # or: match (with optional accepted: [...], and language: shell for a terminal command in a code track)
-    setup: |
-      const numbers = [1, 2, 3];
-    tests:
-      - 'numbers.length === 4 && numbers[3] === 4'
+    examples:                # test cases the learner sees; `code` runs after the answer and must equal `result`
+      - { code: 'addUnique(["milk"], "bread")', result: '["milk", "bread"]' }
+      - { code: 'addUnique(["milk", "bread"], "milk")', result: '["milk", "bread"]' }
     solution: |
-      numbers.push(4);
+      function addUnique(list, item) {
+        if (!list.includes(item)) {
+          list.push(item);
+        }
+        return list;
+      }
+bonus:                       # bonus exercises (at least 5 in JavaScript and Python lessons), same format as cards
+  - id: js-bonus-...
 ```
 
-Put the cards that combine the lesson's topic with earlier lessons at the end of the list, and use only what earlier lessons have taught.
+A `test` card is checked against everything it lists, and needs at least one of them:
 
-`bun run test` checks every card in every language: each model answer must pass its own tests (JavaScript in Bun, Python with `python3`), an empty answer must fail, exercises must be well-formed, and every language must have the same tracks, lessons and cards in the same order.
+- `examples`: test cases shown to the learner as a table. `result` is compared by value, so arrays and objects work; in Python, `True`, `False` and `None` must match exactly. `code` can be several lines whose last line is the value to check, and `throws: <message>` replaces `result` for code that must throw (raise) an error with that message.
+- `output`: the exact printed output, shown to the learner as "Expected output".
+- `tests`: hidden expressions that must be truthy, for checks the learner doesn't need to see (for example "don't use `Math.max`", or `instanceof`). `setup` code runs before the answer and is shown as "Code you are given".
+
+Prefer examples and output over hidden tests, so the learner can see what is expected. Write the prompt as a one-line goal and put the logic in `steps` (if …, otherwise …; for each …), using the names the model answer uses.
+
+Put the cards that combine the lesson's topic with earlier lessons at the end of the list, and use only what earlier lessons have taught. The same goes for bonus exercises: they repeat the lesson's cards with new names and values, and their ids start with `<track>-bonus-`.
+
+`bun run test` checks every card and bonus exercise in every language: each model answer must pass its own tests (JavaScript in Bun, Python with `python3`), an empty answer must fail, exercises must be well-formed, and every language must have the same tracks, lessons and cards in the same order.
 
 Card ids are what learners' progress is stored under, so don't rename them once published. Because ids are shared, progress carries over when a learner switches language.
 

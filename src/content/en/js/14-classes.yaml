@@ -95,8 +95,8 @@ cards:
   - id: js-class-constructor
     prompt: Create a class `Person` whose constructor stores the parameter `name` in the property `name`.
     check: test
-    tests:
-      - 'new Person("Ada").name === "Ada"'
+    examples:
+      - { code: 'new Person("Ada").name', result: '"Ada"' }
     solution: |
       class Person {
         constructor(name) {
@@ -104,11 +104,11 @@ cards:
         }
       }
   - id: js-class-method
-    prompt: 'Create a class `Person` whose constructor takes a `name` and whose method `greet()` returns the string `"Hi, I''m <name>"`.'
+    prompt: 'Create a class `Person` whose constructor takes a `name`, and whose method `greet()` returns a string like `"Hi, I''m Ada"`.'
     check: test
-    tests:
-      - 'new Person("Ada").greet() === "Hi, I''m Ada"'
-      - 'new Person("Linus").greet() === "Hi, I''m Linus"'
+    examples:
+      - { code: 'new Person("Ada").greet()', result: '"Hi, I''m Ada"' }
+      - { code: 'new Person("Linus").greet()', result: '"Hi, I''m Linus"' }
     solution: |
       class Person {
         constructor(name) {
@@ -127,16 +127,24 @@ cards:
           this.make = make;
         }
       }
-    tests:
-      - 'car instanceof Car && car.make === "Volvo"'
+    examples:
+      - { code: 'car', result: 'new Car("Volvo")' }
     solution: |
       const car = new Car("Volvo");
   - id: js-class-state
     prompt: Create a class `Counter` whose `value` starts at zero and whose method `increment()` increases it by one.
+    steps:
+      - 'In the constructor, set `this.value` to `0`.'
+      - 'Add a method `increment()` that adds one to `this.value`.'
     check: test
-    tests:
-      - '(() => { const c = new Counter(); c.increment(); c.increment(); return c.value === 2; })()'
-      - 'new Counter().value === 0'
+    examples:
+      - { code: 'new Counter().value', result: '0' }
+      - code: |
+          const c = new Counter();
+          c.increment();
+          c.increment();
+          c.value
+        result: '2'
     solution: |
       class Counter {
         constructor() {
@@ -148,6 +156,9 @@ cards:
       }
   - id: js-class-extends
     prompt: 'Create a class `Cat` that extends the existing class `Animal` and whose method `speak()` returns the string `"Meow"`.'
+    steps:
+      - 'Write `class Cat extends Animal { … }`.'
+      - 'Inside it, add a method `speak()` that returns `"Meow"`.'
     check: test
     setup: |
       class Animal {
@@ -158,10 +169,11 @@ cards:
           return "...";
         }
       }
+    examples:
+      - { code: 'new Cat("Tom").speak()', result: '"Meow"' }
+      - { code: 'new Cat("Tom").name', result: '"Tom"' }
     tests:
       - 'new Cat("Tom") instanceof Animal'
-      - 'new Cat("Tom").speak() === "Meow"'
-      - 'new Cat("Tom").name === "Tom"'
     solution: |
       class Cat extends Animal {
         speak() {
@@ -170,6 +182,11 @@ cards:
       }
   - id: js-class-super
     prompt: 'Create a class `Student` that extends the existing class `Person`. Its constructor takes `name` and `school`, passes the name to the parent class and stores the school in the property `school`.'
+    steps:
+      - 'Write `class Student extends Person { … }`.'
+      - 'Give it a `constructor(name, school)`.'
+      - - 'First call `super(name)`, so `Person` stores the name.'
+        - 'Then set `this.school` to `school`.'
     check: test
     setup: |
       class Person {
@@ -177,8 +194,11 @@ cards:
           this.name = name;
         }
       }
+    examples:
+      - { code: 'new Student("Ada", "MIT").name', result: '"Ada"' }
+      - { code: 'new Student("Ada", "MIT").school', result: '"MIT"' }
     tests:
-      - '(() => { const s = new Student("Ada", "MIT"); return s instanceof Person && s.name === "Ada" && s.school === "MIT"; })()'
+      - 'new Student("Ada", "MIT") instanceof Person'
     hint: In the constructor, call `super(name);` first and only then set `this.school`.
     solution: |
       class Student extends Person {
@@ -190,9 +210,9 @@ cards:
   - id: js-class-default-param
     prompt: Create a class `Account` whose constructor takes a parameter `balance` (default `0`) and stores it in the property `balance`.
     check: test
-    tests:
-      - 'new Account().balance === 0'
-      - 'new Account(50).balance === 50'
+    examples:
+      - { code: 'new Account().balance', result: '0' }
+      - { code: 'new Account(50).balance', result: '50' }
     solution: |
       class Account {
         constructor(balance = 0) {
@@ -201,9 +221,17 @@ cards:
       }
   - id: js-class-method-param
     prompt: Create a class `Account` whose `balance` starts at zero and whose method `deposit(amount)` increases the balance by the amount.
+    steps:
+      - 'In the constructor, set `this.balance` to `0`.'
+      - 'Add a method `deposit(amount)` that adds `amount` to `this.balance`.'
     check: test
-    tests:
-      - '(() => { const a = new Account(); a.deposit(20); a.deposit(5); return a.balance === 25; })()'
+    examples:
+      - code: |
+          const a = new Account();
+          a.deposit(20);
+          a.deposit(5);
+          a.balance
+        result: '25'
     solution: |
       class Account {
         constructor() {
@@ -223,9 +251,9 @@ cards:
           this.y = y;
         }
       }
-    tests:
-      - 'a instanceof Point && a.x === 1 && a.y === 2'
-      - 'b instanceof Point && b.x === 3 && b.y === 4'
+    examples:
+      - { code: 'a', result: 'new Point(1, 2)' }
+      - { code: 'b', result: 'new Point(3, 4)' }
     solution: |
       const a = new Point(1, 2);
       const b = new Point(3, 4);
@@ -236,16 +264,30 @@ cards:
       class Animal {}
       class Dog extends Animal {}
       const pet = new Dog();
-    tests:
-      - 'isAnimal === true'
+    examples:
+      - { code: 'isAnimal', result: 'true' }
     solution: |
       const isAnimal = pet instanceof Animal;
   - id: js-class-cart
-    prompt: 'Create a class `Cart` whose `items` start as an empty array. Its method `add(name, price)` adds an object `{ name, price }` to `items`, and its method `total()` returns the sum of the prices.'
+    prompt: 'Create a class `Cart` that stores items in an array and can add up their prices.'
+    steps:
+      - 'In the constructor, set `this.items` to an empty array.'
+      - 'Add a method `add(name, price)` that pushes the object `{ name, price }` to `this.items`.'
+      - 'Add a method `total()` that returns the sum of the prices of `this.items` (for example with `reduce`).'
     check: test
-    tests:
-      - '(() => { const c = new Cart(); c.add("tea", 3); c.add("cake", 5); return c.total() === 8 && c.items.length === 2 && c.items[0].name === "tea"; })()'
-      - 'new Cart().total() === 0'
+    examples:
+      - { code: 'new Cart().total()', result: '0' }
+      - code: |
+          const c = new Cart();
+          c.add("tea", 3);
+          c.add("cake", 5);
+          c.total()
+        result: '8'
+      - code: |
+          const c = new Cart();
+          c.add("tea", 3);
+          c.items
+        result: '[{ name: "tea", price: 3 }]'
     solution: |
       class Cart {
         constructor() {
@@ -259,10 +301,32 @@ cards:
         }
       }
   - id: js-class-withdraw
-    prompt: 'Create a class `Account` whose `balance` starts at zero, with methods `deposit(amount)` and `withdraw(amount)`. If the amount is more than the balance, `withdraw` returns `false` and changes nothing; otherwise it subtracts the amount and returns `true`.'
+    prompt: 'Create a class `Account` whose `balance` starts at zero, with the methods `deposit(amount)` and `withdraw(amount)`. A withdrawal larger than the balance is refused.'
+    steps:
+      - 'In the constructor, set `this.balance` to `0`.'
+      - 'Add a method `deposit(amount)` that adds `amount` to the balance.'
+      - 'Add a method `withdraw(amount)`:'
+      - - 'If `amount` is greater than `this.balance`, return `false`.'
+        - 'Otherwise, subtract `amount` from the balance and return `true`.'
     check: test
-    tests:
-      - '(() => { const a = new Account(); a.deposit(50); return a.withdraw(80) === false && a.balance === 50 && a.withdraw(20) === true && a.balance === 30; })()'
+    examples:
+      - code: |
+          const a = new Account();
+          a.deposit(50);
+          a.withdraw(80)
+        result: 'false'
+      - code: |
+          const a = new Account();
+          a.deposit(50);
+          a.withdraw(20)
+        result: 'true'
+      - code: |
+          const a = new Account();
+          a.deposit(50);
+          a.withdraw(80);
+          a.withdraw(20);
+          a.balance
+        result: '30'
     solution: |
       class Account {
         constructor() {
@@ -280,10 +344,29 @@ cards:
         }
       }
   - id: js-class-todo
-    prompt: 'Create a class `TodoList` with an array `todos`. Its method `add(text)` adds `{ text, done: false }`, `complete(index)` marks the todo at that index done, and `remaining()` returns how many todos are not done.'
+    prompt: 'Create a class `TodoList` that keeps a list of todos, can mark them done and tells how many are left.'
+    steps:
+      - 'In the constructor, set `this.todos` to an empty array.'
+      - 'Add a method `add(text)` that pushes `{ text, done: false }` to `this.todos`.'
+      - 'Add a method `complete(index)` that sets `done` to `true` on the todo at that index.'
+      - 'Add a method `remaining()` that returns how many todos have `done` false (for example with `filter` and `length`).'
     check: test
-    tests:
-      - '(() => { const t = new TodoList(); t.add("shop"); t.add("cook"); t.add("eat"); t.complete(1); return t.remaining() === 2 && t.todos[1].done === true && t.todos[0].text === "shop"; })()'
+    examples:
+      - code: |
+          const t = new TodoList();
+          t.add("shop");
+          t.add("cook");
+          t.add("eat");
+          t.complete(1);
+          t.remaining()
+        result: '2'
+      - code: |
+          const t = new TodoList();
+          t.add("shop");
+          t.add("cook");
+          t.complete(1);
+          t.todos
+        result: '[{ text: "shop", done: false }, { text: "cook", done: true }]'
     solution: |
       class TodoList {
         constructor() {
@@ -297,5 +380,124 @@ cards:
         }
         remaining() {
           return this.todos.filter((todo) => !todo.done).length;
+        }
+      }
+bonus:
+  - id: js-bonus-class-dog
+    prompt: Create a class `Dog` whose constructor stores the parameters `name` and `breed` in properties of the same name.
+    check: test
+    examples:
+      - { code: 'new Dog("Rex", "beagle").name', result: '"Rex"' }
+      - { code: 'new Dog("Rex", "beagle").breed', result: '"beagle"' }
+    solution: |
+      class Dog {
+        constructor(name, breed) {
+          this.name = name;
+          this.breed = breed;
+        }
+      }
+  - id: js-bonus-class-rectangle-area
+    prompt: Create a class `Rectangle` whose constructor takes `width` and `height`, and whose method `area()` returns their product.
+    steps:
+      - 'In the constructor, store `width` and `height` in `this.width` and `this.height`.'
+      - 'Add a method `area()` that returns `this.width * this.height`.'
+    check: test
+    examples:
+      - { code: 'new Rectangle(3, 4).area()', result: '12' }
+      - { code: 'new Rectangle(5, 5).area()', result: '25' }
+    solution: |
+      class Rectangle {
+        constructor(width, height) {
+          this.width = width;
+          this.height = height;
+        }
+        area() {
+          return this.width * this.height;
+        }
+      }
+  - id: js-bonus-class-light-toggle
+    prompt: Create a class `Light` whose property `on` starts as `false`, and whose method `toggle()` switches it between `true` and `false`.
+    steps:
+      - 'In the constructor, set `this.on` to `false`.'
+      - 'Add a method `toggle()` that sets `this.on` to `!this.on`.'
+    check: test
+    examples:
+      - { code: 'new Light().on', result: 'false' }
+      - code: |
+          const light = new Light();
+          light.toggle();
+          light.on
+        result: 'true'
+      - code: |
+          const light = new Light();
+          light.toggle();
+          light.toggle();
+          light.on
+        result: 'false'
+    solution: |
+      class Light {
+        constructor() {
+          this.on = false;
+        }
+        toggle() {
+          this.on = !this.on;
+        }
+      }
+  - id: js-bonus-class-bird-extends
+    prompt: Create a class `Bird` that extends the existing class `Animal` and whose method `speak()` returns `"Tweet"`.
+    steps:
+      - 'Write `class Bird extends Animal { … }`.'
+      - 'Inside it, add a method `speak()` that returns `"Tweet"`.'
+    check: test
+    setup: |
+      class Animal {
+        constructor(name) {
+          this.name = name;
+        }
+        speak() {
+          return "...";
+        }
+      }
+    examples:
+      - { code: 'new Bird("Tweety").speak()', result: '"Tweet"' }
+      - { code: 'new Bird("Tweety").name', result: '"Tweety"' }
+    tests:
+      - 'new Bird("Tweety") instanceof Animal'
+    solution: |
+      class Bird extends Animal {
+        speak() {
+          return "Tweet";
+        }
+      }
+  - id: js-bonus-class-scoreboard
+    prompt: 'Create a class `Scoreboard` that keeps a list of scores: `add(score)` adds one, and `best()` returns the highest score (or `0` when there are none).'
+    steps:
+      - 'In the constructor, set `this.scores` to an empty array.'
+      - 'Add a method `add(score)` that pushes `score` to `this.scores`.'
+      - 'Add a method `best()`:'
+      - ['If `this.scores.length` is `0`, return `0`.', 'Otherwise, return `Math.max(...this.scores)`.']
+    check: test
+    examples:
+      - { code: 'new Scoreboard().best()', result: '0' }
+      - code: |
+          const board = new Scoreboard();
+          board.add(7);
+          board.add(12);
+          board.add(9);
+          board.best()
+        result: '12'
+    solution: |
+      class Scoreboard {
+        constructor() {
+          this.scores = [];
+        }
+        add(score) {
+          this.scores.push(score);
+        }
+        best() {
+          if (this.scores.length === 0) {
+            return 0;
+          }
+          return Math.max(...this.scores);
         }
       }

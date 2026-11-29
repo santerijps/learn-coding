@@ -1,6 +1,7 @@
 import type { DeckCard } from '../content/schema'
 import { matches } from './normalize'
 import { buildProgram } from './program'
+import { cardTests } from './cardTests'
 import { buildPythonProgram } from './pythonProgram'
 import { runPython } from './python'
 
@@ -49,9 +50,9 @@ function runJsInWorker(program: string, timeoutMessage: string): Promise<WorkerR
   })
 }
 
-async function runTests(card: Extract<DeckCard, { check: 'test' }>, answer: string, messages: CheckMessages): Promise<WorkerReply> {
-  if (card.language !== 'python') return runJsInWorker(buildProgram(card.setup, answer, card.tests), messages.timeout)
-  const res = await runPython(buildPythonProgram(card.setup, answer, card.tests, 'return'), PYTHON_TIMEOUT_MS, messages)
+async function runTests(card: Extract<DeckCard, { check: 'test' }>, tests: string[], answer: string, messages: CheckMessages): Promise<WorkerReply> {
+  if (card.language !== 'python') return runJsInWorker(buildProgram(card.setup, answer, tests), messages.timeout)
+  const res = await runPython(buildPythonProgram(card.setup, answer, tests, 'return'), PYTHON_TIMEOUT_MS, messages)
   if (!res.ok) return res
   try {
     return { ok: true, results: JSON.parse(res.value) }
@@ -63,9 +64,10 @@ async function runTests(card: Extract<DeckCard, { check: 'test' }>, answer: stri
 export async function checkAnswer(card: DeckCard, answer: string, messages: CheckMessages): Promise<CheckResult> {
   if (!answer.trim()) return { correct: false }
   if (card.check === 'match') return { correct: matches(answer, [card.solution, ...card.accepted], card.language) }
-  const reply = await runTests(card, answer, messages)
+  const tests = cardTests(card, card.language)
+  const reply = await runTests(card, tests, answer, messages)
   if (!reply.ok) return { correct: false, error: reply.error }
   // A top-level `return` in the answer would skip the tests, so the result must have one entry per test.
   const { results } = reply
-  return { correct: Array.isArray(results) && results.length === card.tests.length && results.every((r) => r === true) }
+  return { correct: Array.isArray(results) && results.length === tests.length && results.every((r) => r === true) }
 }

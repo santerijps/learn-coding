@@ -65,9 +65,8 @@ cards:
   - id: js-array-create
     prompt: Luo taulukko `varit`, jossa ovat merkkijonot `"punainen"`, `"vihreä"` ja `"sininen"` tässä järjestyksessä.
     check: test
-    tests:
-      - 'Array.isArray(varit) && varit.length === 3'
-      - 'varit[0] === "punainen" && varit[1] === "vihreä" && varit[2] === "sininen"'
+    examples:
+      - { code: 'varit', result: '["punainen", "vihreä", "sininen"]' }
     solution: |
       const varit = ["punainen", "vihreä", "sininen"];
   - id: js-array-index
@@ -75,8 +74,8 @@ cards:
     check: test
     setup: |
       const nimet = ["Ada", "Linus", "Grace"];
-    tests:
-      - 'eka === "Ada"'
+    examples:
+      - { code: 'eka', result: '"Ada"' }
     solution: |
       const eka = nimet[0];
   - id: js-array-push
@@ -84,8 +83,8 @@ cards:
     check: test
     setup: |
       const luvut = [1, 2, 3];
-    tests:
-      - 'luvut.length === 4 && luvut[3] === 4'
+    examples:
+      - { code: 'luvut', result: '[1, 2, 3, 4]' }
     solution: |
       luvut.push(4);
   - id: js-array-last
@@ -93,8 +92,8 @@ cards:
     check: test
     setup: |
       const jono = ["a", "b", "c", "d"];
-    tests:
-      - 'viimeinen === "d"'
+    examples:
+      - { code: 'viimeinen', result: '"d"' }
     solution: |
       const viimeinen = jono.at(-1);
   - id: js-array-includes
@@ -102,8 +101,8 @@ cards:
     check: test
     setup: |
       const elaimet = ["koira", "kissa"];
-    tests:
-      - 'loytyi === true'
+    examples:
+      - { code: 'loytyi', result: 'true' }
     solution: |
       const loytyi = elaimet.includes("kissa");
   - id: js-string-split
@@ -111,8 +110,8 @@ cards:
     check: test
     setup: |
       const lause = "opi koodia nopeasti";
-    tests:
-      - 'Array.isArray(sanat) && sanat.length === 3 && sanat[2] === "nopeasti"'
+    examples:
+      - { code: 'sanat', result: '["opi", "koodia", "nopeasti"]' }
     solution: |
       const sanat = lause.split(" ");
   - id: js-array-pop
@@ -120,8 +119,9 @@ cards:
     check: test
     setup: |
       const pino = [1, 2, 3];
-    tests:
-      - 'poistettu === 3 && pino.length === 2'
+    examples:
+      - { code: 'poistettu', result: '3' }
+      - { code: 'pino', result: '[1, 2]' }
     solution: |
       const poistettu = pino.pop();
   - id: js-array-unshift
@@ -129,8 +129,8 @@ cards:
     check: test
     setup: |
       const jono = ["keski", "loppu"];
-    tests:
-      - 'jono.length === 3 && jono[0] === "alku"'
+    examples:
+      - { code: 'jono', result: '["alku", "keski", "loppu"]' }
     solution: |
       jono.unshift("alku");
   - id: js-array-index-of
@@ -138,8 +138,8 @@ cards:
     check: test
     setup: |
       const hedelmat = ["omena", "banaani", "kiivi"];
-    tests:
-      - 'paikka === 2'
+    examples:
+      - { code: 'paikka', result: '2' }
     solution: |
       const paikka = hedelmat.indexOf("kiivi");
   - id: js-array-join
@@ -147,26 +147,33 @@ cards:
     check: test
     setup: |
       const osat = ["home", "ada", "koodi"];
-    tests:
-      - 'polku === "home/ada/koodi"'
+    examples:
+      - { code: 'polku', result: '"home/ada/koodi"' }
     solution: |
       const polku = osat.join("/");
   - id: js-array-first-last
     prompt: 'Kirjoita funktio `ekaJaVika(taulukko)`, joka palauttaa uuden taulukon, jossa on `taulukko`-taulukon ensimmäinen ja viimeinen alkio.'
+    steps:
+      - 'Ensimmäinen alkio on `taulukko[0]`.'
+      - 'Viimeinen alkio on `taulukko[taulukko.length - 1]`.'
+      - 'Palauta uusi taulukko, jossa ovat nämä kaksi: `[eka, vika]`.'
     check: test
-    tests:
-      - 'ekaJaVika([1, 2, 3, 4]).join(",") === "1,4"'
-      - 'ekaJaVika(["a", "b"]).join(",") === "a,b"'
+    examples:
+      - { code: 'ekaJaVika([1, 2, 3, 4])', result: '[1, 4]' }
+      - { code: 'ekaJaVika(["a", "b"])', result: '["a", "b"]' }
     solution: |
       function ekaJaVika(taulukko) {
         return [taulukko[0], taulukko[taulukko.length - 1]];
       }
   - id: js-array-add-unique
-    prompt: 'Kirjoita funktio `lisaaKerran(lista, alkio)`, joka lisää `alkio`-arvon listan loppuun vain, jos listassa ei vielä ole sitä, ja palauttaa listan.'
+    prompt: 'Kirjoita funktio `lisaaKerran(lista, alkio)`, joka lisää `alkio`-arvon listan loppuun, jos se ei vielä ole listassa, ja palauttaa listan.'
+    steps:
+      - 'Jos `lista` **ei** sisällä alkiota (`!lista.includes(alkio)`), lisää `alkio` listan loppuun metodilla `push`.'
+      - 'Palauta `lista`.'
     check: test
-    tests:
-      - 'lisaaKerran(["maito"], "leipä").join(",") === "maito,leipä"'
-      - 'lisaaKerran(["maito", "leipä"], "maito").join(",") === "maito,leipä"'
+    examples:
+      - { code: 'lisaaKerran(["maito"], "leipä")', result: '["maito", "leipä"]' }
+      - { code: 'lisaaKerran(["maito", "leipä"], "maito")', result: '["maito", "leipä"]' }
     solution: |
       function lisaaKerran(lista, alkio) {
         if (!lista.includes(alkio)) {
@@ -175,10 +182,67 @@ cards:
         return lista;
       }
   - id: js-array-word-count
-    prompt: 'Kirjoita nuolifunktio `sanoja(lause)`, joka palauttaa lauseen sanojen määrän. Poista ensin välilyönnit alusta ja lopusta ja jaa sitten välilyöntien kohdalta.'
+    prompt: 'Kirjoita nuolifunktio `sanoja(lause)`, joka palauttaa lauseen sanojen määrän.'
+    steps:
+      - 'Poista välilyönnit alusta ja lopusta: `lause.trim()`.'
+      - 'Pilko tulos sanojen taulukoksi: `.split(" ")`.'
+      - 'Palauta taulukon pituus.'
     check: test
-    tests:
-      - 'sanoja("  hei iso maailma ") === 3'
-      - 'sanoja("moi") === 1'
+    examples:
+      - { code: 'sanoja("  hei iso maailma ")', result: '3' }
+      - { code: 'sanoja("moi")', result: '1' }
     solution: |
       const sanoja = (lause) => lause.trim().split(" ").length;
+bonus:
+  - id: js-bonus-array-numbers
+    prompt: Luo taulukko `alkuluvut`, jossa ovat luvut `2`, `3`, `5` ja `7` tässä järjestyksessä.
+    check: test
+    examples:
+      - { code: 'alkuluvut', result: '[2, 3, 5, 7]' }
+    solution: |
+      const alkuluvut = [2, 3, 5, 7];
+  - id: js-bonus-array-second
+    prompt: Tallenna taulukon `pelaajat` toinen alkio vakioon `toinen`.
+    check: test
+    setup: |
+      const pelaajat = ["Ada", "Linus", "Grace"];
+    examples:
+      - { code: 'toinen', result: '"Linus"' }
+    solution: |
+      const toinen = pelaajat[1];
+  - id: js-bonus-array-shift
+    prompt: Poista taulukon `jono` ensimmäinen alkio ja tallenna se vakioon `seuraava`.
+    check: test
+    setup: |
+      const jono = ["Ada", "Linus", "Grace"];
+    examples:
+      - { code: 'seuraava', result: '"Ada"' }
+      - { code: 'jono', result: '["Linus", "Grace"]' }
+    solution: |
+      const seuraava = jono.shift();
+  - id: js-bonus-array-csv
+    prompt: 'Merkkijonossa `rivi` on pilkuilla erotettuja arvoja. Pilko se taulukoksi `arvot` ja tallenna sitten arvojen määrä vakioon `maara`.'
+    steps:
+      - 'Luo vakio `arvot`, jonka arvo on `rivi.split(",")`.'
+      - 'Luo vakio `maara`, jonka arvo on `arvot.length`.'
+    check: test
+    setup: |
+      const rivi = "tee,kahvi,mehu";
+    examples:
+      - { code: 'arvot', result: '["tee", "kahvi", "mehu"]' }
+      - { code: 'maara', result: '3' }
+    solution: |
+      const arvot = rivi.split(",");
+      const maara = arvot.length;
+  - id: js-bonus-array-has-both
+    prompt: Kirjoita funktio `molemmat(lista, a, b)`, joka palauttaa `true` vain, jos taulukossa `lista` ovat sekä `a` että `b`.
+    steps:
+      - 'Palauta `lista.includes(a) && lista.includes(b)`.'
+    check: test
+    examples:
+      - { code: 'molemmat(["maito", "munat", "leipä"], "maito", "leipä")', result: 'true' }
+      - { code: 'molemmat(["maito"], "maito", "leipä")', result: 'false' }
+    solution: |
+      function molemmat(lista, a, b) {
+        return lista.includes(a) && lista.includes(b);
+      }

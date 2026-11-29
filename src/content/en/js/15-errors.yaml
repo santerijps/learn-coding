@@ -62,10 +62,15 @@ exercises:
 cards:
   - id: js-throw-error
     prompt: 'Write a function `divide(a, b)` that throws `new Error("Cannot divide by zero")` if `b` is zero, and otherwise returns the quotient.'
+    steps:
+      - 'If `b` is equal to `0`, throw `new Error("Cannot divide by zero")`.'
+      - 'Otherwise, return `a / b`.'
     check: test
+    examples:
+      - { code: 'divide(6, 3)', result: '2' }
+      - { code: 'divide(1, 0)', throws: 'Cannot divide by zero' }
     tests:
-      - 'divide(6, 3) === 2'
-      - '(() => { try { divide(1, 0); return false; } catch (e) { return e instanceof Error && e.message === "Cannot divide by zero"; } })()'
+      - '(() => { try { divide(1, 0); return false; } catch (e) { return e instanceof Error; } })()'
     solution: |
       function divide(a, b) {
         if (b === 0) {
@@ -75,11 +80,15 @@ cards:
       }
   - id: js-try-catch-json
     prompt: Parse the string `json` into a variable `data` with `JSON.parse`. If parsing fails, set `data` to `null`.
+    steps:
+      - 'Create a variable `data` with `let`.'
+      - 'In a `try` block, set `data` to `JSON.parse(json)`.'
+      - 'In the `catch` block, set `data` to `null`.'
     check: test
     setup: |
       const json = "{ broken";
-    tests:
-      - 'data === null'
+    examples:
+      - { code: 'data', result: 'null' }
     solution: |
       let data;
       try {
@@ -89,10 +98,13 @@ cards:
       }
   - id: js-catch-message
     prompt: Write a function `safe(f)` that calls `f` and returns its return value. If `f` throws, return the error's `message` instead.
+    steps:
+      - 'In a `try` block, return `f()`.'
+      - 'In the `catch (error)` block, return `error.message`.'
     check: test
-    tests:
-      - 'safe(() => 1) === 1'
-      - 'safe(() => { throw new Error("oops"); }) === "oops"'
+    examples:
+      - { code: 'safe(() => 1)', result: '1' }
+      - { code: 'safe(() => { throw new Error("oops"); })', result: '"oops"' }
     solution: |
       function safe(f) {
         try {
@@ -103,6 +115,10 @@ cards:
       }
   - id: js-finally
     prompt: Call `risky()` so that its error is caught, and print `Done` in a finally block.
+    steps:
+      - 'In a `try` block, call `risky()`.'
+      - 'In the `catch (error)` block, print `error.message`.'
+      - 'In the `finally` block, print `"Done"`.'
     check: test
     setup: |
       function risky() {
@@ -120,19 +136,26 @@ cards:
       }
   - id: js-error-object
     prompt: 'Create a constant `error` that is a new `Error` with the message `"Oops"`, and print its message.'
+    steps:
+      - 'Create a constant `error` with the value `new Error("Oops")`.'
+      - 'Print `error.message`.'
     check: test
+    output: |
+      Oops
     tests:
       - 'error instanceof Error && error.message === "Oops"'
-      - '__logs[0] === "Oops"'
     solution: |
       const error = new Error("Oops");
       console.log(error.message);
   - id: js-throw-validate
     prompt: 'Write a function `checkAge(age)` that throws `new Error("Age cannot be negative")` if the age is below zero, and otherwise returns the age.'
+    steps:
+      - 'If `age` is less than `0`, throw `new Error("Age cannot be negative")`.'
+      - 'Otherwise, return `age`.'
     check: test
-    tests:
-      - 'checkAge(30) === 30'
-      - '(() => { try { checkAge(-1); return false; } catch (e) { return e.message === "Age cannot be negative"; } })()'
+    examples:
+      - { code: 'checkAge(30)', result: '30' }
+      - { code: 'checkAge(-1)', throws: 'Age cannot be negative' }
     solution: |
       function checkAge(age) {
         if (age < 0) {
@@ -142,13 +165,16 @@ cards:
       }
   - id: js-catch-log
     prompt: Call `load()` inside a try/catch and print the error's message if the call fails.
+    steps:
+      - 'In a `try` block, call `load()`.'
+      - 'In the `catch (error)` block, print `error.message`.'
     check: test
     setup: |
       function load() {
         throw new Error("File not found");
       }
-    tests:
-      - '__logs[0] === "File not found"'
+    output: |
+      File not found
     solution: |
       try {
         load();
@@ -157,10 +183,14 @@ cards:
       }
   - id: js-parse-number-or-throw
     prompt: 'Write a function `readNumber(text)` that returns `Number(text)`, but throws `new Error("Not a number")` if the result is NaN.'
+    steps:
+      - 'Create a constant `number` with the value `Number(text)`.'
+      - 'If `Number.isNaN(number)` is true, throw `new Error("Not a number")`.'
+      - 'Otherwise, return `number`.'
     check: test
-    tests:
-      - 'readNumber("5") === 5'
-      - '(() => { try { readNumber("cat"); return false; } catch (e) { return e.message === "Not a number"; } })()'
+    examples:
+      - { code: 'readNumber("5")', result: '5' }
+      - { code: 'readNumber("cat")', throws: 'Not a number' }
     solution: |
       function readNumber(text) {
         const number = Number(text);
@@ -171,10 +201,13 @@ cards:
       }
   - id: js-parse-or-default
     prompt: Write a function `parse(json)` that returns the result of `JSON.parse(json)`, or an empty object `{}` if parsing fails.
+    steps:
+      - 'In a `try` block, return `JSON.parse(json)`.'
+      - 'In the `catch` block, return `{}`.'
     check: test
-    tests:
-      - 'parse(''{"a": 1}'').a === 1'
-      - 'JSON.stringify(parse("broken")) === "{}"'
+    examples:
+      - { code: 'parse(''{"a": 1}'')', result: '{ a: 1 }' }
+      - { code: 'parse("broken")', result: '{}' }
     solution: |
       function parse(json) {
         try {
@@ -185,11 +218,15 @@ cards:
       }
   - id: js-try-flag
     prompt: Set the variable `succeeded` to `true` if `JSON.parse(input)` works, and to `false` if it throws.
+    steps:
+      - 'Create a variable `succeeded` with `let`.'
+      - 'In a `try` block, call `JSON.parse(input)` and then set `succeeded` to `true`.'
+      - 'In the `catch` block, set `succeeded` to `false`.'
     check: test
     setup: |
       const input = '{"ok": true}';
-    tests:
-      - 'succeeded === true'
+    examples:
+      - { code: 'succeeded', result: 'true' }
     solution: |
       let succeeded;
       try {
@@ -200,10 +237,21 @@ cards:
       }
   - id: js-error-withdraw
     prompt: 'Create a class `Account` whose constructor takes `balance` and whose method `withdraw(amount)` throws `new Error("Insufficient funds")` if the amount is more than the balance, and otherwise subtracts it.'
+    steps:
+      - 'In the constructor, set `this.balance` to `balance`.'
+      - 'Add a method `withdraw(amount)`:'
+      - - 'If `amount` is greater than `this.balance`, throw `new Error("Insufficient funds")`.'
+        - 'Otherwise, subtract `amount` from `this.balance`.'
     check: test
+    examples:
+      - code: |
+          const a = new Account(50);
+          a.withdraw(20);
+          a.balance
+        result: '30'
+      - { code: 'new Account(10).withdraw(20)', throws: 'Insufficient funds' }
     tests:
-      - '(() => { const a = new Account(50); a.withdraw(20); return a.balance === 30; })()'
-      - '(() => { const a = new Account(10); try { a.withdraw(20); return false; } catch (e) { return e.message === "Insufficient funds" && a.balance === 10; } })()'
+      - '(() => { const a = new Account(10); try { a.withdraw(20); } catch {} return a.balance === 10; })()'
     solution: |
       class Account {
         constructor(balance) {
@@ -217,11 +265,18 @@ cards:
         }
       }
   - id: js-error-parse-numbers
-    prompt: 'Write a function `parseNumbers(texts)` that converts an array of strings to numbers with `Number` and returns them. If one of them is NaN, throw `` new Error(`Not a number: ${text}`) ``.'
+    prompt: 'Write a function `parseNumbers(texts)` that converts an array of strings to numbers. If a string isn''t a number, throw an error that names it.'
+    steps:
+      - 'Create an empty array `numbers`.'
+      - 'For each `text` of `texts`:'
+      - - 'Create a constant `n` with the value `Number(text)`.'
+        - 'If `Number.isNaN(n)`, throw `` new Error(`Not a number: ${text}`) ``.'
+        - 'Otherwise, push `n` to `numbers`.'
+      - 'Return `numbers`.'
     check: test
-    tests:
-      - 'parseNumbers(["1", "2.5"]).join(",") === "1,2.5"'
-      - '(() => { try { parseNumbers(["1", "x"]); return false; } catch (e) { return e.message === "Not a number: x"; } })()'
+    examples:
+      - { code: 'parseNumbers(["1", "2.5"])', result: '[1, 2.5]' }
+      - { code: 'parseNumbers(["1", "x"])', throws: 'Not a number: x' }
     solution: |
       function parseNumbers(texts) {
         const numbers = [];
@@ -236,10 +291,13 @@ cards:
       }
   - id: js-error-read-setting
     prompt: 'Write a function `readSetting(json, key)` that parses the JSON string and returns the value of the property `key`. If parsing fails, return `null`.'
+    steps:
+      - 'In a `try` block, parse `json` into a constant `settings` and return `settings[key]`.'
+      - 'In the `catch` block, return `null`.'
     check: test
-    tests:
-      - 'readSetting(''{"theme":"dark"}'', "theme") === "dark"'
-      - 'readSetting("oops", "theme") === null'
+    examples:
+      - { code: 'readSetting(''{"theme":"dark"}'', "theme")', result: '"dark"' }
+      - { code: 'readSetting("oops", "theme")', result: 'null' }
     solution: |
       function readSetting(json, key) {
         try {
@@ -248,4 +306,111 @@ cards:
         } catch {
           return null;
         }
+      }
+bonus:
+  - id: js-bonus-throw-empty-name
+    prompt: 'Write a function `checkName(name)` that throws `new Error("Name is required")` if `name` is an empty string, and otherwise returns the name.'
+    steps:
+      - 'If `name` is equal to `""`, throw `new Error("Name is required")`.'
+      - 'Otherwise, return `name`.'
+    check: test
+    examples:
+      - { code: 'checkName("Ada")', result: '"Ada"' }
+      - { code: 'checkName("")', throws: 'Name is required' }
+    solution: |
+      function checkName(name) {
+        if (name === "") {
+          throw new Error("Name is required");
+        }
+        return name;
+      }
+  - id: js-bonus-catch-default-number
+    prompt: Write a function `toNumberOrZero(text)` that returns `readNumber(text)`, or `0` if `readNumber` throws.
+    steps:
+      - 'In a `try` block, return `readNumber(text)`.'
+      - 'In the `catch` block, return `0`.'
+    check: test
+    setup: |
+      function readNumber(text) {
+        const n = Number(text);
+        if (Number.isNaN(n)) {
+          throw new Error("Not a number");
+        }
+        return n;
+      }
+    examples:
+      - { code: 'toNumberOrZero("12")', result: '12' }
+      - { code: 'toNumberOrZero("dog")', result: '0' }
+    solution: |
+      function toNumberOrZero(text) {
+        try {
+          return readNumber(text);
+        } catch {
+          return 0;
+        }
+      }
+  - id: js-bonus-finally-count
+    prompt: Call `save()` inside try/catch. Print the error's message if it fails, and in a `finally` block add one to the variable `attempts`.
+    steps:
+      - 'In a `try` block, call `save()`.'
+      - 'In the `catch (error)` block, print `error.message`.'
+      - 'In the `finally` block, add one to `attempts`.'
+    check: test
+    setup: |
+      let attempts = 0;
+      function save() {
+        throw new Error("Disk full");
+      }
+    examples:
+      - { code: 'attempts', result: '1' }
+    output: Disk full
+    solution: |
+      try {
+        save();
+      } catch (error) {
+        console.log(error.message);
+      } finally {
+        attempts++;
+      }
+  - id: js-bonus-parse-name
+    prompt: Write a function `nameFromJson(json)` that parses the JSON string and returns its `name`. If parsing fails, return `"unknown"`.
+    steps:
+      - 'In a `try` block, parse `json` into a constant `data` and return `data.name`.'
+      - 'In the `catch` block, return `"unknown"`.'
+    check: test
+    examples:
+      - { code: 'nameFromJson(''{"name": "Ada"}'')', result: '"Ada"' }
+      - { code: 'nameFromJson("{ oops")', result: '"unknown"' }
+    solution: |
+      function nameFromJson(json) {
+        try {
+          const data = JSON.parse(json);
+          return data.name;
+        } catch {
+          return "unknown";
+        }
+      }
+  - id: js-bonus-error-count-valid
+    prompt: Write a function `countValid(texts)` that returns how many of the JSON strings in `texts` can be parsed. Count with a loop and try/catch.
+    steps:
+      - 'Create a variable `count` with the value `0`.'
+      - 'For each `text` of `texts`:'
+      - ['In a `try` block, call `JSON.parse(text)` and then add one to `count`.', 'In the `catch` block, do nothing.']
+      - 'Return `count`.'
+    check: test
+    examples:
+      - { code: 'countValid([''{"a": 1}'', "oops", "[1, 2]"])', result: '2' }
+      - { code: 'countValid([])', result: '0' }
+    solution: |
+      function countValid(texts) {
+        let count = 0;
+        for (const text of texts) {
+          try {
+            JSON.parse(text);
+            count++;
+          } catch {
+            // Not valid JSON: don't count it.
+          }
+        }
+        return count;
       }

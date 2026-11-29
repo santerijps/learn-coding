@@ -60,22 +60,22 @@ cards:
   - id: py-print-text
     prompt: Tulosta teksti `Hei maailma`.
     check: test
-    tests:
-      - '__logs == ["Hei maailma"]'
+    output: |
+      Hei maailma
     solution: |
       print("Hei maailma")
   - id: py-print-number
     prompt: Tulosta luku `42`.
     check: test
-    tests:
-      - '__logs == ["42"]'
+    output: |
+      42
     solution: |
       print(42)
   - id: py-print-calc
     prompt: Tulosta laskutoimituksen `7 * 6` tulos.
     check: test
-    tests:
-      - '__logs == ["42"]'
+    output: |
+      42
     solution: |
       print(7 * 6)
   - id: py-comment
@@ -86,43 +86,86 @@ cards:
   - id: py-print-two-lines
     prompt: Tulosta kaksi riviä, ensin `Hei` ja sitten `Moi`.
     check: test
-    tests:
-      - '__logs == ["Hei", "Moi"]'
+    output: |
+      Hei
+      Moi
     solution: |
       print("Hei")
       print("Moi")
   - id: py-print-multi-args
     prompt: Tulosta yhdellä `print`-kutsulla teksti `Vastaus:` ja luku `42` kahtena argumenttina.
     check: test
-    tests:
-      - '__logs == ["Vastaus: 42"]'
+    output: |
+      Vastaus: 42
     solution: |
       print("Vastaus:", 42)
   - id: py-floor-division
     prompt: Tulosta kokonaislukujaon `17 // 5` tulos.
     check: test
-    tests:
-      - '__logs == ["3"]'
+    output: |
+      3
     solution: |
       print(17 // 5)
   - id: py-modulo
     prompt: Tulosta jakojäännös, kun `17` jaetaan viidellä.
     check: test
-    tests:
-      - '__logs == ["2"]'
+    output: |
+      2
     solution: |
       print(17 % 5)
   - id: py-power
     prompt: Tulosta `2` potenssiin `10`.
     check: test
-    tests:
-      - '__logs == ["1024"]'
+    output: |
+      1024
     solution: |
       print(2 ** 10)
   - id: py-print-division
     prompt: Tulosta jakolaskun `7 / 2` tulos.
     check: test
-    tests:
-      - '__logs == ["3.5"]'
+    output: |
+      3.5
     solution: |
       print(7 / 2)
+bonus:
+  - id: py-bonus-print-goodbye
+    prompt: Tulosta teksti `Näkemiin`.
+    check: test
+    output: Näkemiin
+    solution: |
+      print("Näkemiin")
+  - id: py-bonus-print-product
+    prompt: Tulosta laskutoimituksen `8 * 4` tulos.
+    check: test
+    output: '32'
+    solution: |
+      print(8 * 4)
+  - id: py-bonus-print-three-lines
+    prompt: Tulosta kolme riviä, `Paikoillenne`, `Valmiit` ja `Nyt`, tässä järjestyksessä.
+    check: test
+    output: |
+      Paikoillenne
+      Valmiit
+      Nyt
+    solution: |
+      print("Paikoillenne")
+      print("Valmiit")
+      print("Nyt")
+  - id: py-bonus-print-floor-and-rest
+    prompt: Tulosta kokonaislukujakolaskun `23 // 4` tulos ja seuraavalle riville jakojäännös `23 % 4`.
+    steps:
+      - 'Tulosta `23 // 4`.'
+      - 'Tulosta `23 % 4`.'
+    check: test
+    output: |
+      5
+      3
+    solution: |
+      print(23 // 4)
+      print(23 % 4)
+  - id: py-bonus-print-label-power
+    prompt: Tulosta yhdellä `print`-kutsulla teksti `Neliö:` ja lausekkeen `9 ** 2` tulos kahtena argumenttina.
+    check: test
+    output: 'Neliö: 81'
+    solution: |
+      print("Neliö:", 9 ** 2)

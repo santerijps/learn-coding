@@ -67,59 +67,68 @@ cards:
   - id: js-arrow-basic
     prompt: Kirjoita nuolifunktio `tuplaa`, joka palauttaa luvun kaksinkertaisena.
     check: test
+    examples:
+      - { code: 'tuplaa(4)', result: '8' }
     tests:
-      - 'tuplaa(4) === 8'
       - '!Object.hasOwn(tuplaa, "prototype")'
     solution: |
       const tuplaa = (x) => x * 2;
   - id: js-arrow-boolean
     prompt: Kirjoita nuolifunktio `onTyhja(s)`, joka palauttaa `true`, jos merkkijono on tyhjä.
     check: test
+    examples:
+      - { code: 'onTyhja("")', result: 'true' }
+      - { code: 'onTyhja("a")', result: 'false' }
     tests:
-      - 'onTyhja("") === true'
-      - 'onTyhja("a") === false'
       - '!Object.hasOwn(onTyhja, "prototype")'
     solution: |
       const onTyhja = (s) => s.length === 0;
   - id: js-default-param
     prompt: 'Kirjoita funktio `tervehdi(nimi)`, joka palauttaa `` `Hei ${nimi}!` ``. Jos nimeä ei anneta, käytetään oletusarvoa `"vieras"`.'
     check: test
-    tests:
-      - 'tervehdi("Ada") === "Hei Ada!"'
-      - 'tervehdi() === "Hei vieras!"'
+    examples:
+      - { code: 'tervehdi("Ada")', result: '"Hei Ada!"' }
+      - { code: 'tervehdi()', result: '"Hei vieras!"' }
     solution: |
       const tervehdi = (nimi = "vieras") => `Hei ${nimi}!`;
   - id: js-callback
     prompt: Kirjoita funktio `suorita(f)`, joka kutsuu sille annettua funktiota ja palauttaa sen paluuarvon.
     check: test
-    tests:
-      - 'suorita(() => 5) === 5'
-      - 'suorita(() => "ok") === "ok"'
+    examples:
+      - { code: 'suorita(() => 5)', result: '5' }
+      - { code: 'suorita(() => "ok")', result: '"ok"' }
     solution: |
       const suorita = (f) => f();
   - id: js-arrow-two-params
     prompt: Kirjoita nuolifunktio `keskiarvo(a, b)`, joka palauttaa kahden luvun keskiarvon.
     check: test
+    examples:
+      - { code: 'keskiarvo(2, 4)', result: '3' }
+      - { code: 'keskiarvo(1, 2)', result: '1.5' }
     tests:
-      - 'keskiarvo(2, 4) === 3'
-      - 'keskiarvo(1, 2) === 1.5'
       - '!Object.hasOwn(keskiarvo, "prototype")'
     solution: |
       const keskiarvo = (a, b) => (a + b) / 2;
   - id: js-arrow-no-params
     prompt: 'Kirjoita parametriton nuolifunktio `moikkaa`, joka palauttaa merkkijonon `"Moi!"`.'
     check: test
+    examples:
+      - { code: 'moikkaa()', result: '"Moi!"' }
     tests:
-      - 'moikkaa() === "Moi!"'
       - '!Object.hasOwn(moikkaa, "prototype")'
     solution: |
       const moikkaa = () => "Moi!";
   - id: js-arrow-block-body
     prompt: 'Kirjoita aaltosulkeellinen nuolifunktio `luokittele(x)`, joka palauttaa `"iso"`, jos `x` on yli 100, ja muuten `"pieni"`.'
+    steps:
+      - 'Kirjoita `const luokittele = (x) => { … };`'
+      - 'Aaltosulkeiden sisällä: jos `x` on suurempi kuin `100`, palauta `"iso"`.'
+      - 'Muuten palauta `"pieni"`.'
     check: test
+    examples:
+      - { code: 'luokittele(150)', result: '"iso"' }
+      - { code: 'luokittele(100)', result: '"pieni"' }
     tests:
-      - 'luokittele(150) === "iso"'
-      - 'luokittele(100) === "pieni"'
       - '!Object.hasOwn(luokittele, "prototype")'
     solution: |
       const luokittele = (x) => {
@@ -129,18 +138,26 @@ cards:
         return "pieni";
       };
   - id: js-default-exponent
-    prompt: Kirjoita funktio `potenssi(kanta, eksponentti)`, jossa eksponentin oletusarvo on `2`.
+    prompt: 'Kirjoita funktio `potenssi(kanta, eksponentti)`, joka palauttaa `kanta`-luvun potenssiin `eksponentti`. Eksponentin oletusarvo on `2`.'
     check: test
-    tests:
-      - 'potenssi(3) === 9'
-      - 'potenssi(2, 3) === 8'
+    examples:
+      - { code: 'potenssi(3)', result: '9' }
+      - { code: 'potenssi(2, 3)', result: '8' }
     solution: |
       const potenssi = (kanta, eksponentti = 2) => kanta ** eksponentti;
   - id: js-callback-twice
     prompt: Kirjoita funktio `kahdesti(f)`, joka kutsuu sille annettua funktiota kaksi kertaa.
+    steps:
+      - 'Parametri `f` on funktio.'
+      - 'Kutsu `f()` kerran.'
+      - 'Kutsu `f()` toisen kerran.'
     check: test
-    tests:
-      - '(() => { let n = 0; kahdesti(() => n++); return n === 2; })()'
+    examples:
+      - code: |
+          let kutsuja = 0;
+          kahdesti(() => kutsuja++);
+          kutsuja
+        result: '2'
     solution: |
       const kahdesti = (f) => {
         f();
@@ -149,33 +166,110 @@ cards:
   - id: js-callback-apply
     prompt: Kirjoita funktio `sovella(f, x)`, joka kutsuu funktiota `f` argumentilla `x` ja palauttaa tuloksen.
     check: test
-    tests:
-      - 'sovella((n) => n + 1, 1) === 2'
-      - 'sovella((s) => s.length, "abc") === 3'
+    examples:
+      - { code: 'sovella((n) => n + 1, 1)', result: '2' }
+      - { code: 'sovella((s) => s.length, "abc")', result: '3' }
     solution: |
       const sovella = (f, x) => f(x);
   - id: js-arrow-initial
-    prompt: 'Kirjoita nuolifunktio `alkukirjain(nimi)`, joka palauttaa nimen ensimmäisen kirjaimen isona ja pisteen perässä: `alkukirjain("ada")` palauttaa `"A."`.'
+    prompt: 'Kirjoita nuolifunktio `alkukirjain(nimi)`, joka palauttaa nimen ensimmäisen kirjaimen isona ja sen perässä pisteen.'
+    steps:
+      - 'Ota ensimmäinen kirjain: `nimi[0]`.'
+      - 'Muuta se isoksi metodilla `.toUpperCase()`.'
+      - 'Palauta se niin, että loppuun on lisätty `"."`.'
     check: test
-    tests:
-      - 'alkukirjain("ada") === "A." && alkukirjain("Linus") === "L."'
+    examples:
+      - { code: 'alkukirjain("ada")', result: '"A."' }
+      - { code: 'alkukirjain("Linus")', result: '"L."' }
     solution: |
       const alkukirjain = (nimi) => `${nimi[0].toUpperCase()}.`;
   - id: js-arrow-tax-default
-    prompt: 'Kirjoita nuolifunktio `verollinen(hinta, vero)`, joka palauttaa hinnan veron kanssa: `hinta * (1 + vero)`. Veron oletusarvo on `0.25`.'
+    prompt: 'Kirjoita nuolifunktio `verollinen(hinta, vero)`, joka palauttaa hinnan veron kanssa. Veron oletusarvo on `0.25`.'
+    steps:
+      - 'Anna parametrille `vero` oletusarvo `0.25` parametrilistassa.'
+      - 'Palauta `hinta * (1 + vero)`.'
     check: test
-    tests:
-      - 'verollinen(100) === 125'
-      - 'verollinen(100, 0.5) === 150'
+    examples:
+      - { code: 'verollinen(100)', result: '125' }
+      - { code: 'verollinen(100, 0.5)', result: '150' }
     solution: |
       const verollinen = (hinta, vero = 0.25) => hinta * (1 + vero);
   - id: js-arrow-describe
-    prompt: 'Kirjoita funktio `kuvaa(n, f)`, joka kutsuu funktiota `f` luvulla `n` ja palauttaa merkkijonon kuten `"3 → 6"`: luvun, nuolen `→` ja tuloksen.'
+    prompt: 'Kirjoita funktio `kuvaa(n, f)`, joka palauttaa merkkijonon, jossa on `n`, nuoli `→` ja kutsun `f(n)` tulos.'
+    steps:
+      - 'Kutsu funktiota `f` luvulla `n`: `f(n)`.'
+      - 'Palauta template literal: `n`, sitten ` → ` ja sitten kutsun `f(n)` tulos.'
     check: test
-    tests:
-      - 'kuvaa(3, (x) => x * 2) === "3 → 6"'
-      - 'kuvaa(5, (x) => x + 1) === "5 → 6"'
+    examples:
+      - { code: 'kuvaa(3, (x) => x * 2)', result: '"3 → 6"' }
+      - { code: 'kuvaa(5, (x) => x + 1)', result: '"5 → 6"' }
     solution: |
       function kuvaa(n, f) {
         return `${n} → ${f(n)}`;
       }
+bonus:
+  - id: js-bonus-arrow-half
+    prompt: Kirjoita nuolifunktio `puolita`, joka palauttaa luvun jaettuna kahdella.
+    check: test
+    examples:
+      - { code: 'puolita(10)', result: '5' }
+      - { code: 'puolita(3)', result: '1.5' }
+    tests:
+      - '!Object.hasOwn(puolita, "prototype")'
+    solution: |
+      const puolita = (x) => x / 2;
+  - id: js-bonus-arrow-is-positive
+    prompt: Kirjoita nuolifunktio `onPositiivinen(n)`, joka palauttaa `true`, jos luku on suurempi kuin nolla.
+    check: test
+    examples:
+      - { code: 'onPositiivinen(5)', result: 'true' }
+      - { code: 'onPositiivinen(0)', result: 'false' }
+    tests:
+      - '!Object.hasOwn(onPositiivinen, "prototype")'
+    solution: |
+      const onPositiivinen = (n) => n > 0;
+  - id: js-bonus-arrow-default-currency
+    prompt: Kirjoita nuolifunktio `muotoileHinta(summa, valuutta)`, joka palauttaa merkkijonon kuten `"5 €"`. Valuutan oletusarvo on `"€"`.
+    steps:
+      - 'Anna parametrille `valuutta` oletusarvo `"€"` parametrilistassa.'
+      - 'Palauta `` `${summa} ${valuutta}` ``.'
+    check: test
+    examples:
+      - { code: 'muotoileHinta(5)', result: '"5 €"' }
+      - { code: 'muotoileHinta(10, "$")', result: '"10 $"' }
+    solution: |
+      const muotoileHinta = (summa, valuutta = "€") => `${summa} ${valuutta}`;
+  - id: js-bonus-arrow-callback-twice-value
+    prompt: Kirjoita funktio `kahdesti(f, x)`, joka kutsuu funktiota `f` arvolla `x`, kutsuu sitten `f`:ää uudelleen sen tuloksella ja palauttaa lopputuloksen.
+    steps:
+      - 'Kutsu `f(x)` ja tallenna tulos vakioon `kerran`.'
+      - 'Palauta `f(kerran)`.'
+    check: test
+    examples:
+      - { code: 'kahdesti((n) => n + 3, 1)', result: '7' }
+      - { code: 'kahdesti((s) => s + "!", "moi")', result: '"moi!!"' }
+    solution: |
+      const kahdesti = (f, x) => {
+        const kerran = f(x);
+        return f(kerran);
+      };
+  - id: js-bonus-arrow-grade
+    prompt: 'Kirjoita aaltosulkeellinen nuolifunktio `tulos(pisteet)`, joka palauttaa `"läpi"`, jos `pisteet` on vähintään 50, ja muuten `"hylätty"`.'
+    steps:
+      - 'Kirjoita `const tulos = (pisteet) => { … };`'
+      - 'Aaltosulkeiden sisällä: jos `pisteet` on vähintään `50`, palauta `"läpi"`.'
+      - 'Muuten palauta `"hylätty"`.'
+    check: test
+    examples:
+      - { code: 'tulos(75)', result: '"läpi"' }
+      - { code: 'tulos(50)', result: '"läpi"' }
+      - { code: 'tulos(49)', result: '"hylätty"' }
+    tests:
+      - '!Object.hasOwn(tulos, "prototype")'
+    solution: |
+      const tulos = (pisteet) => {
+        if (pisteet >= 50) {
+          return "läpi";
+        }
+        return "hylätty";
+      };

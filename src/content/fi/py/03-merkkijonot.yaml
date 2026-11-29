@@ -73,8 +73,8 @@ cards:
     check: test
     setup: |
       nimi = "Ada"
-    tests:
-      - 'tervehdys == "Hei Ada!"'
+    examples:
+      - { code: 'tervehdys', result: '"Hei Ada!"' }
     solution: |
       tervehdys = f"Hei {nimi}!"
   - id: py-fstring-expression
@@ -83,8 +83,8 @@ cards:
     setup: |
       kpl = 3
       hinta = 4
-    tests:
-      - 'kuvaus == "Hinta: 12 €"'
+    examples:
+      - { code: 'kuvaus', result: '"Hinta: 12 €"' }
     solution: |
       kuvaus = f"Hinta: {kpl * hinta} €"
   - id: py-len
@@ -92,8 +92,8 @@ cards:
     check: test
     setup: |
       sana = "ohjelmointi"
-    tests:
-      - 'pituus == 11'
+    examples:
+      - { code: 'pituus', result: '11' }
     solution: |
       pituus = len(sana)
   - id: py-upper
@@ -101,8 +101,8 @@ cards:
     check: test
     setup: |
       huuto = "apua"
-    tests:
-      - 'isona == "APUA"'
+    examples:
+      - { code: 'isona', result: '"APUA"' }
     solution: |
       isona = huuto.upper()
   - id: py-strip
@@ -110,8 +110,8 @@ cards:
     check: test
     setup: |
       syote = "  hei  "
-    tests:
-      - 'siisti == "hei"'
+    examples:
+      - { code: 'siisti', result: '"hei"' }
     solution: |
       siisti = syote.strip()
   - id: py-in-string
@@ -119,8 +119,8 @@ cards:
     check: test
     setup: |
       lause = "Rakastan koodia"
-    tests:
-      - 'loytyi is True'
+    examples:
+      - { code: 'loytyi', result: 'True' }
     solution: |
       loytyi = "koodi" in lause
   - id: py-slice
@@ -128,8 +128,8 @@ cards:
     check: test
     setup: |
       teksti = "Python"
-    tests:
-      - 'alku == "Pyt"'
+    examples:
+      - { code: 'alku', result: '"Pyt"' }
     solution: |
       alku = teksti[:3]
   - id: py-last-char
@@ -137,8 +137,8 @@ cards:
     check: test
     setup: |
       sana = "koodi"
-    tests:
-      - 'viimeinen == "i"'
+    examples:
+      - { code: 'viimeinen', result: '"i"' }
     solution: |
       viimeinen = sana[-1]
   - id: py-split
@@ -146,8 +146,8 @@ cards:
     check: test
     setup: |
       lause = "opi koodia nopeasti"
-    tests:
-      - 'sanat == ["opi", "koodia", "nopeasti"]'
+    examples:
+      - { code: 'sanat', result: '["opi", "koodia", "nopeasti"]' }
     solution: |
       sanat = lause.split()
   - id: py-join
@@ -155,36 +155,97 @@ cards:
     check: test
     setup: |
       osat = ["home", "ada", "koodi"]
-    tests:
-      - 'polku == "home/ada/koodi"'
+    examples:
+      - { code: 'polku', result: '"home/ada/koodi"' }
     solution: |
       polku = "/".join(osat)
   - id: py-str-initials
-    prompt: 'Luo muuttuja `nimikirjaimet`, jossa on `etunimi`- ja `sukunimi`-merkkijonojen alkukirjaimet isoina ja niiden perässä pisteet: nimille `"ada"` ja `"lovelace"` se on `"A.L."`.'
+    prompt: 'Luo muuttuja `nimikirjaimet`, jossa on `etunimi`- ja `sukunimi`-merkkijonojen alkukirjaimet isoina, kummankin perässä piste.'
+    steps:
+      - 'Ota kummankin nimen ensimmäinen kirjain: `etunimi[0]` ja `sukunimi[0]`.'
+      - 'Laita ne f-merkkijonoon, kummankin perään piste: `f"{…}.{…}."`.'
+      - 'Muuta koko merkkijono isoiksi kirjaimiksi metodilla `.upper()`.'
     check: test
     setup: |
       etunimi = "ada"
       sukunimi = "lovelace"
-    tests:
-      - 'nimikirjaimet == "A.L."'
+    examples:
+      - { code: 'nimikirjaimet', result: '"A.L."' }
     solution: |
       nimikirjaimet = f"{etunimi[0]}.{sukunimi[0]}.".upper()
   - id: py-str-letter-count
-    prompt: 'Luo merkkijonosta `sana` muuttuja `kuvaus`, esimerkiksi `"banaani: 7 kirjainta"`. Käytä f-merkkijonoa ja `len`-funktiota.'
+    prompt: 'Luo muuttuja `kuvaus`, joka kertoo, montako kirjainta merkkijonossa `sana` on, esimerkiksi `"banaani: 7 kirjainta"`.'
+    steps:
+      - 'Käytä f-merkkijonoa.'
+      - 'Laita alkuun `sana`, sitten `: `, sitten `len(sana)` ja lopuksi ` kirjainta`.'
     check: test
     setup: |
       sana = "banaani"
-    tests:
-      - 'kuvaus == "banaani: 7 kirjainta"'
+    examples:
+      - { code: 'kuvaus', result: '"banaani: 7 kirjainta"' }
     solution: |
       kuvaus = f"{sana}: {len(sana)} kirjainta"
   - id: py-str-clean-label
-    prompt: 'Luo muuttuja `siisti`, jossa välilyönnit on poistettu `syote`-merkkijonon alusta ja lopusta ja teksti on isoilla kirjaimilla. Luo sitten `kuvaus`, esimerkiksi `"HEI (3)"`: siisti teksti ja sen pituus suluissa.'
+    prompt: 'Siisti `syote`-merkkijonon teksti ja luo kuvaus, jossa on siisti teksti ja sen pituus, esimerkiksi `"HEI (3)"`.'
+    steps:
+      - 'Luo muuttuja `siisti`, jonka arvo on `syote.strip().upper()`.'
+      - 'Luo muuttuja `kuvaus` f-merkkijonolla: `siisti`, välilyönti ja sitten `len(siisti)` suluissa.'
     check: test
     setup: |
       syote = "  hei  "
-    tests:
-      - 'siisti == "HEI" and kuvaus == "HEI (3)"'
+    examples:
+      - { code: 'siisti', result: '"HEI"' }
+      - { code: 'kuvaus', result: '"HEI (3)"' }
     solution: |
       siisti = syote.strip().upper()
       kuvaus = f"{siisti} ({len(siisti)})"
+bonus:
+  - id: py-bonus-fstring-welcome
+    prompt: Luo muuttuja `tervetuloa`, esimerkiksi `"Tervetuloa, Grace!"`. Rakenna se f-merkkijonolla muuttujasta `nimi`.
+    check: test
+    setup: |
+      nimi = "Grace"
+    examples:
+      - { code: 'tervetuloa', result: '"Tervetuloa, Grace!"' }
+    solution: |
+      tervetuloa = f"Tervetuloa, {nimi}!"
+  - id: py-bonus-lower
+    prompt: Muuta merkkijono `sahkoposti` pieniksi kirjaimiksi muuttujaan `pienena`.
+    check: test
+    setup: |
+      sahkoposti = "Ada@Example.COM"
+    examples:
+      - { code: 'pienena', result: '"ada@example.com"' }
+    solution: |
+      pienena = sahkoposti.lower()
+  - id: py-bonus-startswith
+    prompt: Tarkista, alkaako `url` tekstillä `"https"`, ja tallenna tulos muuttujaan `on_suojattu`.
+    check: test
+    setup: |
+      url = "https://esimerkki.fi"
+    examples:
+      - { code: 'on_suojattu', result: 'True' }
+    solution: |
+      on_suojattu = url.startswith("https")
+  - id: py-bonus-slice-year
+    prompt: Tallenna päivämäärämerkkijonon `pvm` vuosi (neljä ensimmäistä merkkiä) muuttujaan `vuosi`.
+    check: test
+    setup: |
+      pvm = "2026-11-29"
+    examples:
+      - { code: 'vuosi', result: '"2026"' }
+    solution: |
+      vuosi = pvm[:4]
+  - id: py-bonus-str-slug
+    prompt: 'Luo verkko-osoitetta varten muuttuja `polku` merkkijonosta `otsikko`: poista välilyönnit alusta ja lopusta, muuta se pieniksi kirjaimiksi ja korvaa jäljelle jäävät välilyönnit merkillä `-`.'
+    steps:
+      - 'Poista välilyönnit alusta ja lopusta: `otsikko.strip()`.'
+      - 'Muuta tulos pieniksi kirjaimiksi metodilla `.lower()`.'
+      - 'Korvaa jokainen `" "` merkillä `"-"`: `.replace(" ", "-")`.'
+    check: test
+    setup: |
+      otsikko = "  Opi Koodaamaan  "
+    examples:
+      - { code: 'polku', result: '"opi-koodaamaan"' }
+    solution: |
+      polku = otsikko.strip().lower().replace(" ", "-")

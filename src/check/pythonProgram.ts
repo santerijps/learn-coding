@@ -5,7 +5,9 @@
  *
  * The answer runs after `setup` in a fresh namespace with stdout captured. Tests are Python
  * expressions evaluated in that namespace; they can read `__logs` (printed lines as strings).
- * Tests can also call `__raises(f, ErrorType, message)`.
+ * Tests can also call `__raises(f, ErrorType, message)`, `__eq(a, b)` (equality, but `True`,
+ * `False` and `None` must match exactly) and `__ex(src)` (runs lines of code in a copy of the
+ * namespace and returns the value of the last line).
  * Strings are embedded as JSON literals, which are valid Python string literals.
  */
 export function buildPythonProgram(setup: string, code: string, tests: string[], output: 'return' | 'print'): string {
@@ -21,7 +23,16 @@ export function buildPythonProgram(setup: string, code: string, tests: string[],
     '    except Exception:',
     '        return False',
     '    return False',
-    '__ns = {"__name__": "__main__", "__raises": __raises}',
+    'def __eq(a, b):',
+    '    if b is None or isinstance(b, bool) or a is None or isinstance(a, bool):',
+    '        return a is b',
+    '    return a == b',
+    'def __ex(src):',
+    '    ns = dict(__ns)',
+    '    *body, last = src.strip().split("\\n")',
+    '    exec("\\n".join(body), ns)',
+    '    return eval(last, ns)',
+    '__ns = {"__name__": "__main__", "__raises": __raises, "__eq": __eq, "__ex": __ex}',
     '__buf = __io.StringIO()',
     `__src = ${j(setup)} + "\\n" + ${j(code)}`,
     'with __ctx.redirect_stdout(__buf):',

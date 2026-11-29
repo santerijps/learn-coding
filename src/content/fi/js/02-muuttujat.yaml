@@ -59,45 +59,56 @@ cards:
   - id: js-const-string
     prompt: Luo vakio `nimi`, jonka arvo on merkkijono `"Ada"`.
     check: test
+    examples:
+      - { code: 'nimi', result: '"Ada"' }
     tests:
-      - 'nimi === "Ada"'
       - '__isConst(() => { nimi = "x"; })'
     solution: |
       const nimi = "Ada";
   - id: js-let-counter
     prompt: Luo muuttuja `laskuri`, jonka arvo on `0` ja jonka arvoa voi myöhemmin muuttaa.
     check: test
+    examples:
+      - { code: 'laskuri', result: '0' }
     tests:
-      - 'laskuri === 0'
       - '!__isConst(() => { laskuri = laskuri; })'
     solution: |
       let laskuri = 0;
   - id: js-let-update
     prompt: Luo muuttuja `pisteet` arvolla `10` ja kasvata sen arvoa sitten viidellä.
+    steps:
+      - 'Luo `let`-muuttuja `pisteet` ja anna sille arvo `10`.'
+      - 'Aseta `pisteet`-muuttujan arvoksi `pisteet + 5`.'
     check: test
-    tests:
-      - 'pisteet === 15'
+    examples:
+      - { code: 'pisteet', result: '15' }
     solution: |
       let pisteet = 10;
       pisteet = pisteet + 5;
   - id: js-const-calc
     prompt: Luo vakiot `leveys` (4) ja `korkeus` (3) sekä vakio `ala`, joka on niiden tulo.
     check: test
-    tests:
-      - 'leveys === 4 && korkeus === 3'
-      - 'ala === 12'
+    examples:
+      - { code: 'leveys', result: '4' }
+      - { code: 'korkeus', result: '3' }
+      - { code: 'ala', result: '12' }
     solution: |
       const leveys = 4;
       const korkeus = 3;
       const ala = leveys * korkeus;
   - id: js-swap-temp
     prompt: Vaihda muuttujien `a` ja `b` arvot keskenään apumuuttujan avulla.
+    steps:
+      - 'Tallenna `a`:n arvo vakioon `apu`.'
+      - 'Aseta `a`:n arvoksi `b`:n arvo.'
+      - 'Aseta `b`:n arvoksi `apu`:n arvo.'
     check: test
     setup: |
       let a = 1;
       let b = 2;
-    tests:
-      - 'a === 2 && b === 1'
+    examples:
+      - { code: 'a', result: '2' }
+      - { code: 'b', result: '1' }
     hint: Tallenna `a`:n arvo ensin apumuuttujaan, esimerkiksi `const apu = a;`.
     solution: |
       const apu = a;
@@ -106,16 +117,20 @@ cards:
   - id: js-const-number
     prompt: Luo vakio `vuosi`, jonka arvo on luku `2026`.
     check: test
+    examples:
+      - { code: 'vuosi', result: '2026' }
     tests:
-      - 'vuosi === 2026'
       - '__isConst(() => { vuosi = 1; })'
     solution: |
       const vuosi = 2026;
   - id: js-let-decrease
     prompt: Luo muuttuja `elamat` arvolla `3` ja vähennä sen arvoa sitten yhdellä.
+    steps:
+      - 'Luo `let`-muuttuja `elamat` ja anna sille arvo `3`.'
+      - 'Aseta `elamat`-muuttujan arvoksi `elamat - 1`.'
     check: test
-    tests:
-      - 'elamat === 2'
+    examples:
+      - { code: 'elamat', result: '2' }
     solution: |
       let elamat = 3;
       elamat = elamat - 1;
@@ -124,15 +139,19 @@ cards:
     check: test
     setup: |
       const luku = 21;
-    tests:
-      - 'tupla === 42'
+    examples:
+      - { code: 'tupla', result: '42' }
     solution: |
       const tupla = luku * 2;
   - id: js-let-reassign-string
     prompt: 'Luo muuttuja `tila`, jonka arvo on `"ladataan"`, ja vaihda sen arvoksi sitten `"valmis"`.'
+    steps:
+      - 'Luo `let`-muuttuja `tila` ja anna sille arvo `"ladataan"`.'
+      - 'Aseta `tila`-muuttujan arvoksi `"valmis"`.'
     check: test
+    examples:
+      - { code: 'tila', result: '"valmis"' }
     tests:
-      - 'tila === "valmis"'
       - '!__isConst(() => { tila = tila; })'
     solution: |
       let tila = "ladataan";
@@ -140,18 +159,27 @@ cards:
   - id: js-log-variable
     prompt: 'Luo vakio `viesti`, jonka arvo on `"Moi"`, ja tulosta se konsoliin.'
     check: test
-    tests:
-      - 'viesti === "Moi"'
-      - '__logs[0] === "Moi"'
+    examples:
+      - { code: 'viesti', result: '"Moi"' }
+    output: |
+      Moi
     solution: |
       const viesti = "Moi";
       console.log(viesti);
   - id: js-vars-total-log
     prompt: 'Luo vakiot `hinta` (12) ja `maara` (3), vakio `yhteensa`, joka on niiden tulo, ja tulosta `yhteensa`.'
+    steps:
+      - 'Luo vakio `hinta`, jonka arvo on `12`.'
+      - 'Luo vakio `maara`, jonka arvo on `3`.'
+      - 'Luo vakio `yhteensa`, jonka arvo on `hinta * maara`.'
+      - 'Tulosta `yhteensa`.'
     check: test
-    tests:
-      - 'hinta === 12 && maara === 3 && yhteensa === 36'
-      - '__logs.join(",") === "36"'
+    examples:
+      - { code: 'hinta', result: '12' }
+      - { code: 'maara', result: '3' }
+      - { code: 'yhteensa', result: '36' }
+    output: |
+      36
     solution: |
       const hinta = 12;
       const maara = 3;
@@ -159,12 +187,74 @@ cards:
       console.log(yhteensa);
   - id: js-vars-double-log
     prompt: 'Luo muuttuja `laskuri`, jonka arvo on `1`, ja tulosta se. Kaksinkertaista se sitten ja tulosta uudelleen.'
+    steps:
+      - 'Luo `let`-muuttuja `laskuri` ja anna sille arvo `1`.'
+      - 'Tulosta `laskuri`.'
+      - 'Aseta `laskuri`-muuttujan arvoksi `laskuri * 2`.'
+      - 'Tulosta `laskuri` uudelleen.'
     check: test
-    tests:
-      - 'laskuri === 2'
-      - '__logs.join(",") === "1,2"'
+    examples:
+      - { code: 'laskuri', result: '2' }
+    output: |
+      1
+      2
     solution: |
       let laskuri = 1;
       console.log(laskuri);
       laskuri = laskuri * 2;
       console.log(laskuri);
+bonus:
+  - id: js-bonus-const-city
+    prompt: Luo vakio `kaupunki`, jonka arvo on merkkijono `"Helsinki"`.
+    check: test
+    examples:
+      - { code: 'kaupunki', result: '"Helsinki"' }
+    tests:
+      - '__isConst(() => { kaupunki = "x"; })'
+    solution: |
+      const kaupunki = "Helsinki";
+  - id: js-bonus-let-steps
+    prompt: Luo muuttuja `askeleet` arvolla `100` ja kasvata sitä sitten `50`:llä.
+    steps:
+      - 'Luo `let`-muuttuja `askeleet` ja anna sille arvo `100`.'
+      - 'Aseta `askeleet`-muuttujan arvoksi `askeleet + 50`.'
+    check: test
+    examples:
+      - { code: 'askeleet', result: '150' }
+    solution: |
+      let askeleet = 100;
+      askeleet = askeleet + 50;
+  - id: js-bonus-const-perimeter
+    prompt: Luo vakiot `leveys` (5) ja `korkeus` (2) sekä vakio `piiri`, joka on `2 * (leveys + korkeus)`.
+    check: test
+    examples:
+      - { code: 'piiri', result: '14' }
+    solution: |
+      const leveys = 5;
+      const korkeus = 2;
+      const piiri = 2 * (leveys + korkeus);
+  - id: js-bonus-let-temperature
+    prompt: Luo muuttuja `lampotila` arvolla `20`, laske sitä `5`:llä ja tulosta se.
+    steps:
+      - 'Luo `let`-muuttuja `lampotila` ja anna sille arvo `20`.'
+      - 'Aseta `lampotila`-muuttujan arvoksi `lampotila - 5`.'
+      - 'Tulosta `lampotila`.'
+    check: test
+    examples:
+      - { code: 'lampotila', result: '15' }
+    output: '15'
+    solution: |
+      let lampotila = 20;
+      lampotila = lampotila - 5;
+      console.log(lampotila);
+  - id: js-bonus-const-half
+    prompt: Luo vakio `puolet`, jonka arvo on muuttuja `yhteensa` jaettuna kahdella, ja tulosta se.
+    check: test
+    setup: |
+      const yhteensa = 30;
+    examples:
+      - { code: 'puolet', result: '15' }
+    output: '15'
+    solution: |
+      const puolet = yhteensa / 2;
+      console.log(puolet);

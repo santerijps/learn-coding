@@ -59,45 +59,56 @@ cards:
   - id: js-const-string
     prompt: Create a constant `name` whose value is the string `"Ada"`.
     check: test
+    examples:
+      - { code: 'name', result: '"Ada"' }
     tests:
-      - 'name === "Ada"'
       - '__isConst(() => { name = "x"; })'
     solution: |
       const name = "Ada";
   - id: js-let-counter
     prompt: Create a variable `counter` with the value `0` that can be changed later.
     check: test
+    examples:
+      - { code: 'counter', result: '0' }
     tests:
-      - 'counter === 0'
       - '!__isConst(() => { counter = counter; })'
     solution: |
       let counter = 0;
   - id: js-let-update
     prompt: Create a variable `score` with the value `10`, then increase it by five.
+    steps:
+      - 'Create a variable `score` with `let` and give it the value `10`.'
+      - 'Set `score` to `score + 5`.'
     check: test
-    tests:
-      - 'score === 15'
+    examples:
+      - { code: 'score', result: '15' }
     solution: |
       let score = 10;
       score = score + 5;
   - id: js-const-calc
     prompt: Create constants `width` (4) and `height` (3), and a constant `area` that is their product.
     check: test
-    tests:
-      - 'width === 4 && height === 3'
-      - 'area === 12'
+    examples:
+      - { code: 'width', result: '4' }
+      - { code: 'height', result: '3' }
+      - { code: 'area', result: '12' }
     solution: |
       const width = 4;
       const height = 3;
       const area = width * height;
   - id: js-swap-temp
     prompt: Swap the values of the variables `a` and `b` using a temporary variable.
+    steps:
+      - 'Store the value of `a` in a constant `temp`.'
+      - 'Set `a` to the value of `b`.'
+      - 'Set `b` to the value of `temp`.'
     check: test
     setup: |
       let a = 1;
       let b = 2;
-    tests:
-      - 'a === 2 && b === 1'
+    examples:
+      - { code: 'a', result: '2' }
+      - { code: 'b', result: '1' }
     hint: Store the value of `a` in a temporary variable first, e.g. `const temp = a;`.
     solution: |
       const temp = a;
@@ -106,16 +117,20 @@ cards:
   - id: js-const-number
     prompt: Create a constant `year` whose value is the number `2026`.
     check: test
+    examples:
+      - { code: 'year', result: '2026' }
     tests:
-      - 'year === 2026'
       - '__isConst(() => { year = 1; })'
     solution: |
       const year = 2026;
   - id: js-let-decrease
     prompt: Create a variable `lives` with the value `3`, then decrease it by one.
+    steps:
+      - 'Create a variable `lives` with `let` and give it the value `3`.'
+      - 'Set `lives` to `lives - 1`.'
     check: test
-    tests:
-      - 'lives === 2'
+    examples:
+      - { code: 'lives', result: '2' }
     solution: |
       let lives = 3;
       lives = lives - 1;
@@ -124,15 +139,19 @@ cards:
     check: test
     setup: |
       const number = 21;
-    tests:
-      - 'double === 42'
+    examples:
+      - { code: 'double', result: '42' }
     solution: |
       const double = number * 2;
   - id: js-let-reassign-string
     prompt: 'Create a variable `status` with the value `"loading"`, then change its value to `"done"`.'
+    steps:
+      - 'Create a variable `status` with `let` and give it the value `"loading"`.'
+      - 'Set `status` to `"done"`.'
     check: test
+    examples:
+      - { code: 'status', result: '"done"' }
     tests:
-      - 'status === "done"'
       - '!__isConst(() => { status = status; })'
     solution: |
       let status = "loading";
@@ -140,18 +159,27 @@ cards:
   - id: js-log-variable
     prompt: 'Create a constant `message` with the value `"Hi"` and print it to the console.'
     check: test
-    tests:
-      - 'message === "Hi"'
-      - '__logs[0] === "Hi"'
+    examples:
+      - { code: 'message', result: '"Hi"' }
+    output: |
+      Hi
     solution: |
       const message = "Hi";
       console.log(message);
   - id: js-vars-total-log
     prompt: 'Create constants `price` (12) and `quantity` (3), a constant `total` that is their product, and print `total`.'
+    steps:
+      - 'Create a constant `price` with the value `12`.'
+      - 'Create a constant `quantity` with the value `3`.'
+      - 'Create a constant `total` with the value `price * quantity`.'
+      - 'Print `total`.'
     check: test
-    tests:
-      - 'price === 12 && quantity === 3 && total === 36'
-      - '__logs.join(",") === "36"'
+    examples:
+      - { code: 'price', result: '12' }
+      - { code: 'quantity', result: '3' }
+      - { code: 'total', result: '36' }
+    output: |
+      36
     solution: |
       const price = 12;
       const quantity = 3;
@@ -159,12 +187,74 @@ cards:
       console.log(total);
   - id: js-vars-double-log
     prompt: 'Create a variable `count` with the value `1` and print it. Then double it and print it again.'
+    steps:
+      - 'Create a variable `count` with `let` and give it the value `1`.'
+      - 'Print `count`.'
+      - 'Set `count` to `count * 2`.'
+      - 'Print `count` again.'
     check: test
-    tests:
-      - 'count === 2'
-      - '__logs.join(",") === "1,2"'
+    examples:
+      - { code: 'count', result: '2' }
+    output: |
+      1
+      2
     solution: |
       let count = 1;
       console.log(count);
       count = count * 2;
       console.log(count);
+bonus:
+  - id: js-bonus-const-city
+    prompt: Create a constant `city` whose value is the string `"Helsinki"`.
+    check: test
+    examples:
+      - { code: 'city', result: '"Helsinki"' }
+    tests:
+      - '__isConst(() => { city = "x"; })'
+    solution: |
+      const city = "Helsinki";
+  - id: js-bonus-let-steps
+    prompt: Create a variable `steps` with the value `100`, then increase it by `50`.
+    steps:
+      - 'Create a variable `steps` with `let` and give it the value `100`.'
+      - 'Set `steps` to `steps + 50`.'
+    check: test
+    examples:
+      - { code: 'steps', result: '150' }
+    solution: |
+      let steps = 100;
+      steps = steps + 50;
+  - id: js-bonus-const-perimeter
+    prompt: Create constants `width` (5) and `height` (2), and a constant `perimeter` that is `2 * (width + height)`.
+    check: test
+    examples:
+      - { code: 'perimeter', result: '14' }
+    solution: |
+      const width = 5;
+      const height = 2;
+      const perimeter = 2 * (width + height);
+  - id: js-bonus-let-temperature
+    prompt: Create a variable `temperature` with the value `20`, lower it by `5`, and print it.
+    steps:
+      - 'Create a variable `temperature` with `let` and give it the value `20`.'
+      - 'Set `temperature` to `temperature - 5`.'
+      - 'Print `temperature`.'
+    check: test
+    examples:
+      - { code: 'temperature', result: '15' }
+    output: '15'
+    solution: |
+      let temperature = 20;
+      temperature = temperature - 5;
+      console.log(temperature);
+  - id: js-bonus-const-half
+    prompt: Create a constant `half` whose value is the variable `total` divided by two, and print it.
+    check: test
+    setup: |
+      const total = 30;
+    examples:
+      - { code: 'half', result: '15' }
+    output: '15'
+    solution: |
+      const half = total / 2;
+      console.log(half);

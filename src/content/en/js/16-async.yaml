@@ -85,9 +85,10 @@ cards:
   - id: js-async-function
     prompt: Write an async function `getNumber()` that returns the number `42`.
     check: test
+    examples:
+      - { code: 'await getNumber()', result: '42' }
     tests:
       - 'getNumber() instanceof Promise'
-      - '(await getNumber()) === 42'
     solution: |
       async function getNumber() {
         return 42;
@@ -97,12 +98,17 @@ cards:
     check: test
     setup: |
       const load = () => Promise.resolve("done");
-    tests:
-      - 'result === "done"'
+    examples:
+      - { code: 'result', result: '"done"' }
     solution: |
       const result = await load();
   - id: js-fetch-json
     prompt: 'Write an async function `getName()` that fetches `"/api/user"` with fetch, parses the response as JSON and returns its `name` field.'
+    steps:
+      - 'Write `async function getName() { … }`.'
+      - 'Inside it, create a constant `response` with the value `await fetch("/api/user")`.'
+      - 'Create a constant `data` with the value `await response.json()`.'
+      - 'Return `data.name`.'
     check: test
     setup: |
       // For this exercise, fetch returns a ready-made response.
@@ -110,8 +116,8 @@ cards:
         ok: true,
         json: async () => (url === "/api/user" ? { name: "Ada" } : {}),
       });
-    tests:
-      - '(await getName()) === "Ada"'
+    examples:
+      - { code: 'await getName()', result: '"Ada"' }
     solution: |
       async function getName() {
         const response = await fetch("/api/user");
@@ -120,11 +126,14 @@ cards:
       }
   - id: js-then
     prompt: Print the value of the promise returned by `load()` using the `then` method, without `await`.
+    steps:
+      - 'Call `load()`.'
+      - 'Call `.then(…)` on the result, and give it a function that takes the value and prints it.'
     check: test
     setup: |
       const load = () => Promise.resolve("done");
-    tests:
-      - '__logs[0] === "done"'
+    output: |
+      done
     solution: |
       load().then((value) => console.log(value));
   - id: js-promise-all
@@ -133,19 +142,23 @@ cards:
     setup: |
       const getA = async () => "A";
       const getB = async () => "B";
-    tests:
-      - 'JSON.stringify(results) === JSON.stringify(["A", "B"])'
+    examples:
+      - { code: 'results', result: '["A", "B"]' }
     solution: |
       const results = await Promise.all([getA(), getB()]);
   - id: js-await-try-catch
     prompt: 'Write an async function `safeFetch()` that returns the value of `await get()`, or the string `"error"` if the promise rejects.'
+    steps:
+      - 'Write `async function safeFetch() { … }`.'
+      - 'In a `try` block, return `await get()`.'
+      - 'In the `catch` block, return `"error"`.'
     check: test
     setup: |
       const get = async () => {
         throw new Error("network");
       };
-    tests:
-      - '(await safeFetch()) === "error"'
+    examples:
+      - { code: 'await safeFetch()', result: '"error"' }
     solution: |
       async function safeFetch() {
         try {
@@ -157,25 +170,33 @@ cards:
   - id: js-async-arrow
     prompt: 'Write an async arrow function `getData` that returns the string `"data"`.'
     check: test
+    examples:
+      - { code: 'await getData()', result: '"data"' }
     tests:
       - 'getData() instanceof Promise'
-      - '(await getData()) === "data"'
       - '!Object.hasOwn(getData, "prototype")'
     solution: |
       const getData = async () => "data";
   - id: js-await-sequential
     prompt: First await `getUser()`, then fetch the user's orders with `getOrders(user.id)`. Store the orders in a constant `orders`.
+    steps:
+      - 'Create a constant `user` with the value `await getUser()`.'
+      - 'Create a constant `orders` with the value `await getOrders(user.id)`.'
     check: test
     setup: |
       const getUser = async () => ({ id: 7 });
       const getOrders = async (id) => (id === 7 ? ["book"] : []);
-    tests:
-      - 'JSON.stringify(orders) === JSON.stringify(["book"])'
+    examples:
+      - { code: 'orders', result: '["book"]' }
     solution: |
       const user = await getUser();
       const orders = await getOrders(user.id);
   - id: js-fetch-ok
-    prompt: 'Write an async function `get(url)` that fetches the URL with fetch. If `response.ok` is false, throw `new Error("Request failed")`; otherwise return `await response.json()`.'
+    prompt: 'Write an async function `get(url)` that fetches the URL and returns the response as JSON, or throws an error if the request failed.'
+    steps:
+      - 'Create a constant `response` with the value `await fetch(url)`.'
+      - 'If `response.ok` is false, throw `new Error("Request failed")`.'
+      - 'Otherwise, return `await response.json()`.'
     check: test
     setup: |
       // For this exercise, fetch returns a ready-made response.
@@ -183,9 +204,9 @@ cards:
         ok: url === "/ok",
         json: async () => ({ a: 1 }),
       });
-    tests:
-      - '(await get("/ok")).a === 1'
-      - 'await (async () => { try { await get("/missing"); return false; } catch (e) { return e.message === "Request failed"; } })()'
+    examples:
+      - { code: 'await get("/ok")', result: '{ a: 1 }' }
+      - { code: 'await get("/missing")', throws: 'Request failed' }
     solution: |
       async function get(url) {
         const response = await fetch(url);
@@ -196,6 +217,9 @@ cards:
       }
   - id: js-sleep-promise
     prompt: Write a function `sleep(ms)` that returns a promise which resolves after `ms` milliseconds, using `setTimeout`.
+    steps:
+      - 'Return `new Promise((resolve) => …)`.'
+      - 'Inside it, call `setTimeout(resolve, ms)`, so the promise resolves after `ms` milliseconds.'
     check: test
     tests:
       - 'sleep(1) instanceof Promise'
@@ -204,11 +228,14 @@ cards:
       const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   - id: js-async-total
     prompt: 'Write an async function `total()` that waits for the array returned by the existing function `getPrices()` and returns the sum of the prices, using `reduce`.'
+    steps:
+      - 'Create a constant `prices` with the value `await getPrices()`.'
+      - 'Return the sum of `prices`, calculated with `reduce`.'
     check: test
     setup: |
       const getPrices = async () => [3, 4.5, 2];
-    tests:
-      - '(await total()) === 9.5'
+    examples:
+      - { code: 'await total()', result: '9.5' }
     solution: |
       async function total() {
         const prices = await getPrices();
@@ -216,6 +243,10 @@ cards:
       }
   - id: js-async-active-names
     prompt: 'Write an async function `activeNames()` that waits for the users from `getUsers()` and returns the names of the users whose `active` is true.'
+    steps:
+      - 'Create a constant `users` with the value `await getUsers()`.'
+      - 'Keep only the users whose `active` is true with `filter`.'
+      - 'Take each one''s `name` with `map`, and return the result.'
     check: test
     setup: |
       const getUsers = async () => [
@@ -223,22 +254,99 @@ cards:
         { name: "Tim", active: false },
         { name: "Grace", active: true },
       ];
-    tests:
-      - '(await activeNames()).join(",") === "Ada,Grace"'
+    examples:
+      - { code: 'await activeNames()', result: '["Ada", "Grace"]' }
     solution: |
       async function activeNames() {
         const users = await getUsers();
         return users.filter((u) => u.active).map((u) => u.name);
       }
   - id: js-async-all-names
-    prompt: 'Write an async function `userNames(ids)` that fetches every user in parallel with `getUser(id)` (use `map` and `Promise.all`) and returns an array of their names.'
+    prompt: 'Write an async function `userNames(ids)` that fetches all the users in parallel with `getUser(id)` and returns an array of their names.'
+    steps:
+      - 'Turn the ids into promises with `ids.map((id) => getUser(id))`.'
+      - 'Wait for all of them with `await Promise.all(…)` and store the result in a constant `users`.'
+      - 'Return `users.map((u) => u.name)`.'
     check: test
     setup: |
       const getUser = async (id) => ({ id, name: `User ${id}` });
-    tests:
-      - '(await userNames([1, 2])).join(",") === "User 1,User 2"'
+    examples:
+      - { code: 'await userNames([1, 2])', result: '["User 1", "User 2"]' }
     solution: |
       async function userNames(ids) {
         const users = await Promise.all(ids.map((id) => getUser(id)));
         return users.map((u) => u.name);
+      }
+bonus:
+  - id: js-bonus-async-greeting
+    prompt: Write an async function `getGreeting()` that returns the string `"hello"`.
+    check: test
+    examples:
+      - { code: 'await getGreeting()', result: '"hello"' }
+    tests:
+      - 'getGreeting() instanceof Promise'
+    solution: |
+      async function getGreeting() {
+        return "hello";
+      }
+  - id: js-bonus-await-number
+    prompt: Wait for the value of the promise returned by `getCount()` and store it in a constant `count`.
+    check: test
+    setup: |
+      const getCount = async () => 7;
+    examples:
+      - { code: 'count', result: '7' }
+    solution: |
+      const count = await getCount();
+  - id: js-bonus-async-double
+    prompt: Write an async function `doubleScore()` that waits for `getScore()` and returns the score doubled.
+    steps:
+      - 'Create a constant `score` with the value `await getScore()`.'
+      - 'Return `score * 2`.'
+    check: test
+    setup: |
+      const getScore = async () => 21;
+    examples:
+      - { code: 'await doubleScore()', result: '42' }
+    solution: |
+      async function doubleScore() {
+        const score = await getScore();
+        return score * 2;
+      }
+  - id: js-bonus-promise-all-sum
+    prompt: Write an async function `totalLikes()` that fetches `getLikes("a")` and `getLikes("b")` in parallel with `Promise.all` and returns their sum.
+    steps:
+      - 'Wait for both with `await Promise.all([getLikes("a"), getLikes("b")])`.'
+      - 'Unpack the results into `a` and `b` with destructuring.'
+      - 'Return `a + b`.'
+    check: test
+    setup: |
+      const getLikes = async (post) => (post === "a" ? 10 : 5);
+    examples:
+      - { code: 'await totalLikes()', result: '15' }
+    solution: |
+      async function totalLikes() {
+        const [a, b] = await Promise.all([getLikes("a"), getLikes("b")]);
+        return a + b;
+      }
+  - id: js-bonus-async-fallback
+    prompt: Write an async function `loadName()` that returns the `name` of the user from `await getUser()`, or `"guest"` if the promise rejects.
+    steps:
+      - 'In a `try` block, create a constant `user` with the value `await getUser()` and return `user.name`.'
+      - 'In the `catch` block, return `"guest"`.'
+    check: test
+    setup: |
+      const getUser = async () => {
+        throw new Error("offline");
+      };
+    examples:
+      - { code: 'await loadName()', result: '"guest"' }
+    solution: |
+      async function loadName() {
+        try {
+          const user = await getUser();
+          return user.name;
+        } catch {
+          return "guest";
+        }
       }

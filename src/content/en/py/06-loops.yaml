@@ -78,46 +78,75 @@ exercises:
 cards:
   - id: py-for-range
     prompt: Print the numbers 1–5 with a for loop and range, each on its own line.
+    steps:
+      - 'Loop with `for i in range(1, 6):` (the end, 6, is not included).'
+      - - 'Inside the loop, print `i`.'
     check: test
-    tests:
-      - '__logs == ["1", "2", "3", "4", "5"]'
+    output: |
+      1
+      2
+      3
+      4
+      5
     solution: |
       for i in range(1, 6):
           print(i)
   - id: py-for-list
     prompt: Print each name in the list `names` on its own line.
+    steps:
+      - 'For each `name` in `names`:'
+      - - 'Print `name`.'
     check: test
     setup: |
       names = ["Ada", "Linus"]
-    tests:
-      - '__logs == ["Ada", "Linus"]'
+    output: |
+      Ada
+      Linus
     solution: |
       for name in names:
           print(name)
   - id: py-loop-sum
     prompt: Add up the list `numbers` with a loop into a variable `total` (don't use `sum`).
+    steps:
+      - 'Create a variable `total` with the value `0`.'
+      - 'For each `number` in `numbers`:'
+      - - 'Add `number` to `total` (`total += number`).'
     check: test
     setup: |
       numbers = [4, 8, 15, 16]
-    tests:
-      - 'total == 43'
+    examples:
+      - { code: 'total', result: '43' }
     solution: |
       total = 0
       for number in numbers:
           total += number
   - id: py-range-step
     prompt: Print the numbers 10, 8, 6, 4 and 2 with a loop.
+    steps:
+      - 'Loop with `for i in range(10, 0, -2):` (start 10, stop before 0, step -2).'
+      - - 'Inside the loop, print `i`.'
     check: test
-    tests:
-      - '__logs == ["10", "8", "6", "4", "2"]'
+    output: |
+      10
+      8
+      6
+      4
+      2
     solution: |
       for i in range(10, 0, -2):
           print(i)
   - id: py-while
     prompt: Print the numbers 3, 2 and 1 with a while loop.
+    steps:
+      - 'Create a variable `i` with the value `3`.'
+      - 'While `i` is greater than `0`:'
+      - - 'Print `i`.'
+        - 'Subtract one from `i` (`i -= 1`).'
     check: test
-    tests:
-      - '__logs == ["3", "2", "1"]'
+    output: |
+      3
+      2
+      1
     solution: |
       i = 3
       while i > 0:
@@ -125,21 +154,30 @@ cards:
           i -= 1
   - id: py-enumerate
     prompt: 'Print the index and name of each element in `names` in the form `0 Ada`. Use `enumerate`.'
+    steps:
+      - 'Loop with `for i, name in enumerate(names):`.'
+      - - 'Print `i` and `name` (`print(i, name)`).'
     check: test
     setup: |
       names = ["Ada", "Linus"]
-    tests:
-      - '__logs == ["0 Ada", "1 Linus"]'
+    output: |
+      0 Ada
+      1 Linus
     solution: |
       for i, name in enumerate(names):
           print(i, name)
   - id: py-break
     prompt: Print the elements of `numbers` in order, but stop with `break` as soon as you hit a negative number.
+    steps:
+      - 'For each `number` in `numbers`:'
+      - - 'If `number` is less than `0`, stop the loop with `break`.'
+        - 'Otherwise, print `number`.'
     check: test
     setup: |
       numbers = [4, 7, -1, 9]
-    tests:
-      - '__logs == ["4", "7"]'
+    output: |
+      4
+      7
     solution: |
       for number in numbers:
           if number < 0:
@@ -147,11 +185,17 @@ cards:
           print(number)
   - id: py-continue
     prompt: Print the elements of `numbers`, but skip the zeros with `continue`.
+    steps:
+      - 'For each `number` in `numbers`:'
+      - - 'If `number` is equal to `0`, skip to the next one with `continue`.'
+        - 'Otherwise, print `number`.'
     check: test
     setup: |
       numbers = [1, 0, 2, 0, 3]
-    tests:
-      - '__logs == ["1", "2", "3"]'
+    output: |
+      1
+      2
+      3
     solution: |
       for number in numbers:
           if number == 0:
@@ -159,11 +203,15 @@ cards:
           print(number)
   - id: py-count-even
     prompt: Count how many even numbers the list `numbers` contains, in a variable `evens`.
+    steps:
+      - 'Create a variable `evens` with the value `0`.'
+      - 'For each `number` in `numbers`:'
+      - - 'If `number % 2` is equal to `0`, add one to `evens`.'
     check: test
     setup: |
       numbers = [1, 2, 3, 4, 6]
-    tests:
-      - 'evens == 3'
+    examples:
+      - { code: 'evens', result: '3' }
     solution: |
       evens = 0
       for number in numbers:
@@ -171,21 +219,45 @@ cards:
               evens += 1
   - id: py-loop-max
     prompt: Find the largest number in `numbers` with a loop and store it in a variable `largest` (don't use `max`).
+    steps:
+      - 'Create a variable `largest` with the value `numbers[0]`.'
+      - 'For each `number` in `numbers`:'
+      - - 'If `number` is greater than `largest`, set `largest` to `number`.'
     check: test
     setup: |
       numbers = [3, 17, 8, 12]
-    tests:
-      - 'largest == 17'
+    examples:
+      - { code: 'largest', result: '17' }
     solution: |
       largest = numbers[0]
       for number in numbers:
           if number > largest:
               largest = number
   - id: py-loop-fizzbuzz
-    prompt: 'Print the numbers 1–15 with a loop, but print `Fizz` instead of numbers divisible by 3, `Buzz` instead of numbers divisible by 5, and `FizzBuzz` instead of numbers divisible by both.'
+    prompt: 'Print the numbers 1–15 with a loop, but replace numbers divisible by 3 with `Fizz`, by 5 with `Buzz`, and by both with `FizzBuzz`.'
+    steps:
+      - 'Loop with `for i in range(1, 16):`.'
+      - - 'If `i % 15` is `0`, print `"FizzBuzz"`.'
+        - 'Else, if `i % 3` is `0`, print `"Fizz"`.'
+        - 'Else, if `i % 5` is `0`, print `"Buzz"`.'
+        - 'Otherwise, print `i`.'
     check: test
-    tests:
-      - '__logs == ["1", "2", "Fizz", "4", "Buzz", "Fizz", "7", "8", "Fizz", "Buzz", "11", "Fizz", "13", "14", "FizzBuzz"]'
+    output: |
+      1
+      2
+      Fizz
+      4
+      Buzz
+      Fizz
+      7
+      8
+      Fizz
+      Buzz
+      11
+      Fizz
+      13
+      14
+      FizzBuzz
     solution: |
       for i in range(1, 16):
           if i % 15 == 0:
@@ -198,11 +270,15 @@ cards:
               print(i)
   - id: py-loop-sum-positive
     prompt: 'Add up only the positive numbers of the list `numbers` with a loop into a variable `total`.'
+    steps:
+      - 'Create a variable `total` with the value `0`.'
+      - 'For each `n` in `numbers`:'
+      - - 'If `n` is greater than `0`, add `n` to `total`.'
     check: test
     setup: |
       numbers = [3, -2, 5, -1]
-    tests:
-      - 'total == 8'
+    examples:
+      - { code: 'total', result: '8' }
     solution: |
       total = 0
       for n in numbers:
@@ -210,13 +286,94 @@ cards:
               total += n
   - id: py-loop-longest-word
     prompt: 'Find the longest word in the string `sentence` with a loop and store it in a variable `longest`. If several are equally long, keep the first.'
+    steps:
+      - 'Create a variable `longest` with the value `""`.'
+      - 'For each `word` in `sentence.split()`:'
+      - - 'If `len(word)` is greater than `len(longest)`, set `longest` to `word`.'
     check: test
     setup: |
       sentence = "I love Python a lot"
-    tests:
-      - 'longest == "Python"'
+    examples:
+      - { code: 'longest', result: '"Python"' }
     solution: |
       longest = ""
       for word in sentence.split():
           if len(word) > len(longest):
               longest = word
+bonus:
+  - id: py-bonus-for-range-zero
+    prompt: Print the numbers 0, 1 and 2 with a for loop and `range`, each on its own line.
+    steps:
+      - 'Loop with `for i in range(3):`.'
+      - ['Inside the loop, print `i`.']
+    check: test
+    output: |
+      0
+      1
+      2
+    solution: |
+      for i in range(3):
+          print(i)
+  - id: py-bonus-loop-product
+    prompt: Multiply all the numbers in `numbers` together with a loop, into a variable `product`.
+    steps:
+      - 'Create a variable `product` with the value `1`.'
+      - 'For each `number` in `numbers`:'
+      - ['Multiply `product` by `number` (`product *= number` or `product = product * number`).']
+    check: test
+    setup: |
+      numbers = [2, 3, 4]
+    examples:
+      - { code: 'product', result: '24' }
+    solution: |
+      product = 1
+      for number in numbers:
+          product = product * number
+  - id: py-bonus-loop-count-long
+    prompt: Count with a loop how many words in `words` have more than 4 letters, in a variable `long_words`.
+    steps:
+      - 'Create a variable `long_words` with the value `0`.'
+      - 'For each `word` in `words`:'
+      - ['If `len(word)` is greater than `4`, add one to `long_words`.']
+    check: test
+    setup: |
+      words = ["tea", "coffee", "milk", "juice"]
+    examples:
+      - { code: 'long_words', result: '2' }
+    solution: |
+      long_words = 0
+      for word in words:
+          if len(word) > 4:
+              long_words += 1
+  - id: py-bonus-skip-negatives
+    prompt: Print the elements of `numbers` in order, but skip the negative ones with `continue`.
+    steps:
+      - 'For each `number` in `numbers`:'
+      - ['If `number` is less than `0`, skip to the next one with `continue`.', 'Print `number`.']
+    check: test
+    setup: |
+      numbers = [3, -1, 5, -2, 8]
+    output: |
+      3
+      5
+      8
+    solution: |
+      for number in numbers:
+          if number < 0:
+              continue
+          print(number)
+  - id: py-bonus-loop-reverse
+    prompt: Build the string `word` backwards with a loop into a variable `backwards`.
+    steps:
+      - 'Create a variable `backwards` with the value `""`.'
+      - 'For each `char` in `word`:'
+      - ['Put `char` in front of what you have so far: `backwards = char + backwards`.']
+    check: test
+    setup: |
+      word = "stressed"
+    examples:
+      - { code: 'backwards', result: '"desserts"' }
+    solution: |
+      backwards = ""
+      for char in word:
+          backwards = char + backwards

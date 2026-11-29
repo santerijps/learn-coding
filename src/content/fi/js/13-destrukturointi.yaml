@@ -90,8 +90,9 @@ cards:
     check: test
     setup: |
       const kayttaja = { nimi: "Ada", ika: 36, maa: "UK" };
-    tests:
-      - 'nimi === "Ada" && ika === 36'
+    examples:
+      - { code: 'nimi', result: '"Ada"' }
+      - { code: 'ika', result: '36' }
     solution: |
       const { nimi, ika } = kayttaja;
   - id: js-destructure-array
@@ -99,8 +100,9 @@ cards:
     check: test
     setup: |
       const piste = [3, 7];
-    tests:
-      - 'x === 3 && y === 7'
+    examples:
+      - { code: 'x', result: '3' }
+      - { code: 'y', result: '7' }
     solution: |
       const [x, y] = piste;
   - id: js-spread-array
@@ -109,8 +111,8 @@ cards:
     setup: |
       const a = [1, 2];
       const b = [3, 4];
-    tests:
-      - 'JSON.stringify(kaikki) === "[1,2,3,4]"'
+    examples:
+      - { code: 'kaikki', result: '[1, 2, 3, 4]' }
     solution: |
       const kaikki = [...a, ...b];
   - id: js-spread-object
@@ -118,24 +120,26 @@ cards:
     check: test
     setup: |
       const kayttaja = { nimi: "Ada", ika: 36 };
+    examples:
+      - { code: 'paivitetty', result: '{ nimi: "Ada", ika: 37 }' }
+      - { code: 'kayttaja', result: '{ nimi: "Ada", ika: 36 }' }
     tests:
-      - 'paivitetty.ika === 37 && paivitetty.nimi === "Ada"'
-      - 'kayttaja.ika === 36 && paivitetty !== kayttaja'
+      - 'paivitetty !== kayttaja'
     solution: |
       const paivitetty = { ...kayttaja, ika: 37 };
   - id: js-rest-params
     prompt: Kirjoita funktio `summaKaikki(...luvut)`, joka palauttaa kaikkien argumenttiensa summan.
     check: test
-    tests:
-      - 'summaKaikki(1, 2, 3) === 6'
-      - 'summaKaikki() === 0'
+    examples:
+      - { code: 'summaKaikki(1, 2, 3)', result: '6' }
+      - { code: 'summaKaikki()', result: '0' }
     solution: |
       const summaKaikki = (...luvut) => luvut.reduce((s, x) => s + x, 0);
   - id: js-destructure-params
-    prompt: 'Kirjoita funktio `esittele`, joka purkaa parametrioliostaan kentät `nimi` ja `ammatti` ja palauttaa merkkijonon `"<nimi> on <ammatti>"`.'
+    prompt: 'Kirjoita funktio `esittele({ nimi, ammatti })`, joka purkaa parametrioliostaan kentät `nimi` ja `ammatti` ja palauttaa merkkijonon kuten `"Ada on ohjelmoija"`.'
     check: test
-    tests:
-      - 'esittele({ nimi: "Ada", ammatti: "ohjelmoija" }) === "Ada on ohjelmoija"'
+    examples:
+      - { code: 'esittele({ nimi: "Ada", ammatti: "ohjelmoija" })', result: '"Ada on ohjelmoija"' }
     solution: |
       function esittele({ nimi, ammatti }) {
         return `${nimi} on ${ammatti}`;
@@ -146,8 +150,9 @@ cards:
     setup: |
       let a = 1;
       let b = 2;
-    tests:
-      - 'a === 2 && b === 1'
+    examples:
+      - { code: 'a', result: '2' }
+      - { code: 'b', result: '1' }
     solution: |
       [a, b] = [b, a];
   - id: js-destructure-default
@@ -155,8 +160,8 @@ cards:
     check: test
     setup: |
       const asetukset = { kieli: "fi" };
-    tests:
-      - 'teema === "vaalea"'
+    examples:
+      - { code: 'teema', result: '"vaalea"' }
     solution: |
       const { teema = "vaalea" } = asetukset;
   - id: js-destructure-rename
@@ -164,8 +169,8 @@ cards:
     check: test
     setup: |
       const kayttaja = { nimi: "Ada" };
-    tests:
-      - 'kayttajanimi === "Ada"'
+    examples:
+      - { code: 'kayttajanimi', result: '"Ada"' }
     solution: |
       const { nimi: kayttajanimi } = kayttaja;
   - id: js-spread-copy-array
@@ -173,15 +178,22 @@ cards:
     check: test
     setup: |
       const alkuperainen = [1, 2, 3];
+    examples:
+      - { code: 'kopio', result: '[1, 2, 3]' }
     tests:
-      - 'JSON.stringify(kopio) === "[1,2,3]" && kopio !== alkuperainen'
+      - 'kopio !== alkuperainen'
     solution: |
       const kopio = [...alkuperainen];
   - id: js-destructure-oldest
-    prompt: 'Kirjoita funktio `vanhin(kayttajat)`, joka palauttaa vanhimman käyttäjän nimen. Pura `nimi` ja `ika` silmukassa: `for (const { nimi, ika } of kayttajat)`.'
+    prompt: 'Kirjoita funktio `vanhin(kayttajat)`, joka palauttaa vanhimman käyttäjän nimen.'
+    steps:
+      - 'Luo muuttuja `vanhimmanNimi`, jonka arvo on `""`, ja muuttuja `suurinIka`, jonka arvo on `-1`.'
+      - 'Käy käyttäjät läpi ja pura jokainen: `for (const { nimi, ika } of kayttajat)`.'
+      - - 'Jos `ika` on suurempi kuin `suurinIka`, aseta `suurinIka`-muuttujan arvoksi `ika` ja `vanhimmanNimi`-muuttujan arvoksi `nimi`.'
+      - 'Palauta `vanhimmanNimi`.'
     check: test
-    tests:
-      - 'vanhin([{ nimi: "Ada", ika: 36 }, { nimi: "Grace", ika: 45 }, { nimi: "Tim", ika: 12 }]) === "Grace"'
+    examples:
+      - { code: 'vanhin([{ nimi: "Ada", ika: 36 }, { nimi: "Grace", ika: 45 }, { nimi: "Tim", ika: 12 }])', result: '"Grace"' }
     solution: |
       function vanhin(kayttajat) {
         let vanhimmanNimi = "";
@@ -195,25 +207,89 @@ cards:
         return vanhimmanNimi;
       }
   - id: js-destructure-min-max
-    prompt: 'Kirjoita funktio `minMax(luvut)`, joka palauttaa taulukon `[pienin, suurin]` käyttäen `Math.min`- ja `Math.max`-funktioita spreadin kanssa. Pura sitten `alin` ja `ylin` kutsusta `minMax(pisteet)`.'
+    prompt: 'Kirjoita funktio `minMax(luvut)`, joka palauttaa taulukon `[pienin, suurin]`. Pura sitten `alin` ja `ylin` kutsusta `minMax(pisteet)`.'
+    steps:
+      - 'Palauta `minMax`-funktiossa `[Math.min(...luvut), Math.max(...luvut)]`.'
+      - 'Kirjoita funktion jälkeen `const [alin, ylin] = minMax(pisteet);`'
     check: test
     setup: |
       const pisteet = [7, 2, 9, 4];
-    tests:
-      - 'alin === 2 && ylin === 9'
-      - 'minMax([5, -1]).join(",") === "-1,5"'
+    examples:
+      - { code: 'minMax([5, -1])', result: '[-1, 5]' }
+      - { code: 'alin', result: '2' }
+      - { code: 'ylin', result: '9' }
     solution: |
       function minMax(luvut) {
         return [Math.min(...luvut), Math.max(...luvut)];
       }
       const [alin, ylin] = minMax(pisteet);
   - id: js-destructure-add-item
-    prompt: 'Kirjoita funktio `lisaaTuote(kori, tuote)`, joka palauttaa uuden taulukon, jonka lopussa on `tuote`, muuttamatta `kori`-taulukkoa. Lisätty tuote saa ominaisuuden `maara: 1`, ellei sillä jo ole määrää.'
+    prompt: 'Kirjoita funktio `lisaaTuote(kori, tuote)`, joka palauttaa **uuden** taulukon, jonka loppuun on lisätty `tuote`. Tuote saa ominaisuuden `maara: 1`, ellei sillä jo ole määrää.'
+    steps:
+      - 'Tee uusi tuote: `{ maara: 1, ...tuote }` (`tuote`-olion oma `maara` korvaa ykkösen).'
+      - 'Palauta uusi taulukko, jossa ovat vanhat tuotteet ja uusi: `[...kori, { maara: 1, ...tuote }]`. `kori` itse ei muutu.'
     check: test
+    examples:
+      - { code: 'lisaaTuote([], { nimi: "tee" })', result: '[{ nimi: "tee", maara: 1 }]' }
+      - { code: 'lisaaTuote([{ nimi: "tee", maara: 1 }], { nimi: "kakku", maara: 3 })', result: '[{ nimi: "tee", maara: 1 }, { nimi: "kakku", maara: 3 }]' }
     tests:
-      - '(() => { const kori = []; const uusi = lisaaTuote(kori, { nimi: "tee" }); return kori.length === 0 && uusi.length === 1 && uusi[0].nimi === "tee" && uusi[0].maara === 1; })()'
-      - 'lisaaTuote([], { nimi: "tee", maara: 3 })[0].maara === 3'
+      - '(() => { const kori = []; lisaaTuote(kori, { nimi: "tee" }); return kori.length === 0; })()'
     solution: |
       function lisaaTuote(kori, tuote) {
         return [...kori, { maara: 1, ...tuote }];
+      }
+bonus:
+  - id: js-bonus-destructure-product
+    prompt: Pura oliosta `tuote` vakiot `nimi` ja `hinta` destrukturoinnilla.
+    check: test
+    setup: |
+      const tuote = { nimi: "Lamppu", hinta: 25, varasto: 3 };
+    examples:
+      - { code: 'nimi', result: '"Lamppu"' }
+      - { code: 'hinta', result: '25' }
+    solution: |
+      const { nimi, hinta } = tuote;
+  - id: js-bonus-destructure-first-rest
+    prompt: Pura taulukon `jono` ensimmäinen alkio vakioon `eka` ja loput taulukkoon `loput`.
+    check: test
+    setup: |
+      const jono = ["Ada", "Linus", "Grace"];
+    examples:
+      - { code: 'eka', result: '"Ada"' }
+      - { code: 'loput', result: '["Linus", "Grace"]' }
+    solution: |
+      const [eka, ...loput] = jono;
+  - id: js-bonus-spread-add-front
+    prompt: Luo spreadilla taulukko `nollaAlkuun`, jossa on ensin `0` ja sitten kaikki taulukon `luvut` alkiot.
+    check: test
+    setup: |
+      const luvut = [1, 2, 3];
+    examples:
+      - { code: 'nollaAlkuun', result: '[0, 1, 2, 3]' }
+    solution: |
+      const nollaAlkuun = [0, ...luvut];
+  - id: js-bonus-spread-merge-settings
+    prompt: Luo olio `asetukset`, joka yhdistää oliot `oletukset` ja `muutokset` niin, että `muutokset`-olion arvot voittavat.
+    steps:
+      - 'Levitä ensin `oletukset` ja sitten `muutokset`: `{ ...oletukset, ...muutokset }`.'
+    check: test
+    setup: |
+      const oletukset = { teema: "vaalea", kieli: "fi" };
+      const muutokset = { teema: "tumma" };
+    examples:
+      - { code: 'asetukset', result: '{ teema: "tumma", kieli: "fi" }' }
+    solution: |
+      const asetukset = { ...oletukset, ...muutokset };
+  - id: js-bonus-rest-max
+    prompt: Kirjoita funktio `suurin(...luvut)`, joka palauttaa suurimman argumenteistaan käyttäen `Math.max`-funktiota spreadin kanssa.
+    steps:
+      - 'Rest-parametri `...luvut` kerää argumentit taulukkoon.'
+      - 'Palauta `Math.max(...luvut)`.'
+    check: test
+    examples:
+      - { code: 'suurin(3, 9, 4)', result: '9' }
+      - { code: 'suurin(-1, -5)', result: '-1' }
+    solution: |
+      function suurin(...luvut) {
+        return Math.max(...luvut);
       }

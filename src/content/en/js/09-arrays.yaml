@@ -65,9 +65,8 @@ cards:
   - id: js-array-create
     prompt: Create an array `colors` containing the strings `"red"`, `"green"` and `"blue"` in that order.
     check: test
-    tests:
-      - 'Array.isArray(colors) && colors.length === 3'
-      - 'colors[0] === "red" && colors[1] === "green" && colors[2] === "blue"'
+    examples:
+      - { code: 'colors', result: '["red", "green", "blue"]' }
     solution: |
       const colors = ["red", "green", "blue"];
   - id: js-array-index
@@ -75,8 +74,8 @@ cards:
     check: test
     setup: |
       const names = ["Ada", "Linus", "Grace"];
-    tests:
-      - 'first === "Ada"'
+    examples:
+      - { code: 'first', result: '"Ada"' }
     solution: |
       const first = names[0];
   - id: js-array-push
@@ -84,8 +83,8 @@ cards:
     check: test
     setup: |
       const numbers = [1, 2, 3];
-    tests:
-      - 'numbers.length === 4 && numbers[3] === 4'
+    examples:
+      - { code: 'numbers', result: '[1, 2, 3, 4]' }
     solution: |
       numbers.push(4);
   - id: js-array-last
@@ -93,8 +92,8 @@ cards:
     check: test
     setup: |
       const queue = ["a", "b", "c", "d"];
-    tests:
-      - 'last === "d"'
+    examples:
+      - { code: 'last', result: '"d"' }
     solution: |
       const last = queue.at(-1);
   - id: js-array-includes
@@ -102,8 +101,8 @@ cards:
     check: test
     setup: |
       const animals = ["dog", "cat"];
-    tests:
-      - 'found === true'
+    examples:
+      - { code: 'found', result: 'true' }
     solution: |
       const found = animals.includes("cat");
   - id: js-string-split
@@ -111,8 +110,8 @@ cards:
     check: test
     setup: |
       const sentence = "learn code fast";
-    tests:
-      - 'Array.isArray(words) && words.length === 3 && words[2] === "fast"'
+    examples:
+      - { code: 'words', result: '["learn", "code", "fast"]' }
     solution: |
       const words = sentence.split(" ");
   - id: js-array-pop
@@ -120,8 +119,9 @@ cards:
     check: test
     setup: |
       const stack = [1, 2, 3];
-    tests:
-      - 'removed === 3 && stack.length === 2'
+    examples:
+      - { code: 'removed', result: '3' }
+      - { code: 'stack', result: '[1, 2]' }
     solution: |
       const removed = stack.pop();
   - id: js-array-unshift
@@ -129,8 +129,8 @@ cards:
     check: test
     setup: |
       const queue = ["middle", "end"];
-    tests:
-      - 'queue.length === 3 && queue[0] === "start"'
+    examples:
+      - { code: 'queue', result: '["start", "middle", "end"]' }
     solution: |
       queue.unshift("start");
   - id: js-array-index-of
@@ -138,8 +138,8 @@ cards:
     check: test
     setup: |
       const fruits = ["apple", "banana", "kiwi"];
-    tests:
-      - 'position === 2'
+    examples:
+      - { code: 'position', result: '2' }
     solution: |
       const position = fruits.indexOf("kiwi");
   - id: js-array-join
@@ -147,26 +147,33 @@ cards:
     check: test
     setup: |
       const parts = ["home", "ada", "code"];
-    tests:
-      - 'path === "home/ada/code"'
+    examples:
+      - { code: 'path', result: '"home/ada/code"' }
     solution: |
       const path = parts.join("/");
   - id: js-array-first-last
     prompt: 'Write a function `firstAndLast(array)` that returns a new array containing the first and the last element of `array`.'
+    steps:
+      - 'The first element is `array[0]`.'
+      - 'The last element is `array[array.length - 1]`.'
+      - 'Return a new array that contains these two: `[first, last]`.'
     check: test
-    tests:
-      - 'firstAndLast([1, 2, 3, 4]).join(",") === "1,4"'
-      - 'firstAndLast(["a", "b"]).join(",") === "a,b"'
+    examples:
+      - { code: 'firstAndLast([1, 2, 3, 4])', result: '[1, 4]' }
+      - { code: 'firstAndLast(["a", "b"])', result: '["a", "b"]' }
     solution: |
       function firstAndLast(array) {
         return [array[0], array[array.length - 1]];
       }
   - id: js-array-add-unique
-    prompt: 'Write a function `addUnique(list, item)` that adds `item` to the end of `list` only if the list doesn''t already contain it, and returns the list.'
+    prompt: 'Write a function `addUnique(list, item)` that adds `item` to the end of `list` if it isn''t in the list yet, and returns the list.'
+    steps:
+      - 'If `list` does **not** include `item` (`!list.includes(item)`), push `item` to the end of `list`.'
+      - 'Return `list`.'
     check: test
-    tests:
-      - 'addUnique(["milk"], "bread").join(",") === "milk,bread"'
-      - 'addUnique(["milk", "bread"], "milk").join(",") === "milk,bread"'
+    examples:
+      - { code: 'addUnique(["milk"], "bread")', result: '["milk", "bread"]' }
+      - { code: 'addUnique(["milk", "bread"], "milk")', result: '["milk", "bread"]' }
     solution: |
       function addUnique(list, item) {
         if (!list.includes(item)) {
@@ -175,10 +182,67 @@ cards:
         return list;
       }
   - id: js-array-word-count
-    prompt: 'Write an arrow function `wordCount(sentence)` that returns the number of words in the sentence. Remove the spaces from the start and end first, then split on spaces.'
+    prompt: 'Write an arrow function `wordCount(sentence)` that returns the number of words in the sentence.'
+    steps:
+      - 'Remove the spaces from the start and end with `sentence.trim()`.'
+      - 'Split the result into an array of words with `.split(" ")`.'
+      - 'Return the length of that array.'
     check: test
-    tests:
-      - 'wordCount("  hello big world ") === 3'
-      - 'wordCount("hi") === 1'
+    examples:
+      - { code: 'wordCount("  hello big world ")', result: '3' }
+      - { code: 'wordCount("hi")', result: '1' }
     solution: |
       const wordCount = (sentence) => sentence.trim().split(" ").length;
+bonus:
+  - id: js-bonus-array-numbers
+    prompt: Create an array `primes` containing the numbers `2`, `3`, `5` and `7` in that order.
+    check: test
+    examples:
+      - { code: 'primes', result: '[2, 3, 5, 7]' }
+    solution: |
+      const primes = [2, 3, 5, 7];
+  - id: js-bonus-array-second
+    prompt: Store the second element of the array `players` in a constant `second`.
+    check: test
+    setup: |
+      const players = ["Ada", "Linus", "Grace"];
+    examples:
+      - { code: 'second', result: '"Linus"' }
+    solution: |
+      const second = players[1];
+  - id: js-bonus-array-shift
+    prompt: Remove the first element of the array `queue` and store it in a constant `next`.
+    check: test
+    setup: |
+      const queue = ["Ada", "Linus", "Grace"];
+    examples:
+      - { code: 'next', result: '"Ada"' }
+      - { code: 'queue', result: '["Linus", "Grace"]' }
+    solution: |
+      const next = queue.shift();
+  - id: js-bonus-array-csv
+    prompt: 'The string `line` contains values separated by commas. Split it into an array `values`, then store the number of values in a constant `count`.'
+    steps:
+      - 'Create a constant `values` with the value `line.split(",")`.'
+      - 'Create a constant `count` with the value `values.length`.'
+    check: test
+    setup: |
+      const line = "tea,coffee,juice";
+    examples:
+      - { code: 'values', result: '["tea", "coffee", "juice"]' }
+      - { code: 'count', result: '3' }
+    solution: |
+      const values = line.split(",");
+      const count = values.length;
+  - id: js-bonus-array-has-both
+    prompt: Write a function `hasBoth(list, a, b)` that returns `true` only if the array `list` contains both `a` and `b`.
+    steps:
+      - 'Return `list.includes(a) && list.includes(b)`.'
+    check: test
+    examples:
+      - { code: 'hasBoth(["milk", "eggs", "bread"], "milk", "bread")', result: 'true' }
+      - { code: 'hasBoth(["milk"], "milk", "bread")', result: 'false' }
+    solution: |
+      function hasBoth(list, a, b) {
+        return list.includes(a) && list.includes(b);
+      }

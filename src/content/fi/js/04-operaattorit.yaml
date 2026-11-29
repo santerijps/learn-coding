@@ -80,8 +80,8 @@ cards:
     check: test
     setup: |
       const luku = 17;
-    tests:
-      - 'jaannos === 2'
+    examples:
+      - { code: 'jaannos', result: '2' }
     solution: |
       const jaannos = luku % 3;
   - id: js-is-even
@@ -89,8 +89,8 @@ cards:
     check: test
     setup: |
       const luku = 8;
-    tests:
-      - 'onParillinen === true'
+    examples:
+      - { code: 'onParillinen', result: 'true' }
     solution: |
       const onParillinen = luku % 2 === 0;
   - id: js-plus-assign
@@ -111,8 +111,8 @@ cards:
     setup: |
       const ika = 20;
       const onLippu = true;
-    tests:
-      - 'paaseeSisaan === true'
+    examples:
+      - { code: 'paaseeSisaan', result: 'true' }
     solution: |
       const paaseeSisaan = ika >= 18 && onLippu;
   - id: js-not
@@ -120,15 +120,15 @@ cards:
     check: test
     setup: |
       const sataa = false;
-    tests:
-      - 'eiSada === true'
+    examples:
+      - { code: 'eiSada', result: 'true' }
     solution: |
       const eiSada = !sataa;
   - id: js-power
     prompt: Laske `2` potenssiin `10` operaattorilla `**` ja tallenna tulos vakioon `tulos`.
     check: test
-    tests:
-      - 'tulos === 1024'
+    examples:
+      - { code: 'tulos', result: '1024' }
     solution: |
       const tulos = 2 ** 10;
   - id: js-or
@@ -137,8 +137,8 @@ cards:
     setup: |
       const onLauantai = false;
       const onSunnuntai = true;
-    tests:
-      - 'vapaapaiva === true'
+    examples:
+      - { code: 'vapaapaiva', result: 'true' }
     solution: |
       const vapaapaiva = onLauantai || onSunnuntai;
   - id: js-not-equal
@@ -147,8 +147,8 @@ cards:
     setup: |
       const a = 5;
       const b = 7;
-    tests:
-      - 'eriSuuret === true'
+    examples:
+      - { code: 'eriSuuret', result: 'true' }
     solution: |
       const eriSuuret = a !== b;
   - id: js-range-check
@@ -156,37 +156,101 @@ cards:
     check: test
     setup: |
       const luku = 10;
-    tests:
-      - 'onValilla === true'
+    examples:
+      - { code: 'onValilla', result: 'true' }
     solution: |
       const onValilla = luku >= 1 && luku <= 10;
   - id: js-ops-price-with-tax
     prompt: 'Merkkijono `hintaTeksti` sisältää hinnan. Muunna se luvuksi vakioon `hinta` ja luo vakio `yhteensa`, joka on hinta lisättynä 25 %:n verolla.'
+    steps:
+      - 'Luo vakio `hinta`, jonka arvo on `Number(hintaTeksti)`.'
+      - 'Luo vakio `yhteensa`, jonka arvo on `hinta * 1.25` (hinta plus 25 %).'
     check: test
     setup: |
       const hintaTeksti = "20";
-    tests:
-      - 'hinta === 20 && yhteensa === 25'
+    examples:
+      - { code: 'hinta', result: '20' }
+      - { code: 'yhteensa', result: '25' }
     solution: |
       const hinta = Number(hintaTeksti);
       const yhteensa = hinta * 1.25;
   - id: js-ops-minutes-seconds
-    prompt: '`sekunnitYhteensa` on kesto sekunteina. Luo vakio `sekunnit`, joka on sen jakojäännös 60:llä jaettaessa, ja vakio `minuutit`, jossa on täydet minuutit (vähennä ensin `sekunnit` ja jaa sitten 60:llä).'
+    prompt: '`sekunnitYhteensa` on kesto sekunteina. Jaa se täysiin minuutteihin (`minuutit`) ja yli jääviin sekunteihin (`sekunnit`).'
+    steps:
+      - 'Luo vakio `sekunnit`, jonka arvo on `sekunnitYhteensa % 60` (jakojäännös).'
+      - 'Luo vakio `minuutit`, jonka arvo on `(sekunnitYhteensa - sekunnit) / 60`.'
     check: test
     setup: |
       const sekunnitYhteensa = 135;
-    tests:
-      - 'sekunnit === 15 && minuutit === 2'
+    examples:
+      - { code: 'sekunnit', result: '15' }
+      - { code: 'minuutit', result: '2' }
     solution: |
       const sekunnit = sekunnitYhteensa % 60;
       const minuutit = (sekunnitYhteensa - sekunnit) / 60;
   - id: js-ops-can-vote
     prompt: 'Merkkijono `ikaTeksti` sisältää iän. Luo vakio `saaAanestaa`, joka on tosi, kun luvuksi muunnettu ikä on vähintään 18 **ja** `onKansalainen` on tosi.'
+    steps:
+      - 'Muunna `ikaTeksti` luvuksi: `Number(ikaTeksti)`.'
+      - 'Luo vakio `saaAanestaa`, joka on tosi, kun luku on `>= 18` **ja** `onKansalainen` on tosi.'
     check: test
     setup: |
       const ikaTeksti = "18";
       const onKansalainen = true;
-    tests:
-      - 'saaAanestaa === true'
+    examples:
+      - { code: 'saaAanestaa', result: 'true' }
     solution: |
       const saaAanestaa = Number(ikaTeksti) >= 18 && onKansalainen;
+bonus:
+  - id: js-bonus-modulo-ten
+    prompt: Tallenna jakojäännös, kun `luku` jaetaan kymmenellä, vakioon `viimeinenNumero`.
+    check: test
+    setup: |
+      const luku = 347;
+    examples:
+      - { code: 'viimeinenNumero', result: '7' }
+    solution: |
+      const viimeinenNumero = luku % 10;
+  - id: js-bonus-is-odd
+    prompt: Luo vakio `onPariton`, joka on `true`, jos `luku` on pariton.
+    check: test
+    setup: |
+      const luku = 9;
+    examples:
+      - { code: 'onPariton', result: 'true' }
+    solution: |
+      const onPariton = luku % 2 !== 0;
+  - id: js-bonus-minus-assign
+    prompt: Vähennä muuttujan `energia` arvoa kahdellakymmenellä käyttäen operaattoria `-=`.
+    check: test
+    setup: |
+      let energia = 100;
+    examples:
+      - { code: 'energia', result: '80' }
+    solution: |
+      energia -= 20;
+  - id: js-bonus-can-drive
+    prompt: Luo vakio `saaAjaa`, joka on tosi, kun `ika` on vähintään 18 **ja** `onKortti` on tosi.
+    check: test
+    setup: |
+      const ika = 17;
+      const onKortti = true;
+    examples:
+      - { code: 'saaAjaa', result: 'false' }
+    solution: |
+      const saaAjaa = ika >= 18 && onKortti;
+  - id: js-bonus-ops-split-bill
+    prompt: '`lasku` on ravintolalasku ja `henkilot` ruokailijoiden määrä. Luo vakio `tipinKanssa`, joka on lasku plus 20 %:n tippi, ja vakio `henkea`, joka on `tipinKanssa` jaettuna ruokailijoiden kesken.'
+    steps:
+      - 'Luo vakio `tipinKanssa`, jonka arvo on `lasku * 1.2`.'
+      - 'Luo vakio `henkea`, jonka arvo on `tipinKanssa / henkilot`.'
+    check: test
+    setup: |
+      const lasku = 50;
+      const henkilot = 4;
+    examples:
+      - { code: 'tipinKanssa', result: '60' }
+      - { code: 'henkea', result: '15' }
+    solution: |
+      const tipinKanssa = lasku * 1.2;
+      const henkea = tipinKanssa / henkilot;

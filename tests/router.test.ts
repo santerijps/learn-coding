@@ -8,6 +8,7 @@ test('routes round-trip through their hash', () => {
     { name: 'lesson', lessonId: 'js-muuttujat' },
     { name: 'practice', track: 'git' },
     { name: 'practice-lesson', lessonId: 'git-haarat' },
+    { name: 'bonus', lessonId: 'js-funktiot' },
     { name: 'practice-weak', track: 'js' },
     { name: 'challenge', track: 'git' },
     { name: 'stats', track: 'js' },

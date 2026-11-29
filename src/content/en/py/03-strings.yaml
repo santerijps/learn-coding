@@ -73,8 +73,8 @@ cards:
     check: test
     setup: |
       name = "Ada"
-    tests:
-      - 'greeting == "Hi Ada!"'
+    examples:
+      - { code: 'greeting', result: '"Hi Ada!"' }
     solution: |
       greeting = f"Hi {name}!"
   - id: py-fstring-expression
@@ -83,8 +83,8 @@ cards:
     setup: |
       qty = 3
       price = 4
-    tests:
-      - 'label == "Price: 12 €"'
+    examples:
+      - { code: 'label', result: '"Price: 12 €"' }
     solution: |
       label = f"Price: {qty * price} €"
   - id: py-len
@@ -92,8 +92,8 @@ cards:
     check: test
     setup: |
       word = "programming"
-    tests:
-      - 'length == 11'
+    examples:
+      - { code: 'length', result: '11' }
     solution: |
       length = len(word)
   - id: py-upper
@@ -101,8 +101,8 @@ cards:
     check: test
     setup: |
       shout = "help"
-    tests:
-      - 'loud == "HELP"'
+    examples:
+      - { code: 'loud', result: '"HELP"' }
     solution: |
       loud = shout.upper()
   - id: py-strip
@@ -110,8 +110,8 @@ cards:
     check: test
     setup: |
       user_input = "  hi  "
-    tests:
-      - 'clean == "hi"'
+    examples:
+      - { code: 'clean', result: '"hi"' }
     solution: |
       clean = user_input.strip()
   - id: py-in-string
@@ -119,8 +119,8 @@ cards:
     check: test
     setup: |
       sentence = "I love clean code"
-    tests:
-      - 'found is True'
+    examples:
+      - { code: 'found', result: 'True' }
     solution: |
       found = "code" in sentence
   - id: py-slice
@@ -128,8 +128,8 @@ cards:
     check: test
     setup: |
       text = "Python"
-    tests:
-      - 'start == "Pyt"'
+    examples:
+      - { code: 'start', result: '"Pyt"' }
     solution: |
       start = text[:3]
   - id: py-last-char
@@ -137,8 +137,8 @@ cards:
     check: test
     setup: |
       word = "code"
-    tests:
-      - 'last == "e"'
+    examples:
+      - { code: 'last', result: '"e"' }
     solution: |
       last = word[-1]
   - id: py-split
@@ -146,8 +146,8 @@ cards:
     check: test
     setup: |
       sentence = "learn code fast"
-    tests:
-      - 'words == ["learn", "code", "fast"]'
+    examples:
+      - { code: 'words', result: '["learn", "code", "fast"]' }
     solution: |
       words = sentence.split()
   - id: py-join
@@ -155,36 +155,97 @@ cards:
     check: test
     setup: |
       parts = ["home", "ada", "code"]
-    tests:
-      - 'path == "home/ada/code"'
+    examples:
+      - { code: 'path', result: '"home/ada/code"' }
     solution: |
       path = "/".join(parts)
   - id: py-str-initials
-    prompt: 'Create a variable `initials` with the initials of `first_name` and `last_name` in upper case, followed by dots: for `"ada"` and `"lovelace"` it is `"A.L."`.'
+    prompt: 'Create a variable `initials` with the first letters of `first_name` and `last_name` in upper case, each followed by a dot.'
+    steps:
+      - 'Take the first letter of each name: `first_name[0]` and `last_name[0]`.'
+      - 'Put them in an f-string, each followed by a dot: `f"{…}.{…}."`.'
+      - 'Convert the whole string to upper case with `.upper()`.'
     check: test
     setup: |
       first_name = "ada"
       last_name = "lovelace"
-    tests:
-      - 'initials == "A.L."'
+    examples:
+      - { code: 'initials', result: '"A.L."' }
     solution: |
       initials = f"{first_name[0]}.{last_name[0]}.".upper()
   - id: py-str-letter-count
-    prompt: 'Create a variable `label` like `"banana has 6 letters"` from the string `word`. Use an f-string and `len`.'
+    prompt: 'Create a variable `label` that tells how many letters `word` has, like `"banana has 6 letters"`.'
+    steps:
+      - 'Use an f-string.'
+      - 'Put `word` at the start, then ` has `, then `len(word)`, then ` letters`.'
     check: test
     setup: |
       word = "banana"
-    tests:
-      - 'label == "banana has 6 letters"'
+    examples:
+      - { code: 'label', result: '"banana has 6 letters"' }
     solution: |
       label = f"{word} has {len(word)} letters"
   - id: py-str-clean-label
-    prompt: 'Create a variable `clean` with the spaces removed from the start and end of `user_input` and the text in upper case. Then create `label` like `"HELLO (5)"`: the clean text and its length in brackets.'
+    prompt: 'Clean up the text in `user_input`, then create a label that shows the clean text and its length, like `"HELLO (5)"`.'
+    steps:
+      - 'Create a variable `clean` with the value `user_input.strip().upper()`.'
+      - 'Create a variable `label` with an f-string: `clean`, a space, then `len(clean)` in brackets.'
     check: test
     setup: |
       user_input = "  hello  "
-    tests:
-      - 'clean == "HELLO" and label == "HELLO (5)"'
+    examples:
+      - { code: 'clean', result: '"HELLO"' }
+      - { code: 'label', result: '"HELLO (5)"' }
     solution: |
       clean = user_input.strip().upper()
       label = f"{clean} ({len(clean)})"
+bonus:
+  - id: py-bonus-fstring-welcome
+    prompt: Create a variable `welcome` like `"Welcome, Grace!"`. Build it with an f-string from the variable `name`.
+    check: test
+    setup: |
+      name = "Grace"
+    examples:
+      - { code: 'welcome', result: '"Welcome, Grace!"' }
+    solution: |
+      welcome = f"Welcome, {name}!"
+  - id: py-bonus-lower
+    prompt: Convert the string `email` to lower case in a variable `lower`.
+    check: test
+    setup: |
+      email = "Ada@Example.COM"
+    examples:
+      - { code: 'lower', result: '"ada@example.com"' }
+    solution: |
+      lower = email.lower()
+  - id: py-bonus-startswith
+    prompt: Check whether `url` starts with `"https"` and store the result in a variable `is_secure`.
+    check: test
+    setup: |
+      url = "https://example.com"
+    examples:
+      - { code: 'is_secure', result: 'True' }
+    solution: |
+      is_secure = url.startswith("https")
+  - id: py-bonus-slice-year
+    prompt: Store the year (the first four characters) of the date string `date` in a variable `year`.
+    check: test
+    setup: |
+      date = "2026-11-29"
+    examples:
+      - { code: 'year', result: '"2026"' }
+    solution: |
+      year = date[:4]
+  - id: py-bonus-str-slug
+    prompt: 'Create a variable `slug` from `title` for a web address: remove the spaces from the start and end, convert it to lower case and replace the remaining spaces with `-`.'
+    steps:
+      - 'Remove the spaces from the start and end with `title.strip()`.'
+      - 'Convert the result to lower case with `.lower()`.'
+      - 'Replace every `" "` with `"-"` using `.replace(" ", "-")`.'
+    check: test
+    setup: |
+      title = "  Learn To Code  "
+    examples:
+      - { code: 'slug', result: '"learn-to-code"' }
+    solution: |
+      slug = title.strip().lower().replace(" ", "-")

@@ -13,6 +13,7 @@ import { Editor } from '../ui/Editor'
 import { CodeBlock } from '../ui/CodeBlock'
 import { AnswerDiff } from '../ui/AnswerDiff'
 import { Inline } from '../ui/Markdown'
+import { CardBrief } from '../practice/CardBrief'
 
 export const CHALLENGE_SECONDS = 60
 
@@ -242,15 +243,7 @@ export function ChallengePage({ trackId }: { trackId: TrackId }) {
       </div>
       <div className="drill">
         <p className="eyebrow">{card.lessonTitle}</p>
-        <h2 className="drill-prompt">
-          <Inline text={card.prompt} />
-        </h2>
-        {card.check === 'test' && card.setup.trim() ? (
-          <div className="given">
-            <p className="label">{m.givenCode}</p>
-            <CodeBlock code={card.setup} language={card.language} />
-          </div>
-        ) : null}
+        <CardBrief card={card} />
         {wrong ? (
           <div className="feedback feedback-wrong" role="status">
             <p className="feedback-title">{m.challengeWrong}</p>

@@ -130,3 +130,26 @@ cards:
     check: match
     solution: |
       import { api } from "../palvelut/api.js";
+bonus:
+  - id: js-bonus-import-format
+    prompt: Tuo nimetty vienti `muotoilePvm` tiedostosta `./paivat.js`.
+    check: match
+    solution: import { muotoilePvm } from "./paivat.js";
+  - id: js-bonus-import-default-app
+    prompt: Tuo tiedoston `./App.js` oletusvienti nimellä `App`.
+    check: match
+    solution: import App from "./App.js";
+  - id: js-bonus-export-const-max
+    prompt: Vie vakio `MAKSIMI`, jonka arvo on `100`, nimettynä vientinä.
+    check: match
+    solution: export const MAKSIMI = 100;
+  - id: js-bonus-import-two-named
+    prompt: Tuo nimetyt viennit `lisaa` ja `vahenna` tiedostosta `./laskut.js`.
+    check: match
+    solution: import { lisaa, vahenna } from "./laskut.js";
+    accepted:
+      - import { vahenna, lisaa } from "./laskut.js";
+  - id: js-bonus-import-rename
+    prompt: Tuo nimetty vienti `hae` tiedostosta `./api.js` niin, että sen nimi omassa tiedostossasi on `haeData`.
+    check: match
+    solution: import { hae as haeData } from "./api.js";

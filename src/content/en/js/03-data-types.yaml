@@ -69,8 +69,8 @@ cards:
   - id: js-typeof-number
     prompt: Create a constant `type` whose value is the result of `typeof 3.14`.
     check: test
-    tests:
-      - 'type === "number"'
+    examples:
+      - { code: 'type', result: '"number"' }
     solution: |
       const type = typeof 3.14;
   - id: js-string-to-number
@@ -78,8 +78,8 @@ cards:
     check: test
     setup: |
       const input = "42";
-    tests:
-      - 'number === 42'
+    examples:
+      - { code: 'number', result: '42' }
     solution: |
       const number = Number(input);
   - id: js-number-to-string
@@ -87,25 +87,25 @@ cards:
     check: test
     setup: |
       const year = 2026;
-    tests:
-      - 'text === "2026"'
+    examples:
+      - { code: 'text', result: '"2026"' }
     solution: |
       const text = String(year);
   - id: js-null-undefined
     prompt: Create a constant `empty` whose value is `null`, and a variable `unknown` without giving it a value.
     check: test
-    tests:
-      - 'empty === null'
-      - 'unknown === undefined'
+    examples:
+      - { code: 'empty', result: 'null' }
+      - { code: 'unknown', result: 'undefined' }
     solution: |
       const empty = null;
       let unknown;
   - id: js-booleans
     prompt: Create a constant `isTrue` whose value is true, and a constant `isFalse` whose value is false.
     check: test
-    tests:
-      - 'isTrue === true'
-      - 'isFalse === false'
+    examples:
+      - { code: 'isTrue', result: 'true' }
+      - { code: 'isFalse', result: 'false' }
     solution: |
       const isTrue = true;
       const isFalse = false;
@@ -114,8 +114,8 @@ cards:
     check: test
     setup: |
       const value = "hi";
-    tests:
-      - 'type === "string"'
+    examples:
+      - { code: 'type', result: '"string"' }
     solution: |
       const type = typeof value;
   - id: js-string-to-decimal
@@ -123,8 +123,8 @@ cards:
     check: test
     setup: |
       const priceText = "4.95";
-    tests:
-      - 'price === 4.95'
+    examples:
+      - { code: 'price', result: '4.95' }
     solution: |
       const price = Number(priceText);
   - id: js-sum-string-numbers
@@ -133,8 +133,8 @@ cards:
     setup: |
       const a = "5";
       const b = "3";
-    tests:
-      - 'sum === 8'
+    examples:
+      - { code: 'sum', result: '8' }
     hint: Convert both to numbers with `Number` first, otherwise `+` joins the text.
     solution: |
       const sum = Number(a) + Number(b);
@@ -143,26 +143,34 @@ cards:
     check: test
     setup: |
       const input = "cat";
-    tests:
-      - 'notNumber === true'
+    examples:
+      - { code: 'notNumber', result: 'true' }
     solution: |
       const notNumber = Number.isNaN(Number(input));
   - id: js-concat-number
-    prompt: 'Create a constant `text` whose value is `"Year 2026"`. Append the number `year` to the string `"Year "` with the `+` operator.'
+    prompt: 'Create a constant `text` that joins the string `"Year "` and the number `year` with the `+` operator.'
     check: test
     setup: |
       const year = 2026;
-    tests:
-      - 'text === "Year 2026"'
+    examples:
+      - { code: 'text', result: '"Year 2026"' }
     solution: |
       const text = "Year " + year;
   - id: js-types-input-double
     prompt: 'The string `input` contains a number. Convert it to a number in a constant `number`, store twice its value in a constant `doubled`, and print `doubled`.'
+    steps:
+      - 'Create a constant `number` with the value `Number(input)`.'
+      - 'Create a constant `doubled` with the value `number * 2`.'
+      - 'Print `doubled`.'
     check: test
     setup: |
       const input = "21";
+    examples:
+      - { code: 'number', result: '21' }
+      - { code: 'doubled', result: '42' }
+    output: |
+      42
     tests:
-      - 'number === 21 && doubled === 42'
       - '__raw.length === 1 && __raw[0][0] === 42'
     solution: |
       const number = Number(input);
@@ -173,18 +181,70 @@ cards:
     check: test
     setup: |
       const ageText = "35";
-    tests:
-      - 'nextYear === 36'
+    examples:
+      - { code: 'nextYear', result: '36' }
     solution: |
       const nextYear = Number(ageText) + 1;
   - id: js-types-log-type
     prompt: 'Convert the number `count` to a string in a constant `text`, then print the type of `text` with `typeof`.'
+    steps:
+      - 'Create a constant `text` with the value `String(count)`.'
+      - 'Print `typeof text`.'
     check: test
     setup: |
       const count = 5;
-    tests:
-      - 'text === "5"'
-      - '__logs.join(",") === "string"'
+    examples:
+      - { code: 'text', result: '"5"' }
+    output: |
+      string
     solution: |
       const text = String(count);
       console.log(typeof text);
+bonus:
+  - id: js-bonus-typeof-boolean
+    prompt: Create a constant `type` whose value is the result of `typeof true`.
+    check: test
+    examples:
+      - { code: 'type', result: '"boolean"' }
+    solution: |
+      const type = typeof true;
+  - id: js-bonus-string-to-number-age
+    prompt: Convert the string `ageText` to a number and store it in a constant `age`.
+    check: test
+    setup: |
+      const ageText = "29";
+    examples:
+      - { code: 'age', result: '29' }
+    solution: |
+      const age = Number(ageText);
+  - id: js-bonus-number-to-string-code
+    prompt: Convert the number `code` to a string and store it in a constant `codeText`.
+    check: test
+    setup: |
+      const code = 404;
+    examples:
+      - { code: 'codeText', result: '"404"' }
+    solution: |
+      const codeText = String(code);
+  - id: js-bonus-sum-prices
+    prompt: The strings `price1` and `price2` contain prices. Store the sum of their numeric values in a constant `total`.
+    steps:
+      - 'Convert both strings to numbers with `Number`.'
+      - 'Create a constant `total` that is their sum.'
+    check: test
+    setup: |
+      const price1 = "2.5";
+      const price2 = "4";
+    examples:
+      - { code: 'total', result: '6.5' }
+    solution: |
+      const total = Number(price1) + Number(price2);
+  - id: js-bonus-label-with-count
+    prompt: Create a constant `label` that joins the number `count` and the string `" items"` with the `+` operator.
+    check: test
+    setup: |
+      const count = 3;
+    examples:
+      - { code: 'label', result: '"3 items"' }
+    solution: |
+      const label = count + " items";

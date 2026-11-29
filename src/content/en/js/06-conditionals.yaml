@@ -77,22 +77,27 @@ exercises:
 cards:
   - id: js-if-simple
     prompt: Print `Freezing` if `temperature` is below zero.
+    steps:
+      - 'If `temperature` is less than `0`, print `"Freezing"`.'
     check: test
     setup: |
       const temperature = -5;
-    tests:
-      - '__logs.length === 1 && __logs[0] === "Freezing"'
+    output: |
+      Freezing
     solution: |
       if (temperature < 0) {
         console.log("Freezing");
       }
   - id: js-if-else
     prompt: Print `Even` or `Odd` depending on whether `number` is even.
+    steps:
+      - 'If `number % 2` is equal to `0`, print `"Even"`.'
+      - 'Otherwise, print `"Odd"`.'
     check: test
     setup: |
       const number = 7;
-    tests:
-      - '__logs.length === 1 && __logs[0] === "Odd"'
+    output: |
+      Odd
     solution: |
       if (number % 2 === 0) {
         console.log("Even");
@@ -101,11 +106,16 @@ cards:
       }
   - id: js-else-if
     prompt: 'Set the variable `grade` to `"A"` if `points` ≥ 90, `"B"` if `points` ≥ 70, and `"C"` otherwise.'
+    steps:
+      - 'Create a variable `grade` with `let`.'
+      - 'If `points` is at least `90`, set `grade` to `"A"`.'
+      - 'Else, if `points` is at least `70`, set `grade` to `"B"`.'
+      - 'Otherwise, set `grade` to `"C"`.'
     check: test
     setup: |
       const points = 75;
-    tests:
-      - 'grade === "B"'
+    examples:
+      - { code: 'grade', result: '"B"' }
     hint: Declare `let grade;` first, then set the value in an if / else if / else structure.
     solution: |
       let grade;
@@ -118,20 +128,27 @@ cards:
       }
   - id: js-ternary
     prompt: 'Create a constant `state` with the ternary operator: `"open"` if `isOpen` is true, otherwise `"closed"`.'
+    steps:
+      - 'Write the condition `isOpen`, then `?`.'
+      - 'After `?` comes the value when it is true: `"open"`.'
+      - 'After `:` comes the value when it is false: `"closed"`.'
     check: test
     setup: |
       const isOpen = false;
-    tests:
-      - 'state === "closed"'
+    examples:
+      - { code: 'state', result: '"closed"' }
     solution: |
       const state = isOpen ? "open" : "closed";
   - id: js-truthy-check
     prompt: Print `Welcome` if `user` is not an empty string, and `Please log in` otherwise.
+    steps:
+      - 'If `user` is truthy (not an empty string), print `"Welcome"`.'
+      - 'Otherwise, print `"Please log in"`.'
     check: test
     setup: |
       const user = "";
-    tests:
-      - '__logs.length === 1 && __logs[0] === "Please log in"'
+    output: |
+      Please log in
     solution: |
       if (user) {
         console.log("Welcome");
@@ -140,22 +157,29 @@ cards:
       }
   - id: js-if-equals
     prompt: Print `Correct!` if `answer` is exactly `42`.
+    steps:
+      - 'If `answer` is equal to `42` (use `===`), print `"Correct!"`.'
     check: test
     setup: |
       const answer = 42;
-    tests:
-      - '__logs.length === 1 && __logs[0] === "Correct!"'
+    output: |
+      Correct!
     solution: |
       if (answer === 42) {
         console.log("Correct!");
       }
   - id: js-sign
-    prompt: 'Set the variable `sign` to `"positive"`, `"negative"` or `"zero"` depending on `number`.'
+    prompt: 'Set the variable `sign` to `"positive"`, `"negative"` or `"zero"` depending on whether `number` is above, below or equal to zero.'
+    steps:
+      - 'Create a variable `sign` with `let`.'
+      - 'If `number` is greater than `0`, set `sign` to `"positive"`.'
+      - 'Else, if `number` is less than `0`, set `sign` to `"negative"`.'
+      - 'Otherwise, set `sign` to `"zero"`.'
     check: test
     setup: |
       const number = 0;
-    tests:
-      - 'sign === "zero"'
+    examples:
+      - { code: 'sign', result: '"zero"' }
     solution: |
       let sign;
       if (number > 0) {
@@ -166,22 +190,29 @@ cards:
         sign = "zero";
       }
   - id: js-ternary-plural
-    prompt: 'Create a constant `text` with the ternary operator: `"1 message"` if `count` is 1, otherwise for example `"3 messages"`.'
+    prompt: 'Create a constant `text` with the ternary operator: `"1 message"` if `count` is 1, otherwise the count followed by `messages` (for example `"3 messages"`).'
+    steps:
+      - 'The condition is `count === 1`.'
+      - 'When it is true, the value is `"1 message"`.'
+      - 'Otherwise, the value is `` `${count} messages` ``.'
     check: test
     setup: |
       const count = 3;
-    tests:
-      - 'text === "3 messages"'
+    examples:
+      - { code: 'text', result: '"3 messages"' }
     solution: |
       const text = count === 1 ? "1 message" : `${count} messages`;
   - id: js-if-and-else
     prompt: Print `Welcome` if both `loggedIn` and `isAdmin` are true, and `Access denied` otherwise.
+    steps:
+      - 'If `loggedIn` is true **and** `isAdmin` is true, print `"Welcome"`.'
+      - 'Otherwise, print `"Access denied"`.'
     check: test
     setup: |
       const loggedIn = true;
       const isAdmin = false;
-    tests:
-      - '__logs.length === 1 && __logs[0] === "Access denied"'
+    output: |
+      Access denied
     solution: |
       if (loggedIn && isAdmin) {
         console.log("Welcome");
@@ -190,21 +221,27 @@ cards:
       }
   - id: js-or-default
     prompt: 'Create a constant `name` whose value is `input` if it is truthy, and `"Anonymous"` otherwise.'
+    steps:
+      - 'Use the `||` operator: `input || "Anonymous"`.'
+      - '`||` gives `input` if it is truthy, and `"Anonymous"` otherwise.'
     check: test
     setup: |
       const input = "";
-    tests:
-      - 'name === "Anonymous"'
+    examples:
+      - { code: 'name', result: '"Anonymous"' }
     hint: '`||` returns the right side when the left side is falsy.'
     solution: |
       const name = input || "Anonymous";
   - id: js-if-password-length
     prompt: 'Print `Too short` if `password` has fewer than 8 characters, and `OK` otherwise.'
+    steps:
+      - 'If `password.length` is less than `8`, print `"Too short"`.'
+      - 'Otherwise, print `"OK"`.'
     check: test
     setup: |
       const password = "abc123";
-    tests:
-      - '__logs.join(",") === "Too short"'
+    output: |
+      Too short
     solution: |
       if (password.length < 8) {
         console.log("Too short");
@@ -212,13 +249,16 @@ cards:
         console.log("OK");
       }
   - id: js-if-member-discount
-    prompt: 'Create a variable `total` that is `price` minus 10% when `isMember` is true and `price` is at least 50, and just `price` otherwise.'
+    prompt: 'Create a variable `total` for the price to pay: members get 10% off when `price` is at least 50.'
+    steps:
+      - 'Create a variable `total` with `let` and give it the value `price`.'
+      - 'If `isMember` is true **and** `price` is at least `50`, set `total` to `price * 0.9`.'
     check: test
     setup: |
       const price = 80;
       const isMember = true;
-    tests:
-      - 'total === 72'
+    examples:
+      - { code: 'total', result: '72' }
     solution: |
       let total = price;
       if (isMember && price >= 50) {
@@ -226,15 +266,98 @@ cards:
       }
   - id: js-if-number-input
     prompt: 'Convert the string `input` to a number. If the result is NaN, print `Not a number`; otherwise print the number doubled.'
+    steps:
+      - 'Create a constant `number` with the value `Number(input)`.'
+      - 'If `Number.isNaN(number)` is true, print `"Not a number"`.'
+      - 'Otherwise, print `number * 2`.'
     check: test
     setup: |
       const input = "abc";
-    tests:
-      - '__logs.join(",") === "Not a number"'
+    output: |
+      Not a number
     solution: |
       const number = Number(input);
       if (Number.isNaN(number)) {
         console.log("Not a number");
       } else {
         console.log(number * 2);
+      }
+bonus:
+  - id: js-bonus-if-hot
+    prompt: Print `Hot` if `temperature` is above 25.
+    steps:
+      - 'If `temperature` is greater than `25`, print `"Hot"`.'
+    check: test
+    setup: |
+      const temperature = 30;
+    output: Hot
+    solution: |
+      if (temperature > 25) {
+        console.log("Hot");
+      }
+  - id: js-bonus-if-pass-fail
+    prompt: Print `Pass` if `score` is at least 50, and `Fail` otherwise.
+    steps:
+      - 'If `score` is at least `50`, print `"Pass"`.'
+      - 'Otherwise, print `"Fail"`.'
+    check: test
+    setup: |
+      const score = 42;
+    output: Fail
+    solution: |
+      if (score >= 50) {
+        console.log("Pass");
+      } else {
+        console.log("Fail");
+      }
+  - id: js-bonus-ticket-price
+    prompt: 'Set the variable `price` by `age`: `0` for children under 7, `5` for ages 7–17, and `10` otherwise.'
+    steps:
+      - 'Create a variable `price` with `let`.'
+      - 'If `age` is less than `7`, set `price` to `0`.'
+      - 'Else, if `age` is less than `18`, set `price` to `5`.'
+      - 'Otherwise, set `price` to `10`.'
+    check: test
+    setup: |
+      const age = 12;
+    examples:
+      - { code: 'price', result: '5' }
+    solution: |
+      let price;
+      if (age < 7) {
+        price = 0;
+      } else if (age < 18) {
+        price = 5;
+      } else {
+        price = 10;
+      }
+  - id: js-bonus-ternary-light
+    prompt: 'Create a constant `action` with the ternary operator: `"go"` if `light` is `"green"`, otherwise `"stop"`.'
+    steps:
+      - 'The condition is `light === "green"`.'
+      - 'When it is true, the value is `"go"`; otherwise `"stop"`.'
+    check: test
+    setup: |
+      const light = "red";
+    examples:
+      - { code: 'action', result: '"stop"' }
+    solution: |
+      const action = light === "green" ? "go" : "stop";
+  - id: js-bonus-if-username
+    prompt: Print `Too short` if `username` has fewer than 3 characters, `Too long` if it has more than 12, and `OK` otherwise.
+    steps:
+      - 'If `username.length` is less than `3`, print `"Too short"`.'
+      - 'Else, if `username.length` is greater than `12`, print `"Too long"`.'
+      - 'Otherwise, print `"OK"`.'
+    check: test
+    setup: |
+      const username = "grace_hopper_1906";
+    output: Too long
+    solution: |
+      if (username.length < 3) {
+        console.log("Too short");
+      } else if (username.length > 12) {
+        console.log("Too long");
+      } else {
+        console.log("OK");
       }

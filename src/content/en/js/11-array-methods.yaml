@@ -87,8 +87,8 @@ cards:
     check: test
     setup: |
       const numbers = [1, 2, 3];
-    tests:
-      - 'JSON.stringify(doubled) === "[2,4,6]"'
+    examples:
+      - { code: 'doubled', result: '[2, 4, 6]' }
     solution: |
       const doubled = numbers.map((x) => x * 2);
   - id: js-filter
@@ -96,8 +96,8 @@ cards:
     check: test
     setup: |
       const numbers = [1, 2, 3, 4, 5, 6];
-    tests:
-      - 'JSON.stringify(evens) === "[2,4,6]"'
+    examples:
+      - { code: 'evens', result: '[2, 4, 6]' }
     solution: |
       const evens = numbers.filter((x) => x % 2 === 0);
   - id: js-find
@@ -105,8 +105,8 @@ cards:
     check: test
     setup: |
       const numbers = [4, 11, 7, 20];
-    tests:
-      - 'first === 11'
+    examples:
+      - { code: 'first', result: '11' }
     solution: |
       const first = numbers.find((x) => x > 10);
   - id: js-reduce-sum
@@ -114,8 +114,8 @@ cards:
     check: test
     setup: |
       const numbers = [5, 10, 15];
-    tests:
-      - 'sum === 30'
+    examples:
+      - { code: 'sum', result: '30' }
     solution: |
       const sum = numbers.reduce((total, x) => total + x, 0);
   - id: js-some
@@ -123,8 +123,8 @@ cards:
     check: test
     setup: |
       const numbers = [3, -1, 4];
-    tests:
-      - 'hasNegatives === true'
+    examples:
+      - { code: 'hasNegatives', result: 'true' }
     solution: |
       const hasNegatives = numbers.some((x) => x < 0);
   - id: js-sort-numbers
@@ -132,18 +132,22 @@ cards:
     check: test
     setup: |
       const numbers = [10, 1, 5, 100];
-    tests:
-      - 'JSON.stringify(numbers) === "[1,5,10,100]"'
+    examples:
+      - { code: 'numbers', result: '[1, 5, 10, 100]' }
     hint: Plain `sort()` sorts elements as text. Give it a compare function `(a, b) => a - b`.
     solution: |
       numbers.sort((a, b) => a - b);
   - id: js-chain
     prompt: Create an array `result` containing the odd numbers of `numbers` squared. Chain `filter` and `map`.
+    steps:
+      - 'Keep only the odd numbers with `filter`: `x % 2 === 1`.'
+      - 'Square each of them with `map`: `x * x`.'
+      - 'Store the result in a constant `result`.'
     check: test
     setup: |
       const numbers = [1, 2, 3, 4, 5];
-    tests:
-      - 'JSON.stringify(result) === "[1,9,25]"'
+    examples:
+      - { code: 'result', result: '[1, 9, 25]' }
     solution: |
       const result = numbers.filter((x) => x % 2 === 1).map((x) => x * x);
   - id: js-map-strings
@@ -151,8 +155,8 @@ cards:
     check: test
     setup: |
       const names = ["ada", "linus"];
-    tests:
-      - 'JSON.stringify(upper) === JSON.stringify(["ADA", "LINUS"])'
+    examples:
+      - { code: 'upper', result: '["ADA", "LINUS"]' }
     solution: |
       const upper = names.map((name) => name.toUpperCase());
   - id: js-every
@@ -160,8 +164,8 @@ cards:
     check: test
     setup: |
       const scores = [55, 70, 49];
-    tests:
-      - 'allPassed === false'
+    examples:
+      - { code: 'allPassed', result: 'false' }
     solution: |
       const allPassed = scores.every((s) => s >= 50);
   - id: js-for-each
@@ -169,16 +173,21 @@ cards:
     check: test
     setup: |
       const colors = ["red", "blue"];
-    tests:
-      - '__logs.join(",") === "red,blue"'
+    output: |
+      red
+      blue
     solution: |
       colors.forEach((color) => console.log(color));
   - id: js-methods-average
     prompt: 'Write a function `average(numbers)` that returns the average of the array, calculated with `reduce`. For an empty array, return `0`.'
+    steps:
+      - 'If `numbers.length` is `0`, return `0`.'
+      - 'Add up the numbers with `reduce` into a constant `sum`.'
+      - 'Return `sum / numbers.length`.'
     check: test
-    tests:
-      - 'average([2, 4, 9]) === 5'
-      - 'average([]) === 0'
+    examples:
+      - { code: 'average([2, 4, 9])', result: '5' }
+      - { code: 'average([])', result: '0' }
     solution: |
       function average(numbers) {
         if (numbers.length === 0) {
@@ -188,10 +197,14 @@ cards:
         return sum / numbers.length;
       }
   - id: js-methods-short-names
-    prompt: 'Write a function `shortNames(names)` that returns the names shorter than 5 letters in upper case, joined into one string with `", "`.'
+    prompt: 'Write a function `shortNames(names)` that returns the names shorter than 5 letters, in upper case, in one string separated by `", "`.'
+    steps:
+      - 'Keep only the names whose `length` is less than `5` with `filter`.'
+      - 'Convert each one to upper case with `map`.'
+      - 'Join them with `.join(", ")` and return the result.'
     check: test
-    tests:
-      - 'shortNames(["Ada", "Grace", "Linus", "Tim"]) === "ADA, TIM"'
+    examples:
+      - { code: 'shortNames(["Ada", "Grace", "Linus", "Tim"])', result: '"ADA, TIM"' }
     solution: |
       function shortNames(names) {
         return names
@@ -200,12 +213,69 @@ cards:
           .join(", ");
       }
   - id: js-methods-pass-summary
-    prompt: 'Create a constant `summary` like `"2/4 passed"`: how many of the `scores` are at least 50, out of all scores. Count the passed ones with `filter`.'
+    prompt: 'Create a constant `summary` that tells how many of the `scores` passed (at least 50) out of all scores, like `"2/4 passed"`.'
+    steps:
+      - 'Count the passed scores: `scores.filter((s) => s >= 50).length`. Store it in a constant `passed`.'
+      - 'Create `summary` with a template literal: `passed`, `/`, `scores.length`, then ` passed`.'
     check: test
     setup: |
       const scores = [40, 75, 90, 30];
-    tests:
-      - 'summary === "2/4 passed"'
+    examples:
+      - { code: 'summary', result: '"2/4 passed"' }
     solution: |
       const passed = scores.filter((s) => s >= 50).length;
       const summary = `${passed}/${scores.length} passed`;
+bonus:
+  - id: js-bonus-map-plus-one
+    prompt: Create an array `next` where one is added to every element of `ages`. Use `map`.
+    check: test
+    setup: |
+      const ages = [10, 20, 30];
+    examples:
+      - { code: 'next', result: '[11, 21, 31]' }
+    solution: |
+      const next = ages.map((age) => age + 1);
+  - id: js-bonus-filter-long-words
+    prompt: Create an array `long` with only the words of `words` that have more than 3 letters. Use `filter`.
+    check: test
+    setup: |
+      const words = ["a", "tree", "is", "green"];
+    examples:
+      - { code: 'long', result: '["tree", "green"]' }
+    solution: |
+      const long = words.filter((word) => word.length > 3);
+  - id: js-bonus-find-word
+    prompt: Find the first name in `names` that starts with `"G"` and store it in a constant `found`. Use `find`.
+    check: test
+    setup: |
+      const names = ["Ada", "Grace", "Linus", "Guido"];
+    examples:
+      - { code: 'found', result: '"Grace"' }
+    solution: |
+      const found = names.find((name) => name.startsWith("G"));
+  - id: js-bonus-reduce-max
+    prompt: Find the largest number in `numbers` with `reduce` and store it in a constant `largest`. Don't use `Math.max`.
+    steps:
+      - 'Call `numbers.reduce((max, x) => …, numbers[0])`.'
+      - 'In the callback, return `x` if it is greater than `max`, and `max` otherwise (`x > max ? x : max`).'
+    check: test
+    setup: |
+      const numbers = [3, 17, 8, 12];
+    examples:
+      - { code: 'largest', result: '17' }
+    solution: |
+      const largest = numbers.reduce((max, x) => (x > max ? x : max), numbers[0]);
+  - id: js-bonus-methods-total-expensive
+    prompt: Write a function `expensiveTotal(prices)` that returns the sum of the prices that are at least 10. Chain `filter` and `reduce`.
+    steps:
+      - 'Keep only the prices that are at least `10` with `filter`.'
+      - 'Add them up with `reduce`, starting from `0`.'
+      - 'Return the sum.'
+    check: test
+    examples:
+      - { code: 'expensiveTotal([5, 12, 30, 9])', result: '42' }
+      - { code: 'expensiveTotal([1, 2])', result: '0' }
+    solution: |
+      function expensiveTotal(prices) {
+        return prices.filter((p) => p >= 10).reduce((sum, p) => sum + p, 0);
+      }

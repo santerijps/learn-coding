@@ -60,22 +60,22 @@ cards:
   - id: py-print-text
     prompt: Print the text `Hello world`.
     check: test
-    tests:
-      - '__logs == ["Hello world"]'
+    output: |
+      Hello world
     solution: |
       print("Hello world")
   - id: py-print-number
     prompt: Print the number `42`.
     check: test
-    tests:
-      - '__logs == ["42"]'
+    output: |
+      42
     solution: |
       print(42)
   - id: py-print-calc
     prompt: Print the result of `7 * 6`.
     check: test
-    tests:
-      - '__logs == ["42"]'
+    output: |
+      42
     solution: |
       print(7 * 6)
   - id: py-comment
@@ -86,43 +86,86 @@ cards:
   - id: py-print-two-lines
     prompt: Print two lines, first `Hi` and then `Bye`.
     check: test
-    tests:
-      - '__logs == ["Hi", "Bye"]'
+    output: |
+      Hi
+      Bye
     solution: |
       print("Hi")
       print("Bye")
   - id: py-print-multi-args
     prompt: With a single `print` call, print the text `Answer:` and the number `42` as two arguments.
     check: test
-    tests:
-      - '__logs == ["Answer: 42"]'
+    output: |
+      Answer: 42
     solution: |
       print("Answer:", 42)
   - id: py-floor-division
     prompt: Print the result of the integer division `17 // 5`.
     check: test
-    tests:
-      - '__logs == ["3"]'
+    output: |
+      3
     solution: |
       print(17 // 5)
   - id: py-modulo
     prompt: Print the remainder of dividing `17` by five.
     check: test
-    tests:
-      - '__logs == ["2"]'
+    output: |
+      2
     solution: |
       print(17 % 5)
   - id: py-power
     prompt: Print `2` to the power of `10`.
     check: test
-    tests:
-      - '__logs == ["1024"]'
+    output: |
+      1024
     solution: |
       print(2 ** 10)
   - id: py-print-division
     prompt: Print the result of the division `7 / 2`.
     check: test
-    tests:
-      - '__logs == ["3.5"]'
+    output: |
+      3.5
     solution: |
       print(7 / 2)
+bonus:
+  - id: py-bonus-print-goodbye
+    prompt: Print the text `Goodbye`.
+    check: test
+    output: Goodbye
+    solution: |
+      print("Goodbye")
+  - id: py-bonus-print-product
+    prompt: Print the result of `8 * 4`.
+    check: test
+    output: '32'
+    solution: |
+      print(8 * 4)
+  - id: py-bonus-print-three-lines
+    prompt: Print three lines, `Ready`, `Set` and `Go`, in that order.
+    check: test
+    output: |
+      Ready
+      Set
+      Go
+    solution: |
+      print("Ready")
+      print("Set")
+      print("Go")
+  - id: py-bonus-print-floor-and-rest
+    prompt: Print the result of the integer division `23 // 4`, and on the next line the remainder `23 % 4`.
+    steps:
+      - 'Print `23 // 4`.'
+      - 'Print `23 % 4`.'
+    check: test
+    output: |
+      5
+      3
+    solution: |
+      print(23 // 4)
+      print(23 % 4)
+  - id: py-bonus-print-label-power
+    prompt: With a single `print` call, print the text `Square:` and the result of `9 ** 2` as two arguments.
+    check: test
+    output: 'Square: 81'
+    solution: |
+      print("Square:", 9 ** 2)

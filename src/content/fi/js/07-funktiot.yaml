@@ -66,8 +66,8 @@ cards:
   - id: js-function-return
     prompt: Kirjoita funktio `tervehdi`, joka palauttaa merkkijonon `"Hei!"`.
     check: test
-    tests:
-      - 'tervehdi() === "Hei!"'
+    examples:
+      - { code: 'tervehdi()', result: '"Hei!"' }
     solution: |
       function tervehdi() {
         return "Hei!";
@@ -75,9 +75,9 @@ cards:
   - id: js-function-param
     prompt: Kirjoita funktio `nelio(x)`, joka palauttaa luvun neliön.
     check: test
-    tests:
-      - 'nelio(3) === 9'
-      - 'nelio(-2) === 4'
+    examples:
+      - { code: 'nelio(3)', result: '9' }
+      - { code: 'nelio(-2)', result: '4' }
     solution: |
       function nelio(x) {
         return x * x;
@@ -85,29 +85,36 @@ cards:
   - id: js-function-two-params
     prompt: Kirjoita funktio `summa(a, b)`, joka palauttaa kahden luvun summan.
     check: test
-    tests:
-      - 'summa(2, 3) === 5'
-      - 'summa(-1, 1) === 0'
+    examples:
+      - { code: 'summa(2, 3)', result: '5' }
+      - { code: 'summa(-1, 1)', result: '0' }
     solution: |
       function summa(a, b) {
         return a + b;
       }
   - id: js-function-boolean
     prompt: Kirjoita funktio `onAikuinen(ika)`, joka palauttaa `true`, jos ikä on vähintään 18, ja muuten `false`.
+    steps:
+      - 'Jos `ika` on vähintään `18`, palauta `true`.'
+      - 'Muuten palauta `false`. (Lyhyemmin: `return ika >= 18;`)'
     check: test
-    tests:
-      - 'onAikuinen(18) === true'
-      - 'onAikuinen(17) === false'
+    examples:
+      - { code: 'onAikuinen(18)', result: 'true' }
+      - { code: 'onAikuinen(17)', result: 'false' }
     solution: |
       function onAikuinen(ika) {
         return ika >= 18;
       }
   - id: js-function-max
     prompt: Kirjoita funktio `maksimi(a, b)`, joka palauttaa suuremman luvuista. Älä käytä `Math.max`-funktiota.
+    steps:
+      - 'Jos `a` on suurempi kuin `b`, palauta `a`.'
+      - 'Muuten palauta `b`.'
     check: test
+    examples:
+      - { code: 'maksimi(3, 7)', result: '7' }
+      - { code: 'maksimi(9, 2)', result: '9' }
     tests:
-      - 'maksimi(3, 7) === 7'
-      - 'maksimi(9, 2) === 9'
       - '!String(maksimi).includes("Math.max")'
     solution: |
       function maksimi(a, b) {
@@ -123,36 +130,41 @@ cards:
       function laske(a, b) {
         return a * b + 1;
       }
-    tests:
-      - 'tulos === 21'
+    examples:
+      - { code: 'tulos', result: '21' }
     solution: |
       const tulos = laske(4, 5);
   - id: js-function-template
     prompt: 'Kirjoita funktio `tervehdi(nimi)`, joka palauttaa merkkijonon `` `Hei ${nimi}!` ``.'
     check: test
-    tests:
-      - 'tervehdi("Ada") === "Hei Ada!"'
-      - 'tervehdi("Linus") === "Hei Linus!"'
+    examples:
+      - { code: 'tervehdi("Ada")', result: '"Hei Ada!"' }
+      - { code: 'tervehdi("Linus")', result: '"Hei Linus!"' }
     solution: |
       function tervehdi(nimi) {
         return `Hei ${nimi}!`;
       }
   - id: js-function-is-even
     prompt: Kirjoita funktio `onParillinen(n)`, joka palauttaa `true` parilliselle luvulle ja muuten `false`.
+    steps:
+      - 'Palauta tieto siitä, onko `n % 2` yhtä kuin `0`.'
     check: test
-    tests:
-      - 'onParillinen(4) === true'
-      - 'onParillinen(7) === false'
+    examples:
+      - { code: 'onParillinen(4)', result: 'true' }
+      - { code: 'onParillinen(7)', result: 'false' }
     solution: |
       function onParillinen(n) {
         return n % 2 === 0;
       }
   - id: js-function-early-return
     prompt: Kirjoita funktio `jaa(a, b)`, joka palauttaa `null`, jos `b` on nolla, ja muuten osamäärän `a / b`.
+    steps:
+      - 'Jos `b` on yhtä kuin `0`, palauta `null`.'
+      - 'Muuten palauta `a / b`.'
     check: test
-    tests:
-      - 'jaa(6, 2) === 3'
-      - 'jaa(1, 0) === null'
+    examples:
+      - { code: 'jaa(6, 2)', result: '3' }
+      - { code: 'jaa(1, 0)', result: 'null' }
     solution: |
       function jaa(a, b) {
         if (b === 0) {
@@ -162,10 +174,14 @@ cards:
       }
   - id: js-function-abs
     prompt: Kirjoita funktio `itseisarvo(x)`, joka palauttaa luvun itseisarvon. Älä käytä `Math.abs`-funktiota.
+    steps:
+      - 'Jos `x` on pienempi kuin `0`, palauta `-x`.'
+      - 'Muuten palauta `x`.'
     check: test
+    examples:
+      - { code: 'itseisarvo(-5)', result: '5' }
+      - { code: 'itseisarvo(3)', result: '3' }
     tests:
-      - 'itseisarvo(-5) === 5'
-      - 'itseisarvo(3) === 3'
       - '!String(itseisarvo).includes("Math.abs")'
     solution: |
       function itseisarvo(x) {
@@ -175,11 +191,18 @@ cards:
         return x;
       }
   - id: js-function-fizzbuzz
-    prompt: 'Kirjoita funktio `fizzBuzz(n)`, joka palauttaa `"FizzBuzz"`, jos `n` on jaollinen sekä 3:lla että 5:llä, `"Fizz"`, jos vain 3:lla, `"Buzz"`, jos vain 5:llä, ja muuten luvun merkkijonona.'
+    prompt: 'Kirjoita funktio `fizzBuzz(n)`, joka palauttaa `"Fizz"`, `"Buzz"`, `"FizzBuzz"` tai luvun merkkijonona sen mukaan, millä `n` on jaollinen.'
+    steps:
+      - 'Jos `n` on jaollinen 15:llä (`n % 15 === 0`), palauta `"FizzBuzz"`.'
+      - 'Jos `n` on jaollinen 3:lla, palauta `"Fizz"`.'
+      - 'Jos `n` on jaollinen 5:llä, palauta `"Buzz"`.'
+      - 'Muuten palauta `String(n)`.'
     check: test
-    tests:
-      - 'fizzBuzz(15) === "FizzBuzz" && fizzBuzz(9) === "Fizz" && fizzBuzz(10) === "Buzz"'
-      - 'fizzBuzz(7) === "7"'
+    examples:
+      - { code: 'fizzBuzz(15)', result: '"FizzBuzz"' }
+      - { code: 'fizzBuzz(9)', result: '"Fizz"' }
+      - { code: 'fizzBuzz(10)', result: '"Buzz"' }
+      - { code: 'fizzBuzz(7)', result: '"7"' }
     solution: |
       function fizzBuzz(n) {
         if (n % 15 === 0) {
@@ -194,11 +217,15 @@ cards:
         return String(n);
       }
   - id: js-function-cart-total
-    prompt: 'Kirjoita funktio `ostoskorinSumma(hinta, maara, onJasen)`, joka tallentaa `hinta * maara` muuttujaan `yhteensa`, vähentää siitä 10 %, jos `onJasen` on tosi, ja palauttaa `yhteensa`.'
+    prompt: 'Kirjoita funktio `ostoskorinSumma(hinta, maara, onJasen)`, joka palauttaa ostoskorin loppusumman. Jäsen saa 10 % alennusta.'
+    steps:
+      - 'Luo muuttuja `yhteensa`, jonka arvo on `hinta * maara`.'
+      - 'Jos `onJasen` on tosi, aseta `yhteensa`-muuttujan arvoksi `yhteensa * 0.9`.'
+      - 'Palauta `yhteensa`.'
     check: test
-    tests:
-      - 'ostoskorinSumma(10, 3, false) === 30'
-      - 'ostoskorinSumma(10, 5, true) === 45'
+    examples:
+      - { code: 'ostoskorinSumma(10, 3, false)', result: '30' }
+      - { code: 'ostoskorinSumma(10, 5, true)', result: '45' }
     solution: |
       function ostoskorinSumma(hinta, maara, onJasen) {
         let yhteensa = hinta * maara;
@@ -208,13 +235,94 @@ cards:
         return yhteensa;
       }
   - id: js-function-shout
-    prompt: 'Kirjoita funktio `huuda(teksti)`, joka poistaa välilyönnit tekstin alusta ja lopusta, muuttaa sen isoiksi kirjaimiksi ja palauttaa sen `!`-merkillä lopussa.'
+    prompt: 'Kirjoita funktio `huuda(teksti)`, joka palauttaa tekstin siistittynä, isoilla kirjaimilla ja `!`-merkki lopussa.'
+    steps:
+      - 'Poista välilyönnit alusta ja lopusta: `teksti.trim()`.'
+      - 'Muuta tulos isoiksi kirjaimiksi metodilla `.toUpperCase()`.'
+      - 'Palauta se niin, että loppuun on lisätty `"!"`.'
     check: test
-    tests:
-      - 'huuda("  hei ") === "HEI!"'
-      - 'huuda("hei maailma") === "HEI MAAILMA!"'
+    examples:
+      - { code: 'huuda("  hei ")', result: '"HEI!"' }
+      - { code: 'huuda("hei maailma")', result: '"HEI MAAILMA!"' }
     solution: |
       function huuda(teksti) {
         const siisti = teksti.trim().toUpperCase();
         return `${siisti}!`;
+      }
+bonus:
+  - id: js-bonus-function-triple
+    prompt: Kirjoita funktio `kolminkertaista(x)`, joka palauttaa luvun kerrottuna kolmella.
+    check: test
+    examples:
+      - { code: 'kolminkertaista(4)', result: '12' }
+      - { code: 'kolminkertaista(-1)', result: '-3' }
+    solution: |
+      function kolminkertaista(x) {
+        return x * 3;
+      }
+  - id: js-bonus-function-area
+    prompt: Kirjoita funktio `pintaAla(leveys, korkeus)`, joka palauttaa suorakulmion pinta-alan.
+    check: test
+    examples:
+      - { code: 'pintaAla(3, 4)', result: '12' }
+      - { code: 'pintaAla(5, 1)', result: '5' }
+    solution: |
+      function pintaAla(leveys, korkeus) {
+        return leveys * korkeus;
+      }
+  - id: js-bonus-function-min
+    prompt: Kirjoita funktio `minimi(a, b)`, joka palauttaa pienemmän luvuista. Älä käytä `Math.min`-funktiota.
+    steps:
+      - 'Jos `a` on pienempi kuin `b`, palauta `a`.'
+      - 'Muuten palauta `b`.'
+    check: test
+    examples:
+      - { code: 'minimi(3, 7)', result: '3' }
+      - { code: 'minimi(9, 2)', result: '2' }
+    tests:
+      - '!String(minimi).includes("Math.min")'
+    solution: |
+      function minimi(a, b) {
+        if (a < b) {
+          return a;
+        }
+        return b;
+      }
+  - id: js-bonus-function-greet-time
+    prompt: 'Kirjoita funktio `tervehdys(tunti)`, joka palauttaa ennen kello 12 `"Hyvää huomenta"`, ennen kello 18 `"Hyvää päivää"` ja muuten `"Hyvää iltaa"`.'
+    steps:
+      - 'Jos `tunti` on pienempi kuin `12`, palauta `"Hyvää huomenta"`.'
+      - 'Jos `tunti` on pienempi kuin `18`, palauta `"Hyvää päivää"`.'
+      - 'Muuten palauta `"Hyvää iltaa"`.'
+    check: test
+    examples:
+      - { code: 'tervehdys(9)', result: '"Hyvää huomenta"' }
+      - { code: 'tervehdys(15)', result: '"Hyvää päivää"' }
+      - { code: 'tervehdys(21)', result: '"Hyvää iltaa"' }
+    solution: |
+      function tervehdys(tunti) {
+        if (tunti < 12) {
+          return "Hyvää huomenta";
+        }
+        if (tunti < 18) {
+          return "Hyvää päivää";
+        }
+        return "Hyvää iltaa";
+      }
+  - id: js-bonus-function-shipping
+    prompt: 'Kirjoita funktio `toimitus(summa)`, joka palauttaa tilauksen toimitusmaksun: ilmainen (`0`), kun `summa` on vähintään 50, ja muuten `4.9`.'
+    steps:
+      - 'Jos `summa` on vähintään `50`, palauta `0`.'
+      - 'Muuten palauta `4.9`.'
+    check: test
+    examples:
+      - { code: 'toimitus(80)', result: '0' }
+      - { code: 'toimitus(50)', result: '0' }
+      - { code: 'toimitus(20)', result: '4.9' }
+    solution: |
+      function toimitus(summa) {
+        if (summa >= 50) {
+          return 0;
+        }
+        return 4.9;
       }

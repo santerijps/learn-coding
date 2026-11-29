@@ -66,8 +66,8 @@ cards:
     check: test
     setup: |
       const name = "Ada";
-    tests:
-      - 'greeting === "Hi Ada!"'
+    examples:
+      - { code: 'greeting', result: '"Hi Ada!"' }
     solution: |
       const greeting = `Hi ${name}!`;
   - id: js-string-length
@@ -75,8 +75,8 @@ cards:
     check: test
     setup: |
       const word = "programming";
-    tests:
-      - 'length === 11'
+    examples:
+      - { code: 'length', result: '11' }
     solution: |
       const length = word.length;
   - id: js-uppercase
@@ -84,8 +84,8 @@ cards:
     check: test
     setup: |
       const shout = "help";
-    tests:
-      - 'loud === "HELP"'
+    examples:
+      - { code: 'loud', result: '"HELP"' }
     solution: |
       const loud = shout.toUpperCase();
   - id: js-includes-string
@@ -93,8 +93,8 @@ cards:
     check: test
     setup: |
       const sentence = "I love clean code";
-    tests:
-      - 'found === true'
+    examples:
+      - { code: 'found', result: 'true' }
     solution: |
       const found = sentence.includes("code");
   - id: js-slice-start
@@ -102,8 +102,8 @@ cards:
     check: test
     setup: |
       const text = "JavaScript";
-    tests:
-      - 'start === "Jav"'
+    examples:
+      - { code: 'start', result: '"Jav"' }
     solution: |
       const start = text.slice(0, 3);
   - id: js-trim
@@ -111,8 +111,8 @@ cards:
     check: test
     setup: |
       const input = "  hi  ";
-    tests:
-      - 'clean === "hi"'
+    examples:
+      - { code: 'clean', result: '"hi"' }
     solution: |
       const clean = input.trim();
   - id: js-lowercase
@@ -120,8 +120,8 @@ cards:
     check: test
     setup: |
       const email = "Ada@Example.COM";
-    tests:
-      - 'lower === "ada@example.com"'
+    examples:
+      - { code: 'lower', result: '"ada@example.com"' }
     solution: |
       const lower = email.toLowerCase();
   - id: js-starts-with
@@ -129,8 +129,8 @@ cards:
     check: test
     setup: |
       const url = "https://example.com";
-    tests:
-      - 'isSecure === true'
+    examples:
+      - { code: 'isSecure', result: 'true' }
     solution: |
       const isSecure = url.startsWith("https");
   - id: js-first-char
@@ -138,8 +138,8 @@ cards:
     check: test
     setup: |
       const name = "Grace";
-    tests:
-      - 'initial === "G"'
+    examples:
+      - { code: 'initial', result: '"G"' }
     solution: |
       const initial = name[0];
   - id: js-template-expression
@@ -148,36 +148,101 @@ cards:
     setup: |
       const qty = 3;
       const price = 4;
-    tests:
-      - 'label === "Price: 12 €"'
+    examples:
+      - { code: 'label', result: '"Price: 12 €"' }
     solution: |
       const label = `Price: ${qty * price} €`;
   - id: js-str-initials
-    prompt: 'Create a constant `initials` with the initials of `firstName` and `lastName` in upper case, followed by dots: for `"ada"` and `"lovelace"` it is `"A.L."`.'
+    prompt: 'Create a constant `initials` with the first letters of `firstName` and `lastName` in upper case, each followed by a dot.'
+    steps:
+      - 'Take the first letter of each name: `firstName[0]` and `lastName[0]`.'
+      - 'Put them in a template literal, each followed by a dot: `` `${…}.${…}.` ``.'
+      - 'Convert the whole string to upper case with `.toUpperCase()`.'
     check: test
     setup: |
       const firstName = "ada";
       const lastName = "lovelace";
-    tests:
-      - 'initials === "A.L."'
+    examples:
+      - { code: 'initials', result: '"A.L."' }
     solution: |
       const initials = `${firstName[0]}.${lastName[0]}.`.toUpperCase();
   - id: js-str-letter-count
-    prompt: 'Create a constant `label` like `"banana has 6 letters"` from the string `word`. Use a template literal and the length of the word.'
+    prompt: 'Create a constant `label` that tells how many letters `word` has, like `"banana has 6 letters"`.'
+    steps:
+      - 'Use a template literal.'
+      - 'Put `word` at the start, then ` has `, then `word.length`, then ` letters`.'
     check: test
     setup: |
       const word = "banana";
-    tests:
-      - 'label === "banana has 6 letters"'
+    examples:
+      - { code: 'label', result: '"banana has 6 letters"' }
     solution: |
       const label = `${word} has ${word.length} letters`;
   - id: js-str-clean-long
     prompt: 'Create a constant `clean` with the spaces removed from the start and end of `input`, and a constant `isLong` that is true when `clean` has more than 10 characters.'
+    steps:
+      - 'Create a constant `clean` with the value `input.trim()`.'
+      - 'Create a constant `isLong` that is true when `clean.length` is greater than `10`.'
     check: test
     setup: |
       const input = "  hello world  ";
-    tests:
-      - 'clean === "hello world" && isLong === true'
+    examples:
+      - { code: 'clean', result: '"hello world"' }
+      - { code: 'isLong', result: 'true' }
     solution: |
       const clean = input.trim();
       const isLong = clean.length > 10;
+bonus:
+  - id: js-bonus-template-welcome
+    prompt: Create a constant `welcome` like `"Welcome, Grace!"`. Build it with a template literal from the variable `name`.
+    check: test
+    setup: |
+      const name = "Grace";
+    examples:
+      - { code: 'welcome', result: '"Welcome, Grace!"' }
+    solution: |
+      const welcome = `Welcome, ${name}!`;
+  - id: js-bonus-last-char
+    prompt: Store the last character of the string `sentence` in a constant `lastChar`. Use `at`.
+    check: test
+    setup: |
+      const sentence = "Is this a question?";
+    examples:
+      - { code: 'lastChar', result: '"?"' }
+    solution: |
+      const lastChar = sentence.at(-1);
+  - id: js-bonus-slice-year
+    prompt: Store the year (the first four characters) of the date string `date` in a constant `year`.
+    check: test
+    setup: |
+      const date = "2026-11-29";
+    examples:
+      - { code: 'year', result: '"2026"' }
+    solution: |
+      const year = date.slice(0, 4);
+  - id: js-bonus-str-username
+    prompt: 'Create a constant `username` from `input`: remove the spaces from the start and end, and convert it to lower case.'
+    steps:
+      - 'Remove the spaces with `input.trim()`.'
+      - 'Convert the result to lower case with `.toLowerCase()`.'
+      - 'Store it in a constant `username`.'
+    check: test
+    setup: |
+      const input = "  AdaL  ";
+    examples:
+      - { code: 'username', result: '"adal"' }
+    solution: |
+      const username = input.trim().toLowerCase();
+  - id: js-bonus-str-slug
+    prompt: 'Create a constant `slug` from `title` for a web address: remove the spaces from the start and end, convert it to lower case and replace the remaining spaces with `-`.'
+    steps:
+      - 'Remove the spaces from the start and end with `title.trim()`.'
+      - 'Convert the result to lower case with `.toLowerCase()`.'
+      - 'Replace every `" "` with `"-"` using `.replaceAll(" ", "-")`.'
+    check: test
+    setup: |
+      const title = "  Learn To Code  ";
+    examples:
+      - { code: 'slug', result: '"learn-to-code"' }
+    solution: |
+      const slug = title.trim().toLowerCase().replaceAll(" ", "-");

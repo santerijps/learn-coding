@@ -60,6 +60,11 @@ export function LessonPage({ lessonId }: { lessonId: string }) {
                 {m.skipLesson}
               </button>
             )}
+            {completed && lesson.bonus.length ? (
+              <a className="btn btn-ghost" href={href({ name: 'bonus', lessonId: lesson.id })}>
+                {m.bonusButton(lesson.bonus.length)}
+              </a>
+            ) : null}
           </div>
         </>
       ) : null}
@@ -89,6 +94,11 @@ export function LessonPage({ lessonId }: { lessonId: string }) {
             <a className="btn btn-primary" href={href({ name: 'practice-lesson', lessonId: lesson.id })} autoFocus>
               {m.practiceLesson}
             </a>
+            {lesson.bonus.length ? (
+              <a className="btn btn-ghost" href={href({ name: 'bonus', lessonId: lesson.id })}>
+                {m.bonusButton(lesson.bonus.length)}
+              </a>
+            ) : null}
             <a className="btn btn-ghost" href={href({ name: 'practice', track: track.id })}>
               {m.practiceAllLessons}
             </a>
