@@ -12,11 +12,14 @@ import { ChallengePage } from './pages/ChallengePage'
 import { StatsPage } from './pages/StatsPage'
 import { CheatSheetPage } from './pages/CheatSheetPage'
 import { NotFound } from './pages/NotFound'
+import { LandingPage } from './pages/LandingPage'
 
 function Page({ route }: { route: Route }) {
   switch (route.name) {
     case 'home':
       return <HomePage />
+    case 'welcome':
+      return <LandingPage />
     case 'track':
       return <TrackPage trackId={route.track} />
     case 'lesson':
@@ -58,7 +61,8 @@ export function App() {
           <ThemeToggle key={locale} />
         </div>
       </header>
-      <main>
+      {/* The landing page uses a wider column than the app's reading width. */}
+      <main className={route.name === 'welcome' ? 'main-wide' : undefined}>
         {/* Keying by route (and language) remounts the page, so e.g. switching tracks starts a fresh round. */}
         <Page key={`${locale}:${href(route)}`} route={route} />
       </main>

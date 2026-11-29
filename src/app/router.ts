@@ -7,6 +7,8 @@ type LessonPage = 'lesson' | 'practice-lesson' | 'bonus'
 
 export type Route =
   | { name: 'home' }
+  /** The marketing landing page, linked from the home page footer. */
+  | { name: 'welcome' }
   | { name: TrackPage; track: TrackId }
   | { name: LessonPage; lessonId: string }
   | { name: 'notFound' }
@@ -19,6 +21,7 @@ const isTrack = (s: string | undefined): s is TrackId => TRACK_IDS.some((t) => t
 export function parseRoute(hash: string): Route {
   const [page, arg] = hash.replace(/^#\/?/, '').split('/')
   if (!page) return { name: 'home' }
+  if (page === 'welcome' && !arg) return { name: 'welcome' }
   const trackPage = TRACK_PAGES.find((p) => p === page)
   if (trackPage && isTrack(arg)) return { name: trackPage, track: arg }
   const lessonPage = LESSON_PAGES.find((p) => p === page)
@@ -28,6 +31,7 @@ export function parseRoute(hash: string): Route {
 
 export function href(route: Route): string {
   if (route.name === 'home' || route.name === 'notFound') return '#/'
+  if (route.name === 'welcome') return '#/welcome'
   if ('lessonId' in route) return `#/${route.name}/${encodeURIComponent(route.lessonId)}`
   return `#/${route.name}/${route.track}`
 }

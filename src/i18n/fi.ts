@@ -1,3 +1,5 @@
+import { landingFi } from './landing/fi'
+
 /**
  * Finnish UI strings. Every language file has this shape (`Messages`); register new ones in ./index.ts.
  * Keep values plain strings (no `as const`) so other languages can use different text.
@@ -29,6 +31,7 @@ export const fi = {
   lessonNext: 'Seuraavaksi',
   exportAttempts: 'Lataa vastaushistoria (JSON)',
   exportHelp: 'Lähetä tiedosto opettajalle, niin hankalat tehtävät löytyvät ja niitä voidaan parantaa.',
+  aboutApp: 'Mikä Koodikoulu on?',
   resetProgress: 'Nollaa edistyminen',
   resetConfirm: 'Haluatko varmasti poistaa kaiken edistymisen ja vastaushistorian? Tätä ei voi perua.',
   howItWorks: 'Näin se toimii',
@@ -149,6 +152,9 @@ export const fi = {
   // Theme
   themeName: { auto: 'Automaattinen', light: 'Vaalea', dark: 'Tumma' },
   themeSwitch: (current: string, next: string) => `Teema: ${current}. Vaihda teemaan ${next}.`,
+
+  // Landing page (#/welcome)
+  landing: landingFi,
 
   // Language
   languageLabel: 'Kieli',

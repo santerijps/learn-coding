@@ -1,4 +1,5 @@
 import type { Messages } from './fi'
+import { landingEn } from './landing/en'
 
 /** English UI strings. */
 const plural = (n: number, one: string, many: string) => (n === 1 ? one : many)
@@ -28,6 +29,7 @@ export const en: Messages = {
   lessonNext: 'Up next',
   exportAttempts: 'Download answer history (JSON)',
   exportHelp: 'Send the file to your teacher so tricky exercises can be found and improved.',
+  aboutApp: 'What is Code School?',
   resetProgress: 'Reset progress',
   resetConfirm: 'Do you really want to delete all progress and answer history? This cannot be undone.',
   howItWorks: 'How it works',
@@ -147,6 +149,9 @@ export const en: Messages = {
   // Theme
   themeName: { auto: 'Automatic', light: 'Light', dark: 'Dark' },
   themeSwitch: (current, next) => `Theme: ${current}. Switch to ${next}.`,
+
+  // Landing page (#/welcome)
+  landing: landingEn,
 
   // Language
   languageLabel: 'Language',

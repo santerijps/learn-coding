@@ -4,6 +4,7 @@ import { href, parseRoute, type Route } from '../src/app/router'
 test('routes round-trip through their hash', () => {
   const routes: Route[] = [
     { name: 'home' },
+    { name: 'welcome' },
     { name: 'track', track: 'js' },
     { name: 'lesson', lessonId: 'js-muuttujat' },
     { name: 'practice', track: 'git' },
