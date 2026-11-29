@@ -49,7 +49,7 @@ export function App() {
   const [locale, setLocale] = useState(initialLocale)
   return (
     <ProgressProvider>
-      <header className="topbar">
+      <header className={`topbar${route.name === 'welcome' ? ' topbar-wide' : ''}`}>
         <a className="brand" href={href({ name: 'home' })}>
           <span className="brand-mark" aria-hidden="true">
             {'{ }'}
