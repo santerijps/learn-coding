@@ -1,6 +1,5 @@
 /**
  * Finnish strings for the landing page (#/welcome). Every language has this shape (`LandingMessages`).
- * The page isn't linked from the app; it's meant to be shared as a direct link.
  */
 export const landingFi = {
   pageTitle: 'Koodikoulu: opi koodaamaan kirjoittamalla koodi muistista',

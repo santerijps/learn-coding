@@ -21,8 +21,8 @@ const DEMO_CARDS = ['js-function-boolean', 'py-def-bool', 'git-switch-create']
 const prefersReducedMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /**
- * The marketing landing page (#/welcome). Nothing in the app links here on purpose: it's meant to
- * be shared as a direct link. The sample cards are real course cards, checked by the real checker,
+ * The marketing landing page (#/welcome), linked from the home page footer and meant to be shared as
+ * a direct link. The sample cards are real course cards, checked by the real checker,
  * but nothing is logged or scheduled.
  */
 export function LandingPage() {

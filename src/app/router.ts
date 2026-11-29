@@ -7,7 +7,7 @@ type LessonPage = 'lesson' | 'practice-lesson' | 'bonus'
 
 export type Route =
   | { name: 'home' }
-  /** The marketing landing page. Deliberately not linked from the app: share the URL directly. */
+  /** The marketing landing page, linked from the home page footer. */
   | { name: 'welcome' }
   | { name: TrackPage; track: TrackId }
   | { name: LessonPage; lessonId: string }

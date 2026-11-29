@@ -91,6 +91,9 @@ export function HomePage() {
           {m.exportAttempts}
         </button>
         <p className="muted small">{m.exportHelp}</p>
+        <p className="small">
+          <a href={href({ name: 'welcome' })}>{m.aboutApp}</a>
+        </p>
         <button className="btn btn-link danger" onClick={reset}>
           {m.resetProgress}
         </button>

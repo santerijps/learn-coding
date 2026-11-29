@@ -29,6 +29,7 @@ export const en: Messages = {
   lessonNext: 'Up next',
   exportAttempts: 'Download answer history (JSON)',
   exportHelp: 'Send the file to your teacher so tricky exercises can be found and improved.',
+  aboutApp: 'What is Code School?',
   resetProgress: 'Reset progress',
   resetConfirm: 'Do you really want to delete all progress and answer history? This cannot be undone.',
   howItWorks: 'How it works',

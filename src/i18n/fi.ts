@@ -31,6 +31,7 @@ export const fi = {
   lessonNext: 'Seuraavaksi',
   exportAttempts: 'Lataa vastaushistoria (JSON)',
   exportHelp: 'Lähetä tiedosto opettajalle, niin hankalat tehtävät löytyvät ja niitä voidaan parantaa.',
+  aboutApp: 'Mikä Koodikoulu on?',
   resetProgress: 'Nollaa edistyminen',
   resetConfirm: 'Haluatko varmasti poistaa kaiken edistymisen ja vastaushistorian? Tätä ei voi perua.',
   howItWorks: 'Näin se toimii',
