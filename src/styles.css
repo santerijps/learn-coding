@@ -484,6 +484,29 @@ main {
   margin: 0.5rem 0 1rem;
 }
 
+/* Secondary links on one row: about on the left, the destructive reset kept apart on the right. */
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.footer-reset {
+  font: inherit;
+  color: var(--wrong);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 /* ---------- Track page ---------- */
 
 .lesson-list {
@@ -1086,6 +1109,11 @@ p.feedback-wrong {
 }
 
 /* ---------- Landing page (#/welcome) ---------- */
+
+/* Line the brand up with the landing page's wider column. */
+.topbar-wide {
+  padding-inline: max(16px, calc((100% - 1120px) / 2 + 16px));
+}
 
 main.main-wide {
   max-width: 1120px;
