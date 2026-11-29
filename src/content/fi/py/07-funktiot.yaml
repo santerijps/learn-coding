@@ -225,3 +225,67 @@ cards:
               if merkki in "aeiouyäö":
                   maara += 1
           return maara
+bonus:
+  - id: py-bonus-def-triple
+    prompt: Kirjoita funktio `kolminkertaista(x)`, joka palauttaa luvun kerrottuna kolmella.
+    check: test
+    examples:
+      - { code: 'kolminkertaista(4)', result: '12' }
+      - { code: 'kolminkertaista(-1)', result: '-3' }
+    solution: |
+      def kolminkertaista(x):
+          return x * 3
+  - id: py-bonus-def-area
+    prompt: Kirjoita funktio `pinta_ala(leveys, korkeus)`, joka palauttaa suorakulmion pinta-alan.
+    check: test
+    examples:
+      - { code: 'pinta_ala(3, 4)', result: '12' }
+      - { code: 'pinta_ala(5, 1)', result: '5' }
+    solution: |
+      def pinta_ala(leveys, korkeus):
+          return leveys * korkeus
+  - id: py-bonus-def-default-greeting
+    prompt: 'Kirjoita funktio `tervehdi(nimi, tervehdys="Hei")`, joka palauttaa molempia parametreja käyttäen merkkijonon kuten `"Hei Ada!"`.'
+    check: test
+    examples:
+      - { code: 'tervehdi("Ada")', result: '"Hei Ada!"' }
+      - { code: 'tervehdi("Ada", tervehdys="Moro")', result: '"Moro Ada!"' }
+    solution: |
+      def tervehdi(nimi, tervehdys="Hei"):
+          return f"{tervehdys} {nimi}!"
+  - id: py-bonus-def-greeting-by-hour
+    prompt: 'Kirjoita funktio `tervehdys(tunti)`, joka palauttaa ennen kello 12 `"Hyvää huomenta"`, ennen kello 18 `"Hyvää päivää"` ja muuten `"Hyvää iltaa"`.'
+    steps:
+      - 'Jos `tunti` on pienempi kuin `12`, palauta `"Hyvää huomenta"`.'
+      - 'Jos `tunti` on pienempi kuin `18`, palauta `"Hyvää päivää"`.'
+      - 'Muuten palauta `"Hyvää iltaa"`.'
+    check: test
+    examples:
+      - { code: 'tervehdys(9)', result: '"Hyvää huomenta"' }
+      - { code: 'tervehdys(15)', result: '"Hyvää päivää"' }
+      - { code: 'tervehdys(21)', result: '"Hyvää iltaa"' }
+    solution: |
+      def tervehdys(tunti):
+          if tunti < 12:
+              return "Hyvää huomenta"
+          if tunti < 18:
+              return "Hyvää päivää"
+          return "Hyvää iltaa"
+  - id: py-bonus-def-count-char
+    prompt: Kirjoita funktio `laske_merkki(teksti, merkki)`, joka laskee silmukalla, montako kertaa `merkki` esiintyy tekstissä `teksti`.
+    steps:
+      - 'Luo muuttuja `maara`, jonka arvo on `0`.'
+      - 'Jokaiselle `m`-merkille merkkijonossa `teksti`:'
+      - ['Jos `m` on yhtä kuin `merkki`, kasvata `maara`-muuttujaa yhdellä.']
+      - 'Palauta `maara`.'
+    check: test
+    examples:
+      - { code: 'laske_merkki("banaani", "a")', result: '3' }
+      - { code: 'laske_merkki("hei", "z")', result: '0' }
+    solution: |
+      def laske_merkki(teksti, merkki):
+          maara = 0
+          for m in teksti:
+              if m == merkki:
+                  maara += 1
+          return maara

@@ -201,3 +201,56 @@ cards:
       - { code: 'canVote', result: 'true' }
     solution: |
       const canVote = Number(ageText) >= 18 && isCitizen;
+bonus:
+  - id: js-bonus-modulo-ten
+    prompt: Store the remainder of dividing `number` by ten in a constant `lastDigit`.
+    check: test
+    setup: |
+      const number = 347;
+    examples:
+      - { code: 'lastDigit', result: '7' }
+    solution: |
+      const lastDigit = number % 10;
+  - id: js-bonus-is-odd
+    prompt: Create a constant `isOdd` that is `true` if `number` is odd.
+    check: test
+    setup: |
+      const number = 9;
+    examples:
+      - { code: 'isOdd', result: 'true' }
+    solution: |
+      const isOdd = number % 2 !== 0;
+  - id: js-bonus-minus-assign
+    prompt: Decrease the variable `energy` by twenty using the `-=` operator.
+    check: test
+    setup: |
+      let energy = 100;
+    examples:
+      - { code: 'energy', result: '80' }
+    solution: |
+      energy -= 20;
+  - id: js-bonus-can-drive
+    prompt: Create a constant `canDrive` that is true when `age` is at least 18 **and** `hasLicense` is true.
+    check: test
+    setup: |
+      const age = 17;
+      const hasLicense = true;
+    examples:
+      - { code: 'canDrive', result: 'false' }
+    solution: |
+      const canDrive = age >= 18 && hasLicense;
+  - id: js-bonus-ops-split-bill
+    prompt: '`bill` is a restaurant bill and `people` the number of diners. Create a constant `withTip` that is the bill plus a 20% tip, and a constant `perPerson` that is `withTip` divided between the diners.'
+    steps:
+      - 'Create a constant `withTip` with the value `bill * 1.2`.'
+      - 'Create a constant `perPerson` with the value `withTip / people`.'
+    check: test
+    setup: |
+      const bill = 50;
+      const people = 4;
+    examples:
+      - { code: 'withTip', result: '60' }
+      - { code: 'perPerson', result: '15' }
+    solution: |
+      const withTip = bill * 1.2;
+      const perPerson = withTip / people;

@@ -189,3 +189,61 @@ cards:
     solution: |
       luku = int(syote)
       print(luku * 2)
+bonus:
+  - id: py-bonus-assign-city
+    prompt: Luo muuttuja `kaupunki`, jonka arvo on `"Helsinki"`.
+    check: test
+    examples:
+      - { code: 'kaupunki', result: '"Helsinki"' }
+    solution: |
+      kaupunki = "Helsinki"
+  - id: py-bonus-assign-decrease
+    prompt: Luo muuttuja `elamat` arvolla `3` ja vähennä sitä sitten yhdellä.
+    steps:
+      - 'Luo muuttuja `elamat`, jonka arvo on `3`.'
+      - 'Aseta `elamat`-muuttujan arvoksi `elamat - 1`.'
+    check: test
+    examples:
+      - { code: 'elamat', result: '2' }
+    solution: |
+      elamat = 3
+      elamat = elamat - 1
+  - id: py-bonus-str-to-int-sum
+    prompt: Merkkijonoissa `a` ja `b` on kokonaislukuja. Tallenna niiden kokonaislukuarvojen summa muuttujaan `summa`.
+    steps:
+      - 'Muunna molemmat merkkijonot kokonaisluvuiksi `int`-funktiolla.'
+      - 'Luo muuttuja `summa`, joka on niiden summa.'
+    check: test
+    setup: |
+      a = "5"
+      b = "3"
+    examples:
+      - { code: 'summa', result: '8' }
+    tests:
+      - 'type(summa) is int'
+    solution: |
+      summa = int(a) + int(b)
+  - id: py-bonus-type-of-text
+    prompt: Tallenna muuttujan `arvo` tyyppi muuttujaan `tyyppi` funktiolla `type`.
+    check: test
+    setup: |
+      arvo = "hei"
+    examples:
+      - { code: 'tyyppi', result: 'str' }
+    solution: |
+      tyyppi = type(arvo)
+  - id: py-bonus-vars-average-print
+    prompt: Luo muuttujat `a` (4) ja `b` (10), muuttuja `keskiarvo`, joka on niiden keskiarvo, ja tulosta `keskiarvo`.
+    steps:
+      - 'Luo muuttuja `a`, jonka arvo on `4`, ja muuttuja `b`, jonka arvo on `10`.'
+      - 'Luo muuttuja `keskiarvo`, jonka arvo on `(a + b) / 2`.'
+      - 'Tulosta `keskiarvo`.'
+    check: test
+    examples:
+      - { code: 'keskiarvo', result: '7.0' }
+    output: '7.0'
+    solution: |
+      a = 4
+      b = 10
+      keskiarvo = (a + b) / 2
+      print(keskiarvo)

@@ -147,3 +147,49 @@ cards:
       console.log(1);
       console.log(2);
       console.log(3);
+bonus:
+  - id: js-bonus-log-goodbye
+    prompt: Print the text `Goodbye` to the console.
+    check: test
+    output: Goodbye
+    solution: |
+      console.log("Goodbye");
+  - id: js-bonus-log-product
+    prompt: Print the result of `8 * 4`.
+    check: test
+    output: '32'
+    tests:
+      - '__raw[0][0] === 32'
+    solution: |
+      console.log(8 * 4);
+  - id: js-bonus-log-three-words
+    prompt: Print three lines, `Ready`, `Set` and `Go`, in that order.
+    check: test
+    output: |
+      Ready
+      Set
+      Go
+    solution: |
+      console.log("Ready");
+      console.log("Set");
+      console.log("Go");
+  - id: js-bonus-log-two-args
+    prompt: With a single `console.log` call, print the text `Year` and the number `2026` as two separate arguments.
+    check: test
+    output: Year 2026
+    tests:
+      - '__raw.length === 1 && __raw[0][0] === "Year" && __raw[0][1] === 2026'
+    solution: |
+      console.log("Year", 2026);
+  - id: js-bonus-log-difference
+    prompt: Print the result of `100 - 58`, and on the next line the text `Done`.
+    steps:
+      - 'Print `100 - 58`.'
+      - 'Print `"Done"`.'
+    check: test
+    output: |
+      42
+      Done
+    solution: |
+      console.log(100 - 58);
+      console.log("Done");

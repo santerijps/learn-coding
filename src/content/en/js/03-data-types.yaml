@@ -200,3 +200,51 @@ cards:
     solution: |
       const text = String(count);
       console.log(typeof text);
+bonus:
+  - id: js-bonus-typeof-boolean
+    prompt: Create a constant `type` whose value is the result of `typeof true`.
+    check: test
+    examples:
+      - { code: 'type', result: '"boolean"' }
+    solution: |
+      const type = typeof true;
+  - id: js-bonus-string-to-number-age
+    prompt: Convert the string `ageText` to a number and store it in a constant `age`.
+    check: test
+    setup: |
+      const ageText = "29";
+    examples:
+      - { code: 'age', result: '29' }
+    solution: |
+      const age = Number(ageText);
+  - id: js-bonus-number-to-string-code
+    prompt: Convert the number `code` to a string and store it in a constant `codeText`.
+    check: test
+    setup: |
+      const code = 404;
+    examples:
+      - { code: 'codeText', result: '"404"' }
+    solution: |
+      const codeText = String(code);
+  - id: js-bonus-sum-prices
+    prompt: The strings `price1` and `price2` contain prices. Store the sum of their numeric values in a constant `total`.
+    steps:
+      - 'Convert both strings to numbers with `Number`.'
+      - 'Create a constant `total` that is their sum.'
+    check: test
+    setup: |
+      const price1 = "2.5";
+      const price2 = "4";
+    examples:
+      - { code: 'total', result: '6.5' }
+    solution: |
+      const total = Number(price1) + Number(price2);
+  - id: js-bonus-label-with-count
+    prompt: Create a constant `label` that joins the number `count` and the string `" items"` with the `+` operator.
+    check: test
+    setup: |
+      const count = 3;
+    examples:
+      - { code: 'label', result: '"3 items"' }
+    solution: |
+      const label = count + " items";

@@ -280,3 +280,91 @@ cards:
               except ValueError:
                   continue
           return luvut
+bonus:
+  - id: py-bonus-try-float
+    prompt: Muunna `hinta_teksti` desimaaliluvuksi muuttujaan `hinta`. Jos muunnos epäonnistuu (`ValueError`), aseta `hinta`-muuttujan arvoksi `0.0`.
+    steps:
+      - 'Aseta `try`-lohkossa `hinta`-muuttujan arvoksi `float(hinta_teksti)`.'
+      - 'Aseta `except ValueError` -lohkossa `hinta`-muuttujan arvoksi `0.0`.'
+    check: test
+    setup: |
+      hinta_teksti = "ilmainen"
+    examples:
+      - { code: 'hinta', result: '0.0' }
+    solution: |
+      try:
+          hinta = float(hinta_teksti)
+      except ValueError:
+          hinta = 0.0
+  - id: py-bonus-raise-empty-name
+    prompt: Kirjoita funktio `tarkista_nimi(nimi)`, joka heittää virheen `ValueError("Nimi puuttuu")`, jos `nimi` on tyhjä merkkijono, ja muuten palauttaa nimen.
+    steps:
+      - 'Jos `nimi` on yhtä kuin `""`, heitä `ValueError("Nimi puuttuu")`.'
+      - 'Muuten palauta `nimi`.'
+    check: test
+    examples:
+      - { code: 'tarkista_nimi("Ada")', result: '"Ada"' }
+      - { code: 'tarkista_nimi("")', throws: 'Nimi puuttuu' }
+    tests:
+      - '__raises(lambda: tarkista_nimi(""), ValueError)'
+    solution: |
+      def tarkista_nimi(nimi):
+          if nimi == "":
+              raise ValueError("Nimi puuttuu")
+          return nimi
+  - id: py-bonus-safe-index
+    prompt: Kirjoita funktio `alkio(lista, indeksi)`, joka palauttaa `lista[indeksi]`, tai `None`, jos se aiheuttaa virheen `IndexError`.
+    steps:
+      - 'Palauta `try`-lohkossa `lista[indeksi]`.'
+      - 'Palauta `except IndexError` -lohkossa `None`.'
+    check: test
+    examples:
+      - { code: 'alkio(["a", "b"], 1)', result: '"b"' }
+      - { code: 'alkio(["a", "b"], 5)', result: 'None' }
+    solution: |
+      def alkio(lista, indeksi):
+          try:
+              return lista[indeksi]
+          except IndexError:
+              return None
+  - id: py-bonus-finally-attempts
+    prompt: Kutsu funktiota `tallenna()` try-rakenteessa. Tulosta virhe, jos se heittää virheen `OSError`, ja kasvata `finally`-lohkossa muuttujaa `yritykset` yhdellä.
+    steps:
+      - 'Kutsu `try`-lohkossa `tallenna()`.'
+      - 'Tulosta `except OSError as virhe` -lohkossa `virhe`.'
+      - 'Kasvata `finally`-lohkossa `yritykset`-muuttujaa yhdellä.'
+    check: test
+    setup: |
+      yritykset = 0
+      def tallenna():
+          raise OSError("Levy täynnä")
+    examples:
+      - { code: 'yritykset', result: '1' }
+    output: Levy täynnä
+    solution: |
+      try:
+          tallenna()
+      except OSError as virhe:
+          print(virhe)
+      finally:
+          yritykset += 1
+  - id: py-bonus-errors-sum-valid
+    prompt: Kirjoita funktio `kelvollisten_summa(tekstit)`, joka palauttaa listan `tekstit` kokonaislukuja sisältävien merkkijonojen summan ja ohittaa muut.
+    steps:
+      - 'Luo muuttuja `summa`, jonka arvo on `0`.'
+      - 'Jokaiselle `teksti`-alkiolle listassa `tekstit`:'
+      - ['Lisää `try`-lohkossa `int(teksti)` summaan.', 'Ohita `except ValueError` -lohkossa `continue`-lauseella.']
+      - 'Palauta `summa`.'
+    check: test
+    examples:
+      - { code: 'kelvollisten_summa(["1", "x", "4"])', result: '5' }
+      - { code: 'kelvollisten_summa([])', result: '0' }
+    solution: |
+      def kelvollisten_summa(tekstit):
+          summa = 0
+          for teksti in tekstit:
+              try:
+                  summa += int(teksti)
+              except ValueError:
+                  continue
+          return summa

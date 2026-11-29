@@ -16,7 +16,7 @@ import { runJs, runPythonBatch, type RunResult } from './runners'
 const locales = Object.keys(courses) as (keyof typeof courses)[]
 
 // Python cards run in one python3 process up front: model answer and empty answer for each.
-const pythonCards = locales.flatMap((l) => courses[l].deck.filter((c): c is Extract<DeckCard, { check: 'test' }> => c.check === 'test' && c.language === 'python').map((c) => ({ l, c })))
+const pythonCards = locales.flatMap((l) => [...courses[l].deck, ...courses[l].bonusDeck].filter((c): c is Extract<DeckCard, { check: 'test' }> => c.check === 'test' && c.language === 'python').map((c) => ({ l, c })))
 const pythonRuns = runPythonBatch(
   pythonCards.flatMap(({ c }) => {
     const tests = cardTests(c, 'python')
@@ -41,6 +41,7 @@ describe('languages', () => {
         lessons: t.lessons.map((lesson) => ({
           id: lesson.id,
           cards: lesson.cards.map((c) => `${c.id}:${c.check}`),
+          bonus: lesson.bonus.map((c) => `${c.id}:${c.check}`),
           exercises: lesson.exercises.map((e) => e.type),
         })),
       }))
@@ -65,11 +66,18 @@ for (const locale of locales) {
       }
     })
 
+    test('every programming lesson has at least 5 bonus exercises', () => {
+      for (const track of course.tracks) {
+        if (track.language === 'shell') continue
+        for (const lesson of track.lessons) expect([lesson.id, lesson.bonus.length >= 5]).toEqual([lesson.id, true])
+      }
+    })
+
     test('lesson and card ids are prefixed with their track', () => {
       for (const track of course.tracks) {
         for (const lesson of track.lessons) {
           expect(lesson.id.startsWith(`${track.id}-`)).toBe(true)
-          for (const card of lesson.cards) expect([card.id, card.id.startsWith(`${track.id}-`)]).toEqual([card.id, true])
+          for (const card of [...lesson.cards, ...lesson.bonus]) expect([card.id, card.id.startsWith(`${track.id}-`)]).toEqual([card.id, true])
         }
       }
     })
@@ -78,9 +86,9 @@ for (const locale of locales) {
   for (const track of course.tracks) {
     for (const lesson of track.lessons) {
       describe(`${locale}: ${lesson.id}`, () => {
-        for (const card of lesson.cards) {
+        for (const card of [...lesson.cards, ...lesson.bonus]) {
           if (card.check === 'test') {
-            const deckCard = course.cardById.get(card.id) as Extract<DeckCard, { check: 'test' }>
+            const deckCard = (course.cardById.get(card.id) ?? course.bonusById.get(card.id)) as Extract<DeckCard, { check: 'test' }>
             test(`${card.id}: model answer passes`, async () => {
               const r = await run(locale, deckCard, 'solution')
               expect(r).toEqual({ ok: true, results: cardTests(deckCard, deckCard.language).map(() => true) })

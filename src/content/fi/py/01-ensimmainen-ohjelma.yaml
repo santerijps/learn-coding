@@ -127,3 +127,45 @@ cards:
       3.5
     solution: |
       print(7 / 2)
+bonus:
+  - id: py-bonus-print-goodbye
+    prompt: Tulosta teksti `Näkemiin`.
+    check: test
+    output: Näkemiin
+    solution: |
+      print("Näkemiin")
+  - id: py-bonus-print-product
+    prompt: Tulosta laskutoimituksen `8 * 4` tulos.
+    check: test
+    output: '32'
+    solution: |
+      print(8 * 4)
+  - id: py-bonus-print-three-lines
+    prompt: Tulosta kolme riviä, `Paikoillenne`, `Valmiit` ja `Nyt`, tässä järjestyksessä.
+    check: test
+    output: |
+      Paikoillenne
+      Valmiit
+      Nyt
+    solution: |
+      print("Paikoillenne")
+      print("Valmiit")
+      print("Nyt")
+  - id: py-bonus-print-floor-and-rest
+    prompt: Tulosta kokonaislukujakolaskun `23 // 4` tulos ja seuraavalle riville jakojäännös `23 % 4`.
+    steps:
+      - 'Tulosta `23 // 4`.'
+      - 'Tulosta `23 % 4`.'
+    check: test
+    output: |
+      5
+      3
+    solution: |
+      print(23 // 4)
+      print(23 % 4)
+  - id: py-bonus-print-label-power
+    prompt: Tulosta yhdellä `print`-kutsulla teksti `Neliö:` ja lausekkeen `9 ** 2` tulos kahtena argumenttina.
+    check: test
+    output: 'Neliö: 81'
+    solution: |
+      print("Neliö:", 9 ** 2)

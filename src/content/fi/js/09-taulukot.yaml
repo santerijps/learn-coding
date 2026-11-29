@@ -193,3 +193,56 @@ cards:
       - { code: 'sanoja("moi")', result: '1' }
     solution: |
       const sanoja = (lause) => lause.trim().split(" ").length;
+bonus:
+  - id: js-bonus-array-numbers
+    prompt: Luo taulukko `alkuluvut`, jossa ovat luvut `2`, `3`, `5` ja `7` tässä järjestyksessä.
+    check: test
+    examples:
+      - { code: 'alkuluvut', result: '[2, 3, 5, 7]' }
+    solution: |
+      const alkuluvut = [2, 3, 5, 7];
+  - id: js-bonus-array-second
+    prompt: Tallenna taulukon `pelaajat` toinen alkio vakioon `toinen`.
+    check: test
+    setup: |
+      const pelaajat = ["Ada", "Linus", "Grace"];
+    examples:
+      - { code: 'toinen', result: '"Linus"' }
+    solution: |
+      const toinen = pelaajat[1];
+  - id: js-bonus-array-shift
+    prompt: Poista taulukon `jono` ensimmäinen alkio ja tallenna se vakioon `seuraava`.
+    check: test
+    setup: |
+      const jono = ["Ada", "Linus", "Grace"];
+    examples:
+      - { code: 'seuraava', result: '"Ada"' }
+      - { code: 'jono', result: '["Linus", "Grace"]' }
+    solution: |
+      const seuraava = jono.shift();
+  - id: js-bonus-array-csv
+    prompt: 'Merkkijonossa `rivi` on pilkuilla erotettuja arvoja. Pilko se taulukoksi `arvot` ja tallenna sitten arvojen määrä vakioon `maara`.'
+    steps:
+      - 'Luo vakio `arvot`, jonka arvo on `rivi.split(",")`.'
+      - 'Luo vakio `maara`, jonka arvo on `arvot.length`.'
+    check: test
+    setup: |
+      const rivi = "tee,kahvi,mehu";
+    examples:
+      - { code: 'arvot', result: '["tee", "kahvi", "mehu"]' }
+      - { code: 'maara', result: '3' }
+    solution: |
+      const arvot = rivi.split(",");
+      const maara = arvot.length;
+  - id: js-bonus-array-has-both
+    prompt: Kirjoita funktio `molemmat(lista, a, b)`, joka palauttaa `true` vain, jos taulukossa `lista` ovat sekä `a` että `b`.
+    steps:
+      - 'Palauta `lista.includes(a) && lista.includes(b)`.'
+    check: test
+    examples:
+      - { code: 'molemmat(["maito", "munat", "leipä"], "maito", "leipä")', result: 'true' }
+      - { code: 'molemmat(["maito"], "maito", "leipä")', result: 'false' }
+    solution: |
+      function molemmat(lista, a, b) {
+        return lista.includes(a) && lista.includes(b);
+      }

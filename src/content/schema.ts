@@ -107,6 +107,11 @@ export const lessonSchema = z.strictObject({
   theory: z.string().min(1),
   exercises: z.array(exerciseSchema).min(1),
   cards: z.array(cardSchema).min(1),
+  /**
+   * Bonus exercises: more cards like the lesson's, for extra practice. They are practiced from the
+   * lesson page whenever the learner wants and never enter the spaced-repetition deck.
+   */
+  bonus: z.array(cardSchema).default([]),
 })
 
 export type TrackId = 'js' | 'py' | 'git'

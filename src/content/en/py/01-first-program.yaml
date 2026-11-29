@@ -127,3 +127,45 @@ cards:
       3.5
     solution: |
       print(7 / 2)
+bonus:
+  - id: py-bonus-print-goodbye
+    prompt: Print the text `Goodbye`.
+    check: test
+    output: Goodbye
+    solution: |
+      print("Goodbye")
+  - id: py-bonus-print-product
+    prompt: Print the result of `8 * 4`.
+    check: test
+    output: '32'
+    solution: |
+      print(8 * 4)
+  - id: py-bonus-print-three-lines
+    prompt: Print three lines, `Ready`, `Set` and `Go`, in that order.
+    check: test
+    output: |
+      Ready
+      Set
+      Go
+    solution: |
+      print("Ready")
+      print("Set")
+      print("Go")
+  - id: py-bonus-print-floor-and-rest
+    prompt: Print the result of the integer division `23 // 4`, and on the next line the remainder `23 % 4`.
+    steps:
+      - 'Print `23 // 4`.'
+      - 'Print `23 % 4`.'
+    check: test
+    output: |
+      5
+      3
+    solution: |
+      print(23 // 4)
+      print(23 % 4)
+  - id: py-bonus-print-label-power
+    prompt: With a single `print` call, print the text `Square:` and the result of `9 ** 2` as two arguments.
+    check: test
+    output: 'Square: 81'
+    solution: |
+      print("Square:", 9 ** 2)

@@ -337,3 +337,109 @@ cards:
 
           def jaljella(self):
               return len([t for t in self.tehtavat if not t["tehty"]])
+bonus:
+  - id: py-bonus-class-dog
+    prompt: Luo luokka `Koira`, jonka `__init__` tallentaa parametrit `nimi` ja `rotu` samannimisiin ominaisuuksiin.
+    check: test
+    examples:
+      - { code: 'Koira("Rekku", "beagle").nimi', result: '"Rekku"' }
+      - { code: 'Koira("Rekku", "beagle").rotu', result: '"beagle"' }
+    solution: |
+      class Koira:
+          def __init__(self, nimi, rotu):
+              self.nimi = nimi
+              self.rotu = rotu
+  - id: py-bonus-class-rectangle-area
+    prompt: Luo luokka `Suorakulmio`, jonka `__init__` ottaa parametrit `leveys` ja `korkeus` ja jonka metodi `ala()` palauttaa niiden tulon.
+    steps:
+      - 'Tallenna `__init__`-metodissa `leveys` ja `korkeus` ominaisuuksiin `self.leveys` ja `self.korkeus`.'
+      - 'Lisää metodi `ala(self)`, joka palauttaa `self.leveys * self.korkeus`.'
+    check: test
+    examples:
+      - { code: 'Suorakulmio(3, 4).ala()', result: '12' }
+      - { code: 'Suorakulmio(5, 5).ala()', result: '25' }
+    solution: |
+      class Suorakulmio:
+          def __init__(self, leveys, korkeus):
+              self.leveys = leveys
+              self.korkeus = korkeus
+
+          def ala(self):
+              return self.leveys * self.korkeus
+  - id: py-bonus-class-light-toggle
+    prompt: Luo luokka `Valo`, jonka ominaisuus `paalla` on aluksi `False` ja jonka metodi `vaihda()` vaihtaa sen arvoa `True`:n ja `False`:n välillä.
+    steps:
+      - 'Aseta `__init__`-metodissa `self.paalla`-ominaisuuden arvoksi `False`.'
+      - 'Lisää metodi `vaihda(self)`, joka asettaa `self.paalla`-ominaisuuden arvoksi `not self.paalla`.'
+    check: test
+    examples:
+      - { code: 'Valo().paalla', result: 'False' }
+      - code: |
+          valo = Valo()
+          valo.vaihda()
+          valo.paalla
+        result: 'True'
+      - code: |
+          valo = Valo()
+          valo.vaihda()
+          valo.vaihda()
+          valo.paalla
+        result: 'False'
+    solution: |
+      class Valo:
+          def __init__(self):
+              self.paalla = False
+
+          def vaihda(self):
+              self.paalla = not self.paalla
+  - id: py-bonus-class-bird
+    prompt: Luo luokka `Lintu`, joka perii valmiin luokan `Elain` ja jonka metodi `aantele()` palauttaa `"Tsirp"`.
+    steps:
+      - 'Kirjoita `class Lintu(Elain):`.'
+      - 'Lisää sen sisään metodi `aantele(self)`, joka palauttaa `"Tsirp"`.'
+    check: test
+    setup: |
+      class Elain:
+          def __init__(self, nimi):
+              self.nimi = nimi
+
+          def aantele(self):
+              return "..."
+    examples:
+      - { code: 'Lintu("Tipi").aantele()', result: '"Tsirp"' }
+      - { code: 'Lintu("Tipi").nimi', result: '"Tipi"' }
+    tests:
+      - 'isinstance(Lintu("Tipi"), Elain)'
+    solution: |
+      class Lintu(Elain):
+          def aantele(self):
+              return "Tsirp"
+  - id: py-bonus-class-scoreboard
+    prompt: 'Luo luokka `Tulostaulu`, joka pitää listaa tuloksista: `lisaa(tulos)` lisää yhden, ja `paras()` palauttaa suurimman tuloksen (tai `0`, jos tuloksia ei ole).'
+    steps:
+      - 'Aseta `__init__`-metodissa `self.tulokset`-ominaisuuden arvoksi tyhjä lista.'
+      - 'Lisää metodi `lisaa(self, tulos)`, joka lisää `tulos`-arvon listaan `self.tulokset`.'
+      - 'Lisää metodi `paras(self)`:'
+      - ['Jos `len(self.tulokset)` on `0`, palauta `0`.', 'Muuten palauta `max(self.tulokset)`.']
+    check: test
+    examples:
+      - { code: 'Tulostaulu().paras()', result: '0' }
+      - code: |
+          taulu = Tulostaulu()
+          taulu.lisaa(7)
+          taulu.lisaa(12)
+          taulu.lisaa(9)
+          taulu.paras()
+        result: '12'
+    solution: |
+      class Tulostaulu:
+          def __init__(self):
+              self.tulokset = []
+
+          def lisaa(self, tulos):
+              self.tulokset.append(tulos)
+
+          def paras(self):
+              if len(self.tulokset) == 0:
+                  return 0
+              return max(self.tulokset)

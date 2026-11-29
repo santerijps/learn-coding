@@ -307,3 +307,110 @@ cards:
           return null;
         }
       }
+bonus:
+  - id: js-bonus-throw-empty-name
+    prompt: 'Kirjoita funktio `tarkistaNimi(nimi)`, joka heittää virheen `new Error("Nimi puuttuu")`, jos `nimi` on tyhjä merkkijono, ja muuten palauttaa nimen.'
+    steps:
+      - 'Jos `nimi` on yhtä kuin `""`, heitä virhe `new Error("Nimi puuttuu")`.'
+      - 'Muuten palauta `nimi`.'
+    check: test
+    examples:
+      - { code: 'tarkistaNimi("Ada")', result: '"Ada"' }
+      - { code: 'tarkistaNimi("")', throws: 'Nimi puuttuu' }
+    solution: |
+      function tarkistaNimi(nimi) {
+        if (nimi === "") {
+          throw new Error("Nimi puuttuu");
+        }
+        return nimi;
+      }
+  - id: js-bonus-catch-default-number
+    prompt: Kirjoita funktio `luvuksiTaiNolla(teksti)`, joka palauttaa `lueLuku(teksti)`, tai `0`, jos `lueLuku` heittää virheen.
+    steps:
+      - 'Palauta `try`-lohkossa `lueLuku(teksti)`.'
+      - 'Palauta `catch`-lohkossa `0`.'
+    check: test
+    setup: |
+      function lueLuku(teksti) {
+        const n = Number(teksti);
+        if (Number.isNaN(n)) {
+          throw new Error("Ei luku");
+        }
+        return n;
+      }
+    examples:
+      - { code: 'luvuksiTaiNolla("12")', result: '12' }
+      - { code: 'luvuksiTaiNolla("koira")', result: '0' }
+    solution: |
+      function luvuksiTaiNolla(teksti) {
+        try {
+          return lueLuku(teksti);
+        } catch {
+          return 0;
+        }
+      }
+  - id: js-bonus-finally-count
+    prompt: Kutsu funktiota `tallenna()` try/catch-rakenteessa. Tulosta virheen viesti, jos kutsu epäonnistuu, ja kasvata `finally`-lohkossa muuttujaa `yritykset` yhdellä.
+    steps:
+      - 'Kutsu `try`-lohkossa `tallenna()`.'
+      - 'Tulosta `catch (virhe)`-lohkossa `virhe.message`.'
+      - 'Kasvata `finally`-lohkossa `yritykset`-muuttujaa yhdellä.'
+    check: test
+    setup: |
+      let yritykset = 0;
+      function tallenna() {
+        throw new Error("Levy täynnä");
+      }
+    examples:
+      - { code: 'yritykset', result: '1' }
+    output: Levy täynnä
+    solution: |
+      try {
+        tallenna();
+      } catch (virhe) {
+        console.log(virhe.message);
+      } finally {
+        yritykset++;
+      }
+  - id: js-bonus-parse-name
+    prompt: Kirjoita funktio `nimiJsonista(json)`, joka jäsentää JSON-merkkijonon ja palauttaa sen kentän `nimi`. Jos jäsennys epäonnistuu, palauta `"tuntematon"`.
+    steps:
+      - 'Jäsennä `try`-lohkossa `json` vakioon `data` ja palauta `data.nimi`.'
+      - 'Palauta `catch`-lohkossa `"tuntematon"`.'
+    check: test
+    examples:
+      - { code: 'nimiJsonista(''{"nimi": "Ada"}'')', result: '"Ada"' }
+      - { code: 'nimiJsonista("{ hups")', result: '"tuntematon"' }
+    solution: |
+      function nimiJsonista(json) {
+        try {
+          const data = JSON.parse(json);
+          return data.nimi;
+        } catch {
+          return "tuntematon";
+        }
+      }
+  - id: js-bonus-error-count-valid
+    prompt: Kirjoita funktio `kelvollisia(tekstit)`, joka palauttaa, monta taulukon `tekstit` JSON-merkkijonoista voi jäsentää. Laske silmukalla ja try/catch-rakenteella.
+    steps:
+      - 'Luo muuttuja `maara`, jonka arvo on `0`.'
+      - 'Jokaiselle `teksti`-alkiolle taulukossa `tekstit`:'
+      - ['Kutsu `try`-lohkossa `JSON.parse(teksti)` ja kasvata sen jälkeen `maara`-muuttujaa yhdellä.', 'Älä tee `catch`-lohkossa mitään.']
+      - 'Palauta `maara`.'
+    check: test
+    examples:
+      - { code: 'kelvollisia([''{"a": 1}'', "hups", "[1, 2]"])', result: '2' }
+      - { code: 'kelvollisia([])', result: '0' }
+    solution: |
+      function kelvollisia(tekstit) {
+        let maara = 0;
+        for (const teksti of tekstit) {
+          try {
+            JSON.parse(teksti);
+            maara++;
+          } catch {
+            // Ei kelvollista JSONia: ei lasketa.
+          }
+        }
+        return maara;
+      }

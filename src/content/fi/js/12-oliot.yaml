@@ -251,3 +251,50 @@ cards:
         }
         return maarat;
       }
+bonus:
+  - id: js-bonus-object-book
+    prompt: Luo olio `kirja`, jolla on ominaisuudet `nimi` (arvo `"Dyyni"`) ja `sivut` (arvo `412`).
+    check: test
+    examples:
+      - { code: 'kirja', result: '{ nimi: "Dyyni", sivut: 412 }' }
+    solution: |
+      const kirja = { nimi: "Dyyni", sivut: 412 };
+  - id: js-bonus-object-update
+    prompt: Muuta olion `kayttaja` ominaisuuden `ika` arvoksi `37`.
+    check: test
+    setup: |
+      const kayttaja = { nimi: "Ada", ika: 36 };
+    examples:
+      - { code: 'kayttaja', result: '{ nimi: "Ada", ika: 37 }' }
+    solution: |
+      kayttaja.ika = 37;
+  - id: js-bonus-object-values
+    prompt: Luo taulukko `tulokset`, jossa ovat olion `pisteet` arvot. Käytä `Object.values`-funktiota.
+    check: test
+    setup: |
+      const pisteet = { ada: 10, grace: 7 };
+    examples:
+      - { code: 'tulokset', result: '[10, 7]' }
+    solution: |
+      const tulokset = Object.values(pisteet);
+  - id: js-bonus-object-has-key
+    prompt: Tarkista, onko oliolla `asetukset` ominaisuus `teema`, ja tallenna tulos vakioon `onTeema`. Käytä `in`-operaattoria.
+    check: test
+    setup: |
+      const asetukset = { kieli: "fi" };
+    examples:
+      - { code: 'onTeema', result: 'false' }
+    solution: |
+      const onTeema = "teema" in asetukset;
+  - id: js-bonus-object-describe
+    prompt: 'Kirjoita funktio `kuvaa(tuote)`, joka palauttaa merkkijonon kuten `"Kahvi: 4.5 €"` oliosta, jolla on ominaisuudet `nimi` ja `hinta`.'
+    steps:
+      - 'Palauta template literal: `tuote.nimi`, sitten `: `, sitten `tuote.hinta` ja lopuksi ` €`.'
+    check: test
+    examples:
+      - { code: 'kuvaa({ nimi: "Kahvi", hinta: 4.5 })', result: '"Kahvi: 4.5 €"' }
+      - { code: 'kuvaa({ nimi: "Tee", hinta: 3 })', result: '"Tee: 3 €"' }
+    solution: |
+      function kuvaa(tuote) {
+        return `${tuote.nimi}: ${tuote.hinta} €`;
+      }

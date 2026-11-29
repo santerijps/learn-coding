@@ -251,3 +251,77 @@ cards:
           print("Aikuinen")
       else:
           print("Alaikäinen")
+bonus:
+  - id: py-bonus-if-hot
+    prompt: Tulosta `Kuuma`, jos `lampotila` on yli 25.
+    steps:
+      - 'Jos `lampotila` on suurempi kuin `25`, tulosta `"Kuuma"`.'
+    check: test
+    setup: |
+      lampotila = 30
+    output: Kuuma
+    solution: |
+      if lampotila > 25:
+          print("Kuuma")
+  - id: py-bonus-if-pass-fail
+    prompt: Tulosta `Hyväksytty`, jos `pisteet` on vähintään 50, ja muuten `Hylätty`.
+    steps:
+      - 'Jos `pisteet` on vähintään `50`, tulosta `"Hyväksytty"`.'
+      - 'Muuten (`else`) tulosta `"Hylätty"`.'
+    check: test
+    setup: |
+      pisteet = 42
+    output: Hylätty
+    solution: |
+      if pisteet >= 50:
+          print("Hyväksytty")
+      else:
+          print("Hylätty")
+  - id: py-bonus-ticket-price
+    prompt: 'Aseta muuttujan `hinta` arvo iän `ika` mukaan: `0` alle 7-vuotiaille, `5` 7–17-vuotiaille ja muuten `10`.'
+    steps:
+      - 'Jos `ika` on pienempi kuin `7`, aseta `hinta`-muuttujan arvoksi `0`.'
+      - 'Muuten, jos (`elif`) `ika` on pienempi kuin `18`, aseta arvoksi `5`.'
+      - 'Muuten (`else`) aseta arvoksi `10`.'
+    check: test
+    setup: |
+      ika = 12
+    examples:
+      - { code: 'hinta', result: '5' }
+    solution: |
+      if ika < 7:
+          hinta = 0
+      elif ika < 18:
+          hinta = 5
+      else:
+          hinta = 10
+  - id: py-bonus-conditional-light
+    prompt: 'Luo muuttuja `toiminto` ehtolausekkeella: `"aja"`, jos `valo` on `"vihreä"`, muuten `"seis"`.'
+    steps:
+      - 'Kirjoita ensin arvo, kun ehto on tosi: `"aja"`.'
+      - 'Sitten `if valo == "vihreä"`.'
+      - 'Sitten `else "seis"`.'
+    check: test
+    setup: |
+      valo = "punainen"
+    examples:
+      - { code: 'toiminto', result: '"seis"' }
+    solution: |
+      toiminto = "aja" if valo == "vihreä" else "seis"
+  - id: py-bonus-if-username
+    prompt: Tulosta `Liian lyhyt`, jos `kayttajanimi`-merkkijonossa on alle 3 merkkiä, `Liian pitkä`, jos siinä on yli 12 merkkiä, ja muuten `OK`.
+    steps:
+      - 'Jos `len(kayttajanimi)` on pienempi kuin `3`, tulosta `"Liian lyhyt"`.'
+      - 'Muuten, jos `len(kayttajanimi)` on suurempi kuin `12`, tulosta `"Liian pitkä"`.'
+      - 'Muuten tulosta `"OK"`.'
+    check: test
+    setup: |
+      kayttajanimi = "grace_hopper_1906"
+    output: Liian pitkä
+    solution: |
+      if len(kayttajanimi) < 3:
+          print("Liian lyhyt")
+      elif len(kayttajanimi) > 12:
+          print("Liian pitkä")
+      else:
+          print("OK")

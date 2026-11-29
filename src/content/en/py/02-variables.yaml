@@ -189,3 +189,61 @@ cards:
     solution: |
       number = int(user_input)
       print(number * 2)
+bonus:
+  - id: py-bonus-assign-city
+    prompt: Create a variable `city` with the value `"Helsinki"`.
+    check: test
+    examples:
+      - { code: 'city', result: '"Helsinki"' }
+    solution: |
+      city = "Helsinki"
+  - id: py-bonus-assign-decrease
+    prompt: Create a variable `lives` with the value `3`, then decrease it by one.
+    steps:
+      - 'Create a variable `lives` with the value `3`.'
+      - 'Set `lives` to `lives - 1`.'
+    check: test
+    examples:
+      - { code: 'lives', result: '2' }
+    solution: |
+      lives = 3
+      lives = lives - 1
+  - id: py-bonus-str-to-int-sum
+    prompt: The strings `a` and `b` contain whole numbers. Store the sum of their integer values in a variable `total`.
+    steps:
+      - 'Convert both strings to integers with `int`.'
+      - 'Create a variable `total` that is their sum.'
+    check: test
+    setup: |
+      a = "5"
+      b = "3"
+    examples:
+      - { code: 'total', result: '8' }
+    tests:
+      - 'type(total) is int'
+    solution: |
+      total = int(a) + int(b)
+  - id: py-bonus-type-of-text
+    prompt: Store the type of the variable `value` in a variable `kind` using `type`.
+    check: test
+    setup: |
+      value = "hello"
+    examples:
+      - { code: 'kind', result: 'str' }
+    solution: |
+      kind = type(value)
+  - id: py-bonus-vars-average-print
+    prompt: Create variables `a` (4) and `b` (10), a variable `average` that is their average, and print `average`.
+    steps:
+      - 'Create a variable `a` with the value `4` and a variable `b` with the value `10`.'
+      - 'Create a variable `average` with the value `(a + b) / 2`.'
+      - 'Print `average`.'
+    check: test
+    examples:
+      - { code: 'average', result: '7.0' }
+    output: '7.0'
+    solution: |
+      a = 4
+      b = 10
+      average = (a + b) / 2
+      print(average)

@@ -300,3 +300,80 @@ cards:
       for sana in lause.split():
           if len(sana) > len(pisin):
               pisin = sana
+bonus:
+  - id: py-bonus-for-range-zero
+    prompt: Tulosta for-silmukalla ja `range`-funktiolla luvut 0, 1 ja 2, kukin omalle rivilleen.
+    steps:
+      - 'Kirjoita silmukka `for i in range(3):`.'
+      - ['Tulosta silmukan sisällä `i`.']
+    check: test
+    output: |
+      0
+      1
+      2
+    solution: |
+      for i in range(3):
+          print(i)
+  - id: py-bonus-loop-product
+    prompt: Kerro silmukalla listan `luvut` kaikki luvut keskenään muuttujaan `tulo`.
+    steps:
+      - 'Luo muuttuja `tulo`, jonka arvo on `1`.'
+      - 'Jokaiselle `luku`-alkiolle listassa `luvut`:'
+      - ['Kerro `tulo` luvulla `luku` (`tulo *= luku` tai `tulo = tulo * luku`).']
+    check: test
+    setup: |
+      luvut = [2, 3, 4]
+    examples:
+      - { code: 'tulo', result: '24' }
+    solution: |
+      tulo = 1
+      for luku in luvut:
+          tulo = tulo * luku
+  - id: py-bonus-loop-count-long
+    prompt: Laske silmukalla muuttujaan `pitkat`, monessako listan `sanat` sanassa on yli 4 kirjainta.
+    steps:
+      - 'Luo muuttuja `pitkat`, jonka arvo on `0`.'
+      - 'Jokaiselle `sana`-alkiolle listassa `sanat`:'
+      - ['Jos `len(sana)` on suurempi kuin `4`, kasvata `pitkat`-muuttujaa yhdellä.']
+    check: test
+    setup: |
+      sanat = ["tee", "kahvi", "maito", "mehu"]
+    examples:
+      - { code: 'pitkat', result: '2' }
+    solution: |
+      pitkat = 0
+      for sana in sanat:
+          if len(sana) > 4:
+              pitkat += 1
+  - id: py-bonus-skip-negatives
+    prompt: Tulosta listan `luvut` alkiot järjestyksessä, mutta ohita negatiiviset `continue`-lauseella.
+    steps:
+      - 'Jokaiselle `luku`-alkiolle listassa `luvut`:'
+      - ['Jos `luku` on pienempi kuin `0`, siirry seuraavaan `continue`-lauseella.', 'Tulosta `luku`.']
+    check: test
+    setup: |
+      luvut = [3, -1, 5, -2, 8]
+    output: |
+      3
+      5
+      8
+    solution: |
+      for luku in luvut:
+          if luku < 0:
+              continue
+          print(luku)
+  - id: py-bonus-loop-reverse
+    prompt: Rakenna silmukalla merkkijono `sana` takaperin muuttujaan `takaperin`.
+    steps:
+      - 'Luo muuttuja `takaperin`, jonka arvo on `""`.'
+      - 'Jokaiselle `merkki`-merkille merkkijonossa `sana`:'
+      - ['Laita `merkki` tähänastisen tuloksen eteen: `takaperin = merkki + takaperin`.']
+    check: test
+    setup: |
+      sana = "nauris"
+    examples:
+      - { code: 'takaperin', result: '"siruan"' }
+    solution: |
+      takaperin = ""
+      for merkki in sana:
+          takaperin = merkki + takaperin

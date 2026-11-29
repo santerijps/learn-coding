@@ -225,3 +225,57 @@ cards:
     solution: |
       const passed = scores.filter((s) => s >= 50).length;
       const summary = `${passed}/${scores.length} passed`;
+bonus:
+  - id: js-bonus-map-plus-one
+    prompt: Create an array `next` where one is added to every element of `ages`. Use `map`.
+    check: test
+    setup: |
+      const ages = [10, 20, 30];
+    examples:
+      - { code: 'next', result: '[11, 21, 31]' }
+    solution: |
+      const next = ages.map((age) => age + 1);
+  - id: js-bonus-filter-long-words
+    prompt: Create an array `long` with only the words of `words` that have more than 3 letters. Use `filter`.
+    check: test
+    setup: |
+      const words = ["a", "tree", "is", "green"];
+    examples:
+      - { code: 'long', result: '["tree", "green"]' }
+    solution: |
+      const long = words.filter((word) => word.length > 3);
+  - id: js-bonus-find-word
+    prompt: Find the first name in `names` that starts with `"G"` and store it in a constant `found`. Use `find`.
+    check: test
+    setup: |
+      const names = ["Ada", "Grace", "Linus", "Guido"];
+    examples:
+      - { code: 'found', result: '"Grace"' }
+    solution: |
+      const found = names.find((name) => name.startsWith("G"));
+  - id: js-bonus-reduce-max
+    prompt: Find the largest number in `numbers` with `reduce` and store it in a constant `largest`. Don't use `Math.max`.
+    steps:
+      - 'Call `numbers.reduce((max, x) => …, numbers[0])`.'
+      - 'In the callback, return `x` if it is greater than `max`, and `max` otherwise (`x > max ? x : max`).'
+    check: test
+    setup: |
+      const numbers = [3, 17, 8, 12];
+    examples:
+      - { code: 'largest', result: '17' }
+    solution: |
+      const largest = numbers.reduce((max, x) => (x > max ? x : max), numbers[0]);
+  - id: js-bonus-methods-total-expensive
+    prompt: Write a function `expensiveTotal(prices)` that returns the sum of the prices that are at least 10. Chain `filter` and `reduce`.
+    steps:
+      - 'Keep only the prices that are at least `10` with `filter`.'
+      - 'Add them up with `reduce`, starting from `0`.'
+      - 'Return the sum.'
+    check: test
+    examples:
+      - { code: 'expensiveTotal([5, 12, 30, 9])', result: '42' }
+      - { code: 'expensiveTotal([1, 2])', result: '0' }
+    solution: |
+      function expensiveTotal(prices) {
+        return prices.filter((p) => p >= 10).reduce((sum, p) => sum + p, 0);
+      }

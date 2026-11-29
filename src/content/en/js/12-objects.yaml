@@ -251,3 +251,50 @@ cards:
         }
         return counts;
       }
+bonus:
+  - id: js-bonus-object-book
+    prompt: Create an object `book` with the properties `title` (value `"Dune"`) and `pages` (value `412`).
+    check: test
+    examples:
+      - { code: 'book', result: '{ title: "Dune", pages: 412 }' }
+    solution: |
+      const book = { title: "Dune", pages: 412 };
+  - id: js-bonus-object-update
+    prompt: Change the `age` of the object `user` to `37`.
+    check: test
+    setup: |
+      const user = { name: "Ada", age: 36 };
+    examples:
+      - { code: 'user', result: '{ name: "Ada", age: 37 }' }
+    solution: |
+      user.age = 37;
+  - id: js-bonus-object-values
+    prompt: Create an array `scores` containing the values of the object `points`. Use `Object.values`.
+    check: test
+    setup: |
+      const points = { ada: 10, grace: 7 };
+    examples:
+      - { code: 'scores', result: '[10, 7]' }
+    solution: |
+      const scores = Object.values(points);
+  - id: js-bonus-object-has-key
+    prompt: Check whether the object `settings` has the property `theme` and store the result in a constant `hasTheme`. Use `in`.
+    check: test
+    setup: |
+      const settings = { language: "en" };
+    examples:
+      - { code: 'hasTheme', result: 'false' }
+    solution: |
+      const hasTheme = "theme" in settings;
+  - id: js-bonus-object-describe
+    prompt: 'Write a function `describe(product)` that returns a string like `"Coffee: 4.5 €"` from an object with the properties `name` and `price`.'
+    steps:
+      - 'Return a template literal: `product.name`, then `: `, then `product.price`, then ` €`.'
+    check: test
+    examples:
+      - { code: 'describe({ name: "Coffee", price: 4.5 })', result: '"Coffee: 4.5 €"' }
+      - { code: 'describe({ name: "Tea", price: 3 })', result: '"Tea: 3 €"' }
+    solution: |
+      function describe(product) {
+        return `${product.name}: ${product.price} €`;
+      }

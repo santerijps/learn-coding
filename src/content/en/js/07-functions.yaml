@@ -249,3 +249,80 @@ cards:
         const clean = text.trim().toUpperCase();
         return `${clean}!`;
       }
+bonus:
+  - id: js-bonus-function-triple
+    prompt: Write a function `triple(x)` that returns the number multiplied by three.
+    check: test
+    examples:
+      - { code: 'triple(4)', result: '12' }
+      - { code: 'triple(-1)', result: '-3' }
+    solution: |
+      function triple(x) {
+        return x * 3;
+      }
+  - id: js-bonus-function-area
+    prompt: Write a function `area(width, height)` that returns the area of a rectangle.
+    check: test
+    examples:
+      - { code: 'area(3, 4)', result: '12' }
+      - { code: 'area(5, 1)', result: '5' }
+    solution: |
+      function area(width, height) {
+        return width * height;
+      }
+  - id: js-bonus-function-min
+    prompt: Write a function `minimum(a, b)` that returns the smaller number. Don't use `Math.min`.
+    steps:
+      - 'If `a` is less than `b`, return `a`.'
+      - 'Otherwise, return `b`.'
+    check: test
+    examples:
+      - { code: 'minimum(3, 7)', result: '3' }
+      - { code: 'minimum(9, 2)', result: '2' }
+    tests:
+      - '!String(minimum).includes("Math.min")'
+    solution: |
+      function minimum(a, b) {
+        if (a < b) {
+          return a;
+        }
+        return b;
+      }
+  - id: js-bonus-function-greet-time
+    prompt: 'Write a function `greeting(hour)` that returns `"Good morning"` before 12, `"Good afternoon"` before 18, and `"Good evening"` otherwise.'
+    steps:
+      - 'If `hour` is less than `12`, return `"Good morning"`.'
+      - 'If `hour` is less than `18`, return `"Good afternoon"`.'
+      - 'Otherwise, return `"Good evening"`.'
+    check: test
+    examples:
+      - { code: 'greeting(9)', result: '"Good morning"' }
+      - { code: 'greeting(15)', result: '"Good afternoon"' }
+      - { code: 'greeting(21)', result: '"Good evening"' }
+    solution: |
+      function greeting(hour) {
+        if (hour < 12) {
+          return "Good morning";
+        }
+        if (hour < 18) {
+          return "Good afternoon";
+        }
+        return "Good evening";
+      }
+  - id: js-bonus-function-shipping
+    prompt: 'Write a function `shipping(total)` that returns the shipping cost of an order: free (`0`) when `total` is at least 50, otherwise `4.9`.'
+    steps:
+      - 'If `total` is at least `50`, return `0`.'
+      - 'Otherwise, return `4.9`.'
+    check: test
+    examples:
+      - { code: 'shipping(80)', result: '0' }
+      - { code: 'shipping(50)', result: '0' }
+      - { code: 'shipping(20)', result: '4.9' }
+    solution: |
+      function shipping(total) {
+        if (total >= 50) {
+          return 0;
+        }
+        return 4.9;
+      }

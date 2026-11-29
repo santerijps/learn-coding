@@ -199,3 +199,53 @@ cards:
     solution: |
       clean = user_input.strip().upper()
       label = f"{clean} ({len(clean)})"
+bonus:
+  - id: py-bonus-fstring-welcome
+    prompt: Create a variable `welcome` like `"Welcome, Grace!"`. Build it with an f-string from the variable `name`.
+    check: test
+    setup: |
+      name = "Grace"
+    examples:
+      - { code: 'welcome', result: '"Welcome, Grace!"' }
+    solution: |
+      welcome = f"Welcome, {name}!"
+  - id: py-bonus-lower
+    prompt: Convert the string `email` to lower case in a variable `lower`.
+    check: test
+    setup: |
+      email = "Ada@Example.COM"
+    examples:
+      - { code: 'lower', result: '"ada@example.com"' }
+    solution: |
+      lower = email.lower()
+  - id: py-bonus-startswith
+    prompt: Check whether `url` starts with `"https"` and store the result in a variable `is_secure`.
+    check: test
+    setup: |
+      url = "https://example.com"
+    examples:
+      - { code: 'is_secure', result: 'True' }
+    solution: |
+      is_secure = url.startswith("https")
+  - id: py-bonus-slice-year
+    prompt: Store the year (the first four characters) of the date string `date` in a variable `year`.
+    check: test
+    setup: |
+      date = "2026-11-29"
+    examples:
+      - { code: 'year', result: '"2026"' }
+    solution: |
+      year = date[:4]
+  - id: py-bonus-str-slug
+    prompt: 'Create a variable `slug` from `title` for a web address: remove the spaces from the start and end, convert it to lower case and replace the remaining spaces with `-`.'
+    steps:
+      - 'Remove the spaces from the start and end with `title.strip()`.'
+      - 'Convert the result to lower case with `.lower()`.'
+      - 'Replace every `" "` with `"-"` using `.replace(" ", "-")`.'
+    check: test
+    setup: |
+      title = "  Learn To Code  "
+    examples:
+      - { code: 'slug', result: '"learn-to-code"' }
+    solution: |
+      slug = title.strip().lower().replace(" ", "-")

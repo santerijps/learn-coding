@@ -251,3 +251,77 @@ cards:
           print("Adult")
       else:
           print("Minor")
+bonus:
+  - id: py-bonus-if-hot
+    prompt: Print `Hot` if `temperature` is above 25.
+    steps:
+      - 'If `temperature` is greater than `25`, print `"Hot"`.'
+    check: test
+    setup: |
+      temperature = 30
+    output: Hot
+    solution: |
+      if temperature > 25:
+          print("Hot")
+  - id: py-bonus-if-pass-fail
+    prompt: Print `Pass` if `score` is at least 50, and `Fail` otherwise.
+    steps:
+      - 'If `score` is at least `50`, print `"Pass"`.'
+      - 'Otherwise (`else`), print `"Fail"`.'
+    check: test
+    setup: |
+      score = 42
+    output: Fail
+    solution: |
+      if score >= 50:
+          print("Pass")
+      else:
+          print("Fail")
+  - id: py-bonus-ticket-price
+    prompt: 'Set the variable `price` by `age`: `0` for children under 7, `5` for ages 7–17, and `10` otherwise.'
+    steps:
+      - 'If `age` is less than `7`, set `price` to `0`.'
+      - 'Else, if (`elif`) `age` is less than `18`, set `price` to `5`.'
+      - 'Otherwise (`else`), set `price` to `10`.'
+    check: test
+    setup: |
+      age = 12
+    examples:
+      - { code: 'price', result: '5' }
+    solution: |
+      if age < 7:
+          price = 0
+      elif age < 18:
+          price = 5
+      else:
+          price = 10
+  - id: py-bonus-conditional-light
+    prompt: 'Create a variable `action` with a conditional expression: `"go"` if `light` is `"green"`, otherwise `"stop"`.'
+    steps:
+      - 'Write the value when the condition is true first: `"go"`.'
+      - 'Then `if light == "green"`.'
+      - 'Then `else "stop"`.'
+    check: test
+    setup: |
+      light = "red"
+    examples:
+      - { code: 'action', result: '"stop"' }
+    solution: |
+      action = "go" if light == "green" else "stop"
+  - id: py-bonus-if-username
+    prompt: Print `Too short` if `username` has fewer than 3 characters, `Too long` if it has more than 12, and `OK` otherwise.
+    steps:
+      - 'If `len(username)` is less than `3`, print `"Too short"`.'
+      - 'Else, if `len(username)` is greater than `12`, print `"Too long"`.'
+      - 'Otherwise, print `"OK"`.'
+    check: test
+    setup: |
+      username = "grace_hopper_1906"
+    output: Too long
+    solution: |
+      if len(username) < 3:
+          print("Too short")
+      elif len(username) > 12:
+          print("Too long")
+      else:
+          print("OK")

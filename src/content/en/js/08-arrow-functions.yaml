@@ -207,3 +207,69 @@ cards:
       function describe(n, f) {
         return `${n} → ${f(n)}`;
       }
+bonus:
+  - id: js-bonus-arrow-half
+    prompt: Write an arrow function `half` that returns a number divided by two.
+    check: test
+    examples:
+      - { code: 'half(10)', result: '5' }
+      - { code: 'half(3)', result: '1.5' }
+    tests:
+      - '!Object.hasOwn(half, "prototype")'
+    solution: |
+      const half = (x) => x / 2;
+  - id: js-bonus-arrow-is-positive
+    prompt: Write an arrow function `isPositive(n)` that returns `true` if the number is greater than zero.
+    check: test
+    examples:
+      - { code: 'isPositive(5)', result: 'true' }
+      - { code: 'isPositive(0)', result: 'false' }
+    tests:
+      - '!Object.hasOwn(isPositive, "prototype")'
+    solution: |
+      const isPositive = (n) => n > 0;
+  - id: js-bonus-arrow-default-currency
+    prompt: Write an arrow function `formatPrice(amount, currency)` that returns a string like `"5 €"`. The currency defaults to `"€"`.
+    steps:
+      - 'Give `currency` the default value `"€"` in the parameter list.'
+      - 'Return `` `${amount} ${currency}` ``.'
+    check: test
+    examples:
+      - { code: 'formatPrice(5)', result: '"5 €"' }
+      - { code: 'formatPrice(10, "$")', result: '"10 $"' }
+    solution: |
+      const formatPrice = (amount, currency = "€") => `${amount} ${currency}`;
+  - id: js-bonus-arrow-callback-twice-value
+    prompt: Write a function `applyTwice(f, x)` that calls `f` with `x`, then calls `f` again with that result, and returns the final result.
+    steps:
+      - 'Call `f(x)` and store the result in a constant `once`.'
+      - 'Return `f(once)`.'
+    check: test
+    examples:
+      - { code: 'applyTwice((n) => n + 3, 1)', result: '7' }
+      - { code: 'applyTwice((s) => s + "!", "hi")', result: '"hi!!"' }
+    solution: |
+      const applyTwice = (f, x) => {
+        const once = f(x);
+        return f(once);
+      };
+  - id: js-bonus-arrow-grade
+    prompt: 'Write an arrow function with curly braces, `grade(points)`, that returns `"pass"` if `points` is at least 50 and `"fail"` otherwise.'
+    steps:
+      - 'Write `const grade = (points) => { … };`'
+      - 'Inside the braces: if `points` is at least `50`, return `"pass"`.'
+      - 'Otherwise, return `"fail"`.'
+    check: test
+    examples:
+      - { code: 'grade(75)', result: '"pass"' }
+      - { code: 'grade(50)', result: '"pass"' }
+      - { code: 'grade(49)', result: '"fail"' }
+    tests:
+      - '!Object.hasOwn(grade, "prototype")'
+    solution: |
+      const grade = (points) => {
+        if (points >= 50) {
+          return "pass";
+        }
+        return "fail";
+      };

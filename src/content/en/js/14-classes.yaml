@@ -382,3 +382,122 @@ cards:
           return this.todos.filter((todo) => !todo.done).length;
         }
       }
+bonus:
+  - id: js-bonus-class-dog
+    prompt: Create a class `Dog` whose constructor stores the parameters `name` and `breed` in properties of the same name.
+    check: test
+    examples:
+      - { code: 'new Dog("Rex", "beagle").name', result: '"Rex"' }
+      - { code: 'new Dog("Rex", "beagle").breed', result: '"beagle"' }
+    solution: |
+      class Dog {
+        constructor(name, breed) {
+          this.name = name;
+          this.breed = breed;
+        }
+      }
+  - id: js-bonus-class-rectangle-area
+    prompt: Create a class `Rectangle` whose constructor takes `width` and `height`, and whose method `area()` returns their product.
+    steps:
+      - 'In the constructor, store `width` and `height` in `this.width` and `this.height`.'
+      - 'Add a method `area()` that returns `this.width * this.height`.'
+    check: test
+    examples:
+      - { code: 'new Rectangle(3, 4).area()', result: '12' }
+      - { code: 'new Rectangle(5, 5).area()', result: '25' }
+    solution: |
+      class Rectangle {
+        constructor(width, height) {
+          this.width = width;
+          this.height = height;
+        }
+        area() {
+          return this.width * this.height;
+        }
+      }
+  - id: js-bonus-class-light-toggle
+    prompt: Create a class `Light` whose property `on` starts as `false`, and whose method `toggle()` switches it between `true` and `false`.
+    steps:
+      - 'In the constructor, set `this.on` to `false`.'
+      - 'Add a method `toggle()` that sets `this.on` to `!this.on`.'
+    check: test
+    examples:
+      - { code: 'new Light().on', result: 'false' }
+      - code: |
+          const light = new Light();
+          light.toggle();
+          light.on
+        result: 'true'
+      - code: |
+          const light = new Light();
+          light.toggle();
+          light.toggle();
+          light.on
+        result: 'false'
+    solution: |
+      class Light {
+        constructor() {
+          this.on = false;
+        }
+        toggle() {
+          this.on = !this.on;
+        }
+      }
+  - id: js-bonus-class-bird-extends
+    prompt: Create a class `Bird` that extends the existing class `Animal` and whose method `speak()` returns `"Tweet"`.
+    steps:
+      - 'Write `class Bird extends Animal { … }`.'
+      - 'Inside it, add a method `speak()` that returns `"Tweet"`.'
+    check: test
+    setup: |
+      class Animal {
+        constructor(name) {
+          this.name = name;
+        }
+        speak() {
+          return "...";
+        }
+      }
+    examples:
+      - { code: 'new Bird("Tweety").speak()', result: '"Tweet"' }
+      - { code: 'new Bird("Tweety").name', result: '"Tweety"' }
+    tests:
+      - 'new Bird("Tweety") instanceof Animal'
+    solution: |
+      class Bird extends Animal {
+        speak() {
+          return "Tweet";
+        }
+      }
+  - id: js-bonus-class-scoreboard
+    prompt: 'Create a class `Scoreboard` that keeps a list of scores: `add(score)` adds one, and `best()` returns the highest score (or `0` when there are none).'
+    steps:
+      - 'In the constructor, set `this.scores` to an empty array.'
+      - 'Add a method `add(score)` that pushes `score` to `this.scores`.'
+      - 'Add a method `best()`:'
+      - ['If `this.scores.length` is `0`, return `0`.', 'Otherwise, return `Math.max(...this.scores)`.']
+    check: test
+    examples:
+      - { code: 'new Scoreboard().best()', result: '0' }
+      - code: |
+          const board = new Scoreboard();
+          board.add(7);
+          board.add(12);
+          board.add(9);
+          board.best()
+        result: '12'
+    solution: |
+      class Scoreboard {
+        constructor() {
+          this.scores = [];
+        }
+        add(score) {
+          this.scores.push(score);
+        }
+        best() {
+          if (this.scores.length === 0) {
+            return 0;
+          }
+          return Math.max(...this.scores);
+        }
+      }

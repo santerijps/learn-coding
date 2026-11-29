@@ -214,3 +214,34 @@ cards:
     check: match
     language: shell
     solution: py list
+bonus:
+  - id: py-bonus-tools-run-app
+    prompt: On a Mac, run the file `app.py`.
+    check: match
+    language: shell
+    solution: python3 app.py
+  - id: py-bonus-tools-version-windows
+    prompt: On Windows, check which version of Python is installed.
+    check: match
+    language: shell
+    solution: python --version
+    accepted:
+      - python -V
+      - py --version
+  - id: py-bonus-tools-pip-flask
+    prompt: Install the package `flask` with pip.
+    check: match
+    language: shell
+    solution: pip install flask
+  - id: py-bonus-tools-venv-windows
+    prompt: On Windows, create a virtual environment in the folder `.venv`.
+    check: match
+    language: shell
+    solution: python -m venv .venv
+    accepted:
+      - py -m venv .venv
+  - id: py-bonus-tools-run-windows-py
+    prompt: On Windows, run the file `game.py` with the `py` command.
+    check: match
+    language: shell
+    solution: py game.py

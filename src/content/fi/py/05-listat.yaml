@@ -198,3 +198,54 @@ cards:
     solution: |
       sanat = lause.split()
       yhteenveto = f"eka: {sanat[0]}, vika: {sanat[-1]}"
+bonus:
+  - id: py-bonus-list-numbers
+    prompt: Luo lista `alkuluvut`, jossa ovat luvut `2`, `3`, `5` ja `7` tässä järjestyksessä.
+    check: test
+    examples:
+      - { code: 'alkuluvut', result: '[2, 3, 5, 7]' }
+    solution: |
+      alkuluvut = [2, 3, 5, 7]
+  - id: py-bonus-list-replace
+    prompt: Muuta listan `hedelmat` toisen alkion arvoksi `"päärynä"`.
+    check: test
+    setup: |
+      hedelmat = ["omena", "banaani", "kiivi"]
+    examples:
+      - { code: 'hedelmat', result: '["omena", "päärynä", "kiivi"]' }
+    solution: |
+      hedelmat[1] = "päärynä"
+  - id: py-bonus-list-insert
+    prompt: Lisää merkkijono `"eka"` listan `jono` alkuun.
+    check: test
+    setup: |
+      jono = ["toka", "kolmas"]
+    examples:
+      - { code: 'jono', result: '["eka", "toka", "kolmas"]' }
+    solution: |
+      jono.insert(0, "eka")
+  - id: py-bonus-list-min-max
+    prompt: Tallenna listan `pisteet` pienin luku muuttujaan `alin` ja suurin muuttujaan `ylin`.
+    check: test
+    setup: |
+      pisteet = [7, 2, 9, 4]
+    examples:
+      - { code: 'alin', result: '2' }
+      - { code: 'ylin', result: '9' }
+    solution: |
+      alin = min(pisteet)
+      ylin = max(pisteet)
+  - id: py-bonus-list-range-spread
+    prompt: Luo muuttuja `vaihtelu`, joka on listan `lampotilat` suurimman ja pienimmän luvun erotus, ja muuttuja `maara`, jossa on lämpötilojen määrä.
+    steps:
+      - 'Luo muuttuja `vaihtelu`, jonka arvo on `max(lampotilat) - min(lampotilat)`.'
+      - 'Luo muuttuja `maara`, jonka arvo on `len(lampotilat)`.'
+    check: test
+    setup: |
+      lampotilat = [12, 18, 9, 15]
+    examples:
+      - { code: 'vaihtelu', result: '9' }
+      - { code: 'maara', result: '4' }
+    solution: |
+      vaihtelu = max(lampotilat) - min(lampotilat)
+      maara = len(lampotilat)

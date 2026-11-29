@@ -200,3 +200,51 @@ cards:
     solution: |
       const teksti = String(maara);
       console.log(typeof teksti);
+bonus:
+  - id: js-bonus-typeof-boolean
+    prompt: Luo vakio `tyyppi`, jonka arvo on lausekkeen `typeof true` tulos.
+    check: test
+    examples:
+      - { code: 'tyyppi', result: '"boolean"' }
+    solution: |
+      const tyyppi = typeof true;
+  - id: js-bonus-string-to-number-age
+    prompt: Muunna merkkijono `ikaTeksti` luvuksi ja tallenna se vakioon `ika`.
+    check: test
+    setup: |
+      const ikaTeksti = "29";
+    examples:
+      - { code: 'ika', result: '29' }
+    solution: |
+      const ika = Number(ikaTeksti);
+  - id: js-bonus-number-to-string-code
+    prompt: Muunna luku `koodi` merkkijonoksi ja tallenna se vakioon `koodiTeksti`.
+    check: test
+    setup: |
+      const koodi = 404;
+    examples:
+      - { code: 'koodiTeksti', result: '"404"' }
+    solution: |
+      const koodiTeksti = String(koodi);
+  - id: js-bonus-sum-prices
+    prompt: Merkkijonoissa `hinta1` ja `hinta2` on hintoja. Tallenna niiden lukuarvojen summa vakioon `yhteensa`.
+    steps:
+      - 'Muunna molemmat merkkijonot luvuiksi `Number`-funktiolla.'
+      - 'Luo vakio `yhteensa`, joka on niiden summa.'
+    check: test
+    setup: |
+      const hinta1 = "2.5";
+      const hinta2 = "4";
+    examples:
+      - { code: 'yhteensa', result: '6.5' }
+    solution: |
+      const yhteensa = Number(hinta1) + Number(hinta2);
+  - id: js-bonus-label-with-count
+    prompt: Luo vakio `kuvaus`, joka yhdistää luvun `maara` ja merkkijonon `" tuotetta"` `+`-operaattorilla.
+    check: test
+    setup: |
+      const maara = 3;
+    examples:
+      - { code: 'kuvaus', result: '"3 tuotetta"' }
+    solution: |
+      const kuvaus = maara + " tuotetta";

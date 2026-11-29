@@ -79,6 +79,7 @@ export const fi = {
   retypePlaceholder: 'Kirjoita mallivastaus…',
   retypeWrong: 'Ei vielä. Vertaa mallivastaukseen ja yritä uudelleen.',
   retypeDone: 'Hyvä! Tämä kortti tulee pian uudelleen.',
+  retypeDoneBonus: 'Hyvä! Kirjoittaminen auttaa muistamaan.',
   modelAnswer: 'Mallivastaus',
   sameAsModel: 'Sama kuin mallivastaus.',
   modelAnswerAlt: 'Mallivastaus (toinen tapa kirjoittaa sama)',
@@ -101,6 +102,12 @@ export const fi = {
 
   // Lesson practice, stats and weak cards
   practiceLesson: 'Harjoittele tätä oppituntia',
+  bonusExercises: 'Lisätehtävät',
+  bonusButton: (n: number) => `Lisätehtävät (${n})`,
+  bonusIntro: 'Lisää samanlaisia tehtäviä kuin oppitunnilla. Ne eivät vaikuta kertausaikatauluun, joten tee niitä niin usein kuin haluat.',
+  bonusNone: 'Tällä oppitunnilla ei ole vielä lisätehtäviä.',
+  bonusAgain: 'Tee uudelleen',
+  backToLesson: (title: string) => `Takaisin: ${title}`,
   practiceAllLessons: 'Pikakierros kaikista oppitunneista',
   stats: 'Tilastot',
   statsPracticed: 'Harjoiteltuja kortteja',

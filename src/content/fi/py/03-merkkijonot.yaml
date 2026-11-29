@@ -199,3 +199,53 @@ cards:
     solution: |
       siisti = syote.strip().upper()
       kuvaus = f"{siisti} ({len(siisti)})"
+bonus:
+  - id: py-bonus-fstring-welcome
+    prompt: Luo muuttuja `tervetuloa`, esimerkiksi `"Tervetuloa, Grace!"`. Rakenna se f-merkkijonolla muuttujasta `nimi`.
+    check: test
+    setup: |
+      nimi = "Grace"
+    examples:
+      - { code: 'tervetuloa', result: '"Tervetuloa, Grace!"' }
+    solution: |
+      tervetuloa = f"Tervetuloa, {nimi}!"
+  - id: py-bonus-lower
+    prompt: Muuta merkkijono `sahkoposti` pieniksi kirjaimiksi muuttujaan `pienena`.
+    check: test
+    setup: |
+      sahkoposti = "Ada@Example.COM"
+    examples:
+      - { code: 'pienena', result: '"ada@example.com"' }
+    solution: |
+      pienena = sahkoposti.lower()
+  - id: py-bonus-startswith
+    prompt: Tarkista, alkaako `url` tekstillä `"https"`, ja tallenna tulos muuttujaan `on_suojattu`.
+    check: test
+    setup: |
+      url = "https://esimerkki.fi"
+    examples:
+      - { code: 'on_suojattu', result: 'True' }
+    solution: |
+      on_suojattu = url.startswith("https")
+  - id: py-bonus-slice-year
+    prompt: Tallenna päivämäärämerkkijonon `pvm` vuosi (neljä ensimmäistä merkkiä) muuttujaan `vuosi`.
+    check: test
+    setup: |
+      pvm = "2026-11-29"
+    examples:
+      - { code: 'vuosi', result: '"2026"' }
+    solution: |
+      vuosi = pvm[:4]
+  - id: py-bonus-str-slug
+    prompt: 'Luo verkko-osoitetta varten muuttuja `polku` merkkijonosta `otsikko`: poista välilyönnit alusta ja lopusta, muuta se pieniksi kirjaimiksi ja korvaa jäljelle jäävät välilyönnit merkillä `-`.'
+    steps:
+      - 'Poista välilyönnit alusta ja lopusta: `otsikko.strip()`.'
+      - 'Muuta tulos pieniksi kirjaimiksi metodilla `.lower()`.'
+      - 'Korvaa jokainen `" "` merkillä `"-"`: `.replace(" ", "-")`.'
+    check: test
+    setup: |
+      otsikko = "  Opi Koodaamaan  "
+    examples:
+      - { code: 'polku', result: '"opi-koodaamaan"' }
+    solution: |
+      polku = otsikko.strip().lower().replace(" ", "-")

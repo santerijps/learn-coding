@@ -337,3 +337,91 @@ cards:
         }
         return longest;
       }
+bonus:
+  - id: js-bonus-for-count-to-three
+    prompt: Print the numbers 0, 1 and 2 with a for loop, each on its own line.
+    steps:
+      - 'Start a for loop with `let i = 0`, loop while `i < 3`, and add one to `i` after each round.'
+      - ['Inside the loop, print `i`.']
+    check: test
+    output: |
+      0
+      1
+      2
+    solution: |
+      for (let i = 0; i < 3; i++) {
+        console.log(i);
+      }
+  - id: js-bonus-loop-product
+    prompt: Multiply all the elements of the array `numbers` together with a loop, into a variable `product`.
+    steps:
+      - 'Create a variable `product` with the value `1`.'
+      - 'For each `number` of `numbers`:'
+      - ['Multiply `product` by `number` (`product *= number`).']
+    check: test
+    setup: |
+      const numbers = [2, 3, 4];
+    examples:
+      - { code: 'product', result: '24' }
+    solution: |
+      let product = 1;
+      for (const number of numbers) {
+        product *= number;
+      }
+  - id: js-bonus-loop-count-long
+    prompt: Count with a loop how many words in the array `words` have more than 4 letters, in a variable `longWords`.
+    steps:
+      - 'Create a variable `longWords` with the value `0`.'
+      - 'For each `word` of `words`:'
+      - ['If `word.length` is greater than `4`, add one to `longWords`.']
+    check: test
+    setup: |
+      const words = ["tea", "coffee", "milk", "juice"];
+    examples:
+      - { code: 'longWords', result: '2' }
+    solution: |
+      let longWords = 0;
+      for (const word of words) {
+        if (word.length > 4) {
+          longWords++;
+        }
+      }
+  - id: js-bonus-loop-skip-negatives
+    prompt: Print the elements of `numbers` in order, but skip the negative ones with `continue`.
+    steps:
+      - 'For each `number` of `numbers`:'
+      - ['If `number` is less than `0`, skip to the next one with `continue`.', 'Print `number`.']
+    check: test
+    setup: |
+      const numbers = [3, -1, 5, -2, 8];
+    output: |
+      3
+      5
+      8
+    solution: |
+      for (const number of numbers) {
+        if (number < 0) {
+          continue;
+        }
+        console.log(number);
+      }
+  - id: js-bonus-loop-reverse-string
+    prompt: Write a function `reverse(text)` that returns the text backwards, built with a loop.
+    steps:
+      - 'Create a variable `result` with the value `""`.'
+      - 'For each `char` of `text`:'
+      - ['Put `char` in front of what you have so far: `result = char + result`.']
+      - 'Return `result`.'
+    check: test
+    examples:
+      - { code: 'reverse("abc")', result: '"cba"' }
+      - { code: 'reverse("level")', result: '"level"' }
+      - { code: 'reverse("")', result: '""' }
+    solution: |
+      function reverse(text) {
+        let result = "";
+        for (const char of text) {
+          result = char + result;
+        }
+        return result;
+      }

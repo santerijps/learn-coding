@@ -193,3 +193,56 @@ cards:
       - { code: 'wordCount("hi")', result: '1' }
     solution: |
       const wordCount = (sentence) => sentence.trim().split(" ").length;
+bonus:
+  - id: js-bonus-array-numbers
+    prompt: Create an array `primes` containing the numbers `2`, `3`, `5` and `7` in that order.
+    check: test
+    examples:
+      - { code: 'primes', result: '[2, 3, 5, 7]' }
+    solution: |
+      const primes = [2, 3, 5, 7];
+  - id: js-bonus-array-second
+    prompt: Store the second element of the array `players` in a constant `second`.
+    check: test
+    setup: |
+      const players = ["Ada", "Linus", "Grace"];
+    examples:
+      - { code: 'second', result: '"Linus"' }
+    solution: |
+      const second = players[1];
+  - id: js-bonus-array-shift
+    prompt: Remove the first element of the array `queue` and store it in a constant `next`.
+    check: test
+    setup: |
+      const queue = ["Ada", "Linus", "Grace"];
+    examples:
+      - { code: 'next', result: '"Ada"' }
+      - { code: 'queue', result: '["Linus", "Grace"]' }
+    solution: |
+      const next = queue.shift();
+  - id: js-bonus-array-csv
+    prompt: 'The string `line` contains values separated by commas. Split it into an array `values`, then store the number of values in a constant `count`.'
+    steps:
+      - 'Create a constant `values` with the value `line.split(",")`.'
+      - 'Create a constant `count` with the value `values.length`.'
+    check: test
+    setup: |
+      const line = "tea,coffee,juice";
+    examples:
+      - { code: 'values', result: '["tea", "coffee", "juice"]' }
+      - { code: 'count', result: '3' }
+    solution: |
+      const values = line.split(",");
+      const count = values.length;
+  - id: js-bonus-array-has-both
+    prompt: Write a function `hasBoth(list, a, b)` that returns `true` only if the array `list` contains both `a` and `b`.
+    steps:
+      - 'Return `list.includes(a) && list.includes(b)`.'
+    check: test
+    examples:
+      - { code: 'hasBoth(["milk", "eggs", "bread"], "milk", "bread")', result: 'true' }
+      - { code: 'hasBoth(["milk"], "milk", "bread")', result: 'false' }
+    solution: |
+      function hasBoth(list, a, b) {
+        return list.includes(a) && list.includes(b);
+      }

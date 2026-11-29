@@ -203,3 +203,55 @@ cards:
     solution: |
       jarjestetyt = sorted(pelaajat, key=lambda p: p["pisteet"], reverse=True)
       tulokset = [p["nimi"] for p in jarjestetyt]
+bonus:
+  - id: py-bonus-comprehension-plus-one
+    prompt: Luo listakoosteella lista `ensi_vuonna`, jossa jokaiseen listan `iat` alkioon on lisätty yksi.
+    check: test
+    setup: |
+      iat = [10, 20, 30]
+    examples:
+      - { code: 'ensi_vuonna', result: '[11, 21, 31]' }
+    solution: |
+      ensi_vuonna = [ika + 1 for ika in iat]
+  - id: py-bonus-comprehension-long-words
+    prompt: Luo listakoosteella lista `pitkat`, jossa ovat vain ne listan `sanat` sanat, joissa on yli 3 kirjainta.
+    check: test
+    setup: |
+      sanat = ["ja", "puu", "on", "vihreä"]
+    examples:
+      - { code: 'pitkat', result: '["vihreä"]' }
+    solution: |
+      pitkat = [sana for sana in sanat if len(sana) > 3]
+  - id: py-bonus-dict-comprehension-squares
+    prompt: Luo sanakirjakoosteella sanakirja `nelio`, jossa jokaisen listan `luvut` luvun arvona on sen neliö.
+    check: test
+    setup: |
+      luvut = [1, 2, 3]
+    examples:
+      - { code: 'nelio', result: '{1: 1, 2: 4, 3: 9}' }
+    solution: |
+      nelio = {n: n * n for n in luvut}
+  - id: py-bonus-sorted-by-price
+    prompt: Järjestä lista `tuotteet` hinnan (`"hinta"`) mukaan halvimmasta kalleimpaan uuteen listaan `jarjestetty`.
+    steps:
+      - 'Kutsu `sorted(tuotteet, key=…)`.'
+      - 'Avain on lambda, joka antaa tuotteen hinnan: `lambda t: t["hinta"]`.'
+    check: test
+    setup: |
+      tuotteet = [{"nimi": "kakku", "hinta": 6}, {"nimi": "tee", "hinta": 3}]
+    examples:
+      - { code: 'jarjestetty', result: '[{"nimi": "tee", "hinta": 3}, {"nimi": "kakku", "hinta": 6}]' }
+    solution: |
+      jarjestetty = sorted(tuotteet, key=lambda t: t["hinta"])
+  - id: py-bonus-comprehension-passed-names
+    prompt: Kirjoita funktio `lapaisseet(tulokset)`, joka palauttaa aakkosjärjestyksessä niiden opiskelijoiden nimet, joiden pisteet ovat vähintään 50. `tulokset` on sanakirja nimestä pisteisiin.
+    steps:
+      - 'Tee listakooste, joka käy läpi `tulokset.items()` ja pitää `nimi`-arvon, kun `pisteet >= 50`.'
+      - 'Palauta lista `sorted`-funktiolla järjestettynä.'
+    check: test
+    examples:
+      - { code: 'lapaisseet({"Tim": 40, "Grace": 80, "Ada": 95})', result: '["Ada", "Grace"]' }
+      - { code: 'lapaisseet({})', result: '[]' }
+    solution: |
+      def lapaisseet(tulokset):
+          return sorted([nimi for nimi, pisteet in tulokset.items() if pisteet >= 50])

@@ -280,3 +280,91 @@ cards:
               except ValueError:
                   continue
           return numbers
+bonus:
+  - id: py-bonus-try-float
+    prompt: Convert `price_text` to a decimal number in a variable `price`. If the conversion fails (`ValueError`), set `price` to `0.0`.
+    steps:
+      - 'In a `try` block, set `price` to `float(price_text)`.'
+      - 'In an `except ValueError` block, set `price` to `0.0`.'
+    check: test
+    setup: |
+      price_text = "free"
+    examples:
+      - { code: 'price', result: '0.0' }
+    solution: |
+      try:
+          price = float(price_text)
+      except ValueError:
+          price = 0.0
+  - id: py-bonus-raise-empty-name
+    prompt: Write a function `check_name(name)` that raises `ValueError("Name is required")` if `name` is an empty string, and otherwise returns the name.
+    steps:
+      - 'If `name` is equal to `""`, raise `ValueError("Name is required")`.'
+      - 'Otherwise, return `name`.'
+    check: test
+    examples:
+      - { code: 'check_name("Ada")', result: '"Ada"' }
+      - { code: 'check_name("")', throws: 'Name is required' }
+    tests:
+      - '__raises(lambda: check_name(""), ValueError)'
+    solution: |
+      def check_name(name):
+          if name == "":
+              raise ValueError("Name is required")
+          return name
+  - id: py-bonus-safe-index
+    prompt: Write a function `item_at(items, index)` that returns `items[index]`, or `None` if that raises `IndexError`.
+    steps:
+      - 'In a `try` block, return `items[index]`.'
+      - 'In an `except IndexError` block, return `None`.'
+    check: test
+    examples:
+      - { code: 'item_at(["a", "b"], 1)', result: '"b"' }
+      - { code: 'item_at(["a", "b"], 5)', result: 'None' }
+    solution: |
+      def item_at(items, index):
+          try:
+              return items[index]
+          except IndexError:
+              return None
+  - id: py-bonus-finally-attempts
+    prompt: Call `save()` inside try. Print the error if it raises `OSError`, and in a `finally` block add one to the variable `attempts`.
+    steps:
+      - 'In a `try` block, call `save()`.'
+      - 'In an `except OSError as error` block, print `error`.'
+      - 'In a `finally` block, add one to `attempts`.'
+    check: test
+    setup: |
+      attempts = 0
+      def save():
+          raise OSError("Disk full")
+    examples:
+      - { code: 'attempts', result: '1' }
+    output: Disk full
+    solution: |
+      try:
+          save()
+      except OSError as error:
+          print(error)
+      finally:
+          attempts += 1
+  - id: py-bonus-errors-sum-valid
+    prompt: Write a function `sum_valid(texts)` that returns the sum of the strings in `texts` that are whole numbers, skipping the others.
+    steps:
+      - 'Create a variable `total` with the value `0`.'
+      - 'For each `text` in `texts`:'
+      - ['In a `try` block, add `int(text)` to `total`.', 'In an `except ValueError` block, skip it with `continue`.']
+      - 'Return `total`.'
+    check: test
+    examples:
+      - { code: 'sum_valid(["1", "x", "4"])', result: '5' }
+      - { code: 'sum_valid([])', result: '0' }
+    solution: |
+      def sum_valid(texts):
+          total = 0
+          for text in texts:
+              try:
+                  total += int(text)
+              except ValueError:
+                  continue
+          return total

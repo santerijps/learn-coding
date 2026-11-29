@@ -13,7 +13,12 @@ import { CardDrill, type DrillResult } from '../practice/CardDrill'
 import { NotFound } from './NotFound'
 
 /** What a round draws its cards from. */
-export type PracticeScope = { kind: 'track'; trackId: TrackId } | { kind: 'lesson'; lessonId: string } | { kind: 'weak'; trackId: TrackId }
+export type PracticeScope =
+  | { kind: 'track'; trackId: TrackId }
+  | { kind: 'lesson'; lessonId: string }
+  | { kind: 'weak'; trackId: TrackId }
+  /** A lesson's bonus exercises: free practice that never touches the review schedule. */
+  | { kind: 'bonus'; lessonId: string }
 
 type Round = {
   queue: DeckCard[]
@@ -34,7 +39,8 @@ const trackDeck = (trackId: TrackId) => course.deck.filter((c) => c.track === tr
  * The cards for one round. Every scope fills up to ROUND_SIZE when it has enough cards:
  * - track: due and new cards from completed lessons first, then the soonest upcoming;
  * - lesson: that lesson's cards in the same order (works before the lesson is completed);
- * - weak: the learner's most-missed and least stable cards.
+ * - weak: the learner's most-missed and least stable cards;
+ * - bonus: all of the lesson's bonus exercises, in order.
  */
 function roundCards(scope: PracticeScope, progress: Progress): DeckCard[] {
   const now = new Date()
@@ -50,6 +56,8 @@ function roundCards(scope: PracticeScope, progress: Progress): DeckCard[] {
       )
     case 'weak':
       return weakestRound(trackDeck(scope.trackId), progress, loadAttempts())
+    case 'bonus':
+      return course.bonusDeck.filter((c) => c.lessonId === scope.lessonId)
   }
 }
 
@@ -60,7 +68,7 @@ function startRound(scope: PracticeScope, progress: Progress): Round {
     index: 0,
     requeued: new Set(),
     firstTry: new Map(),
-    newIds: new Set(queue.filter((c) => !progress.cards[c.id]).map((c) => c.id)),
+    newIds: scope.kind === 'bonus' ? new Set() : new Set(queue.filter((c) => !progress.cards[c.id]).map((c) => c.id)),
     startedAt: Date.now(),
   }
 }
@@ -71,16 +79,24 @@ export function PracticePage({ scope }: { scope: PracticeScope }) {
   // Each attempt gets its own key so a requeued card starts fresh.
   const [attempt, setAttempt] = useState(0)
 
-  const lesson = scope.kind === 'lesson' ? course.tracks.flatMap((t) => t.lessons).find((l) => l.id === scope.lessonId) : undefined
-  const trackId = scope.kind === 'lesson' ? course.deck.find((c) => c.lessonId === scope.lessonId)?.track : scope.trackId
-  const track = trackId ? course.trackById.get(trackId) : undefined
-  if (!track || (scope.kind === 'lesson' && !lesson)) return <NotFound />
+  const lessonId = 'lessonId' in scope ? scope.lessonId : undefined
+  const track =
+    'trackId' in scope ? course.trackById.get(scope.trackId) : course.tracks.find((t) => t.lessons.some((l) => l.id === lessonId))
+  const lesson = lessonId ? track?.lessons.find((l) => l.id === lessonId) : undefined
+  if (!track || (lessonId && !lesson)) return <NotFound />
+  const bonus = scope.kind === 'bonus'
 
-  const title = scope.kind === 'lesson' ? `${m.practice}: ${lesson!.title}` : scope.kind === 'weak' ? m.weakRound : m.practice
-  const back =
+  const title =
     scope.kind === 'lesson'
-      ? { to: href({ name: 'lesson', lessonId: scope.lessonId }), label: lesson!.title }
-      : { to: href({ name: 'track', track: track.id }), label: track.title }
+      ? `${m.practice}: ${lesson!.title}`
+      : bonus
+        ? `${m.bonusExercises}: ${lesson!.title}`
+        : scope.kind === 'weak'
+          ? m.weakRound
+          : m.practice
+  const back = lesson
+    ? { to: href({ name: 'lesson', lessonId: lesson.id }), label: lesson.title }
+    : { to: href({ name: 'track', track: track.id }), label: track.title }
 
   const restart = () => {
     setRound(startRound(scope, progress))
@@ -88,18 +104,21 @@ export function PracticePage({ scope }: { scope: PracticeScope }) {
   }
 
   const onFinish = (card: DeckCard, r: DrillResult) => {
-    update((p) => {
-      const existing = p.cards[card.id]
-      const grade = gradeAttempt({
-        correct: r.correct,
-        usedHint: r.usedHint,
-        // An overridden answer counts as plain "Good", never "Easy".
-        ms: r.override ? Infinity : r.ms,
-        solutionLength: card.solution.length,
-        seenBefore: !!existing && existing.reps > 0,
+    // Bonus exercises are extra practice: they never enter the review schedule.
+    if (!bonus) {
+      update((p) => {
+        const existing = p.cards[card.id]
+        const grade = gradeAttempt({
+          correct: r.correct,
+          usedHint: r.usedHint,
+          // An overridden answer counts as plain "Good", never "Easy".
+          ms: r.override ? Infinity : r.ms,
+          solutionLength: card.solution.length,
+          seenBefore: !!existing && existing.reps > 0,
+        })
+        return { ...p, cards: { ...p.cards, [card.id]: review(existing ?? newCard(), grade) } }
       })
-      return { ...p, cards: { ...p.cards, [card.id]: review(existing ?? newCard(), grade) } }
-    })
+    }
 
     const firstTry = new Map(round.firstTry)
     if (!firstTry.has(card.id)) firstTry.set(card.id, r.correct && !r.override)
@@ -130,8 +149,8 @@ export function PracticePage({ scope }: { scope: PracticeScope }) {
       <div className="page">
         {crumbs}
         <h1>{title}</h1>
-        <p className="lead">{scope.kind === 'weak' ? m.weakNothingYet : m.noLessonsDone}</p>
-        {firstOpenLesson ? (
+        <p className="lead">{bonus ? m.bonusNone : scope.kind === 'weak' ? m.weakNothingYet : m.noLessonsDone}</p>
+        {firstOpenLesson && !bonus ? (
           <a className="btn btn-primary" href={href({ name: 'lesson', lessonId: firstOpenLesson.id })}>
             {m.firstLesson(firstOpenLesson.title)}
           </a>
@@ -143,7 +162,7 @@ export function PracticePage({ scope }: { scope: PracticeScope }) {
   // Round finished.
   if (round.finishedAt) {
     const results = [...round.firstTry.values()]
-    const upcoming = nextDue(unlockedCards(trackDeck(track.id), progress), progress)
+    const upcoming = bonus ? undefined : nextDue(unlockedCards(trackDeck(track.id), progress), progress)
     return (
       <div className="page">
         {crumbs}
@@ -156,8 +175,18 @@ export function PracticePage({ scope }: { scope: PracticeScope }) {
           </p>
           <div className="actions">
             <button className="btn btn-primary" onClick={restart} autoFocus>
-              {m.newRound}
+              {bonus ? m.bonusAgain : m.newRound}
             </button>
+            {bonus ? (
+              <>
+                <a className="btn btn-ghost" href={href({ name: 'practice-lesson', lessonId: lesson!.id })}>
+                  {m.practiceLesson}
+                </a>
+                <a className="btn btn-ghost" href={href({ name: 'lesson', lessonId: lesson!.id })}>
+                  {m.backToLesson(lesson!.title)}
+                </a>
+              </>
+            ) : null}
             {firstOpenLesson && scope.kind === 'track' ? (
               <a className="btn btn-ghost" href={href({ name: 'lesson', lessonId: firstOpenLesson.id })}>
                 {m.continueWith(firstOpenLesson.title)}
@@ -180,6 +209,7 @@ export function PracticePage({ scope }: { scope: PracticeScope }) {
     <div className="page practice">
       {crumbs}
       {scope.kind !== 'track' ? <p className="eyebrow">{title}</p> : null}
+      {bonus && round.index === 0 ? <p className="muted small">{m.bonusIntro}</p> : null}
       <div className="round-head">
         <span>{m.cardCounter(round.index + 1, round.queue.length)}</span>
         <div className="meter" aria-hidden="true">
@@ -190,6 +220,7 @@ export function PracticePage({ scope }: { scope: PracticeScope }) {
         key={attempt}
         card={card}
         isNew={round.newIds.has(card.id) && !round.firstTry.has(card.id)}
+        bonus={bonus}
         onFinish={(r) => onFinish(card, r)}
       />
     </div>

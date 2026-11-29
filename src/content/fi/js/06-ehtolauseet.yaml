@@ -282,3 +282,82 @@ cards:
       } else {
         console.log(luku * 2);
       }
+bonus:
+  - id: js-bonus-if-hot
+    prompt: Tulosta `Kuuma`, jos `lampotila` on yli 25.
+    steps:
+      - 'Jos `lampotila` on suurempi kuin `25`, tulosta `"Kuuma"`.'
+    check: test
+    setup: |
+      const lampotila = 30;
+    output: Kuuma
+    solution: |
+      if (lampotila > 25) {
+        console.log("Kuuma");
+      }
+  - id: js-bonus-if-pass-fail
+    prompt: Tulosta `Hyväksytty`, jos `pisteet` on vähintään 50, ja muuten `Hylätty`.
+    steps:
+      - 'Jos `pisteet` on vähintään `50`, tulosta `"Hyväksytty"`.'
+      - 'Muuten tulosta `"Hylätty"`.'
+    check: test
+    setup: |
+      const pisteet = 42;
+    output: Hylätty
+    solution: |
+      if (pisteet >= 50) {
+        console.log("Hyväksytty");
+      } else {
+        console.log("Hylätty");
+      }
+  - id: js-bonus-ticket-price
+    prompt: 'Aseta muuttujan `hinta` arvo iän `ika` mukaan: `0` alle 7-vuotiaille, `5` 7–17-vuotiaille ja muuten `10`.'
+    steps:
+      - 'Luo `let`-muuttuja `hinta`.'
+      - 'Jos `ika` on pienempi kuin `7`, aseta `hinta`-muuttujan arvoksi `0`.'
+      - 'Muuten, jos `ika` on pienempi kuin `18`, aseta arvoksi `5`.'
+      - 'Muuten aseta arvoksi `10`.'
+    check: test
+    setup: |
+      const ika = 12;
+    examples:
+      - { code: 'hinta', result: '5' }
+    solution: |
+      let hinta;
+      if (ika < 7) {
+        hinta = 0;
+      } else if (ika < 18) {
+        hinta = 5;
+      } else {
+        hinta = 10;
+      }
+  - id: js-bonus-ternary-light
+    prompt: 'Luo vakio `toiminto` ternary-operaattorilla: `"aja"`, jos `valo` on `"vihreä"`, muuten `"seis"`.'
+    steps:
+      - 'Ehto on `valo === "vihreä"`.'
+      - 'Kun ehto on tosi, arvo on `"aja"`; muuten `"seis"`.'
+    check: test
+    setup: |
+      const valo = "punainen";
+    examples:
+      - { code: 'toiminto', result: '"seis"' }
+    solution: |
+      const toiminto = valo === "vihreä" ? "aja" : "seis";
+  - id: js-bonus-if-username
+    prompt: Tulosta `Liian lyhyt`, jos `kayttajanimi`-merkkijonossa on alle 3 merkkiä, `Liian pitkä`, jos siinä on yli 12 merkkiä, ja muuten `OK`.
+    steps:
+      - 'Jos `kayttajanimi.length` on pienempi kuin `3`, tulosta `"Liian lyhyt"`.'
+      - 'Muuten, jos `kayttajanimi.length` on suurempi kuin `12`, tulosta `"Liian pitkä"`.'
+      - 'Muuten tulosta `"OK"`.'
+    check: test
+    setup: |
+      const kayttajanimi = "grace_hopper_1906";
+    output: Liian pitkä
+    solution: |
+      if (kayttajanimi.length < 3) {
+        console.log("Liian lyhyt");
+      } else if (kayttajanimi.length > 12) {
+        console.log("Liian pitkä");
+      } else {
+        console.log("OK");
+      }

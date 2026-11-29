@@ -277,3 +277,76 @@ cards:
         const users = await Promise.all(ids.map((id) => getUser(id)));
         return users.map((u) => u.name);
       }
+bonus:
+  - id: js-bonus-async-greeting
+    prompt: Write an async function `getGreeting()` that returns the string `"hello"`.
+    check: test
+    examples:
+      - { code: 'await getGreeting()', result: '"hello"' }
+    tests:
+      - 'getGreeting() instanceof Promise'
+    solution: |
+      async function getGreeting() {
+        return "hello";
+      }
+  - id: js-bonus-await-number
+    prompt: Wait for the value of the promise returned by `getCount()` and store it in a constant `count`.
+    check: test
+    setup: |
+      const getCount = async () => 7;
+    examples:
+      - { code: 'count', result: '7' }
+    solution: |
+      const count = await getCount();
+  - id: js-bonus-async-double
+    prompt: Write an async function `doubleScore()` that waits for `getScore()` and returns the score doubled.
+    steps:
+      - 'Create a constant `score` with the value `await getScore()`.'
+      - 'Return `score * 2`.'
+    check: test
+    setup: |
+      const getScore = async () => 21;
+    examples:
+      - { code: 'await doubleScore()', result: '42' }
+    solution: |
+      async function doubleScore() {
+        const score = await getScore();
+        return score * 2;
+      }
+  - id: js-bonus-promise-all-sum
+    prompt: Write an async function `totalLikes()` that fetches `getLikes("a")` and `getLikes("b")` in parallel with `Promise.all` and returns their sum.
+    steps:
+      - 'Wait for both with `await Promise.all([getLikes("a"), getLikes("b")])`.'
+      - 'Unpack the results into `a` and `b` with destructuring.'
+      - 'Return `a + b`.'
+    check: test
+    setup: |
+      const getLikes = async (post) => (post === "a" ? 10 : 5);
+    examples:
+      - { code: 'await totalLikes()', result: '15' }
+    solution: |
+      async function totalLikes() {
+        const [a, b] = await Promise.all([getLikes("a"), getLikes("b")]);
+        return a + b;
+      }
+  - id: js-bonus-async-fallback
+    prompt: Write an async function `loadName()` that returns the `name` of the user from `await getUser()`, or `"guest"` if the promise rejects.
+    steps:
+      - 'In a `try` block, create a constant `user` with the value `await getUser()` and return `user.name`.'
+      - 'In the `catch` block, return `"guest"`.'
+    check: test
+    setup: |
+      const getUser = async () => {
+        throw new Error("offline");
+      };
+    examples:
+      - { code: 'await loadName()', result: '"guest"' }
+    solution: |
+      async function loadName() {
+        try {
+          const user = await getUser();
+          return user.name;
+        } catch {
+          return "guest";
+        }
+      }

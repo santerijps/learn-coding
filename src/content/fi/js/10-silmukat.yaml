@@ -337,3 +337,91 @@ cards:
         }
         return pisin;
       }
+bonus:
+  - id: js-bonus-for-count-to-three
+    prompt: Tulosta for-silmukalla luvut 0, 1 ja 2, kukin omalle rivilleen.
+    steps:
+      - 'Aloita for-silmukka lauseella `let i = 0`, jatka niin kauan kuin `i < 3`, ja kasvata `i`:tä yhdellä joka kierroksen jälkeen.'
+      - ['Tulosta silmukan sisällä `i`.']
+    check: test
+    output: |
+      0
+      1
+      2
+    solution: |
+      for (let i = 0; i < 3; i++) {
+        console.log(i);
+      }
+  - id: js-bonus-loop-product
+    prompt: Kerro silmukalla taulukon `luvut` kaikki alkiot keskenään muuttujaan `tulo`.
+    steps:
+      - 'Luo muuttuja `tulo`, jonka arvo on `1`.'
+      - 'Jokaiselle `luku`-alkiolle taulukossa `luvut`:'
+      - ['Kerro `tulo` luvulla `luku` (`tulo *= luku`).']
+    check: test
+    setup: |
+      const luvut = [2, 3, 4];
+    examples:
+      - { code: 'tulo', result: '24' }
+    solution: |
+      let tulo = 1;
+      for (const luku of luvut) {
+        tulo *= luku;
+      }
+  - id: js-bonus-loop-count-long
+    prompt: Laske silmukalla muuttujaan `pitkat`, monessako taulukon `sanat` sanassa on yli 4 kirjainta.
+    steps:
+      - 'Luo muuttuja `pitkat`, jonka arvo on `0`.'
+      - 'Jokaiselle `sana`-alkiolle taulukossa `sanat`:'
+      - ['Jos `sana.length` on suurempi kuin `4`, kasvata `pitkat`-muuttujaa yhdellä.']
+    check: test
+    setup: |
+      const sanat = ["tee", "kahvi", "maito", "mehu"];
+    examples:
+      - { code: 'pitkat', result: '2' }
+    solution: |
+      let pitkat = 0;
+      for (const sana of sanat) {
+        if (sana.length > 4) {
+          pitkat++;
+        }
+      }
+  - id: js-bonus-loop-skip-negatives
+    prompt: Tulosta taulukon `luvut` alkiot järjestyksessä, mutta ohita negatiiviset `continue`-lauseella.
+    steps:
+      - 'Jokaiselle `luku`-alkiolle taulukossa `luvut`:'
+      - ['Jos `luku` on pienempi kuin `0`, siirry seuraavaan `continue`-lauseella.', 'Tulosta `luku`.']
+    check: test
+    setup: |
+      const luvut = [3, -1, 5, -2, 8];
+    output: |
+      3
+      5
+      8
+    solution: |
+      for (const luku of luvut) {
+        if (luku < 0) {
+          continue;
+        }
+        console.log(luku);
+      }
+  - id: js-bonus-loop-reverse-string
+    prompt: Kirjoita funktio `takaperin(teksti)`, joka palauttaa tekstin takaperin silmukalla rakennettuna.
+    steps:
+      - 'Luo muuttuja `tulos`, jonka arvo on `""`.'
+      - 'Jokaiselle `merkki`-merkille merkkijonossa `teksti`:'
+      - ['Laita `merkki` tähänastisen tuloksen eteen: `tulos = merkki + tulos`.']
+      - 'Palauta `tulos`.'
+    check: test
+    examples:
+      - { code: 'takaperin("abc")', result: '"cba"' }
+      - { code: 'takaperin("saippuakauppias")', result: '"saippuakauppias"' }
+      - { code: 'takaperin("")', result: '""' }
+    solution: |
+      function takaperin(teksti) {
+        let tulos = "";
+        for (const merkki of teksti) {
+          tulos = merkki + tulos;
+        }
+        return tulos;
+      }

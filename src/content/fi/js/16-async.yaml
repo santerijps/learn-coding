@@ -277,3 +277,76 @@ cards:
         const kayttajat = await Promise.all(idt.map((id) => haeKayttaja(id)));
         return kayttajat.map((k) => k.nimi);
       }
+bonus:
+  - id: js-bonus-async-greeting
+    prompt: Kirjoita async-funktio `haeTervehdys()`, joka palauttaa merkkijonon `"moi"`.
+    check: test
+    examples:
+      - { code: 'await haeTervehdys()', result: '"moi"' }
+    tests:
+      - 'haeTervehdys() instanceof Promise'
+    solution: |
+      async function haeTervehdys() {
+        return "moi";
+      }
+  - id: js-bonus-await-number
+    prompt: Odota funktion `haeMaara()` palauttaman lupauksen arvo ja tallenna se vakioon `maara`.
+    check: test
+    setup: |
+      const haeMaara = async () => 7;
+    examples:
+      - { code: 'maara', result: '7' }
+    solution: |
+      const maara = await haeMaara();
+  - id: js-bonus-async-double
+    prompt: Kirjoita async-funktio `tuplaPisteet()`, joka odottaa funktion `haePisteet()` tuloksen ja palauttaa pisteet kaksinkertaisina.
+    steps:
+      - 'Luo vakio `pisteet`, jonka arvo on `await haePisteet()`.'
+      - 'Palauta `pisteet * 2`.'
+    check: test
+    setup: |
+      const haePisteet = async () => 21;
+    examples:
+      - { code: 'await tuplaPisteet()', result: '42' }
+    solution: |
+      async function tuplaPisteet() {
+        const pisteet = await haePisteet();
+        return pisteet * 2;
+      }
+  - id: js-bonus-promise-all-sum
+    prompt: Kirjoita async-funktio `tykkayksetYhteensa()`, joka hakee `haeTykkaykset("a")` ja `haeTykkaykset("b")` rinnakkain `Promise.all`-funktiolla ja palauttaa niiden summan.
+    steps:
+      - 'Odota molemmat: `await Promise.all([haeTykkaykset("a"), haeTykkaykset("b")])`.'
+      - 'Pura tulokset destrukturoinnilla muuttujiin `a` ja `b`.'
+      - 'Palauta `a + b`.'
+    check: test
+    setup: |
+      const haeTykkaykset = async (julkaisu) => (julkaisu === "a" ? 10 : 5);
+    examples:
+      - { code: 'await tykkayksetYhteensa()', result: '15' }
+    solution: |
+      async function tykkayksetYhteensa() {
+        const [a, b] = await Promise.all([haeTykkaykset("a"), haeTykkaykset("b")]);
+        return a + b;
+      }
+  - id: js-bonus-async-fallback
+    prompt: Kirjoita async-funktio `lataaNimi()`, joka palauttaa lausekkeen `await haeKayttaja()` antaman käyttäjän kentän `nimi`, tai `"vieras"`, jos lupaus hylätään.
+    steps:
+      - 'Luo `try`-lohkossa vakio `kayttaja`, jonka arvo on `await haeKayttaja()`, ja palauta `kayttaja.nimi`.'
+      - 'Palauta `catch`-lohkossa `"vieras"`.'
+    check: test
+    setup: |
+      const haeKayttaja = async () => {
+        throw new Error("ei yhteyttä");
+      };
+    examples:
+      - { code: 'await lataaNimi()', result: '"vieras"' }
+    solution: |
+      async function lataaNimi() {
+        try {
+          const kayttaja = await haeKayttaja();
+          return kayttaja.nimi;
+        } catch {
+          return "vieras";
+        }
+      }

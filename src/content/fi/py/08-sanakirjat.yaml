@@ -228,3 +228,55 @@ cards:
           for sana in lause.lower().split():
               maarat[sana] = maarat.get(sana, 0) + 1
           return maarat
+bonus:
+  - id: py-bonus-dict-book
+    prompt: Luo sanakirja `kirja`, jossa avaimen `"nimi"` arvo on `"Dyyni"` ja avaimen `"sivut"` arvo on `412`.
+    check: test
+    examples:
+      - { code: 'kirja', result: '{"nimi": "Dyyni", "sivut": 412}' }
+    solution: |
+      kirja = {"nimi": "Dyyni", "sivut": 412}
+  - id: py-bonus-dict-update
+    prompt: Muuta sanakirjan `kayttaja` avaimen `"ika"` arvoksi `37`.
+    check: test
+    setup: |
+      kayttaja = {"nimi": "Ada", "ika": 36}
+    examples:
+      - { code: 'kayttaja', result: '{"nimi": "Ada", "ika": 37}' }
+    solution: |
+      kayttaja["ika"] = 37
+  - id: py-bonus-dict-values
+    prompt: Luo lista `tulokset`, jossa ovat sanakirjan `pisteet` arvot.
+    check: test
+    setup: |
+      pisteet = {"ada": 10, "grace": 7}
+    examples:
+      - { code: 'tulokset', result: '[10, 7]' }
+    solution: |
+      tulokset = list(pisteet.values())
+  - id: py-bonus-set-add
+    prompt: Lisää arvo `"python"` joukkoon `tunnisteet`.
+    check: test
+    setup: |
+      tunnisteet = {"koodi", "web"}
+    examples:
+      - { code: 'tunnisteet', result: '{"koodi", "web", "python"}' }
+    solution: |
+      tunnisteet.add("python")
+  - id: py-bonus-dict-total-stock
+    prompt: Kirjoita funktio `varastossa(varasto)`, joka palauttaa sanakirjan `varasto` kaikkien arvojen summan. Käy läpi `.items()`-metodilla.
+    steps:
+      - 'Luo muuttuja `yhteensa`, jonka arvo on `0`.'
+      - 'Kirjoita silmukka `for tuote, maara in varasto.items():`.'
+      - ['Lisää `maara` muuttujaan `yhteensa`.']
+      - 'Palauta `yhteensa`.'
+    check: test
+    examples:
+      - { code: 'varastossa({"omenat": 3, "päärynät": 5})', result: '8' }
+      - { code: 'varastossa({})', result: '0' }
+    solution: |
+      def varastossa(varasto):
+          yhteensa = 0
+          for tuote, maara in varasto.items():
+              yhteensa += maara
+          return yhteensa

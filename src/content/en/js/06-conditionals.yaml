@@ -282,3 +282,82 @@ cards:
       } else {
         console.log(number * 2);
       }
+bonus:
+  - id: js-bonus-if-hot
+    prompt: Print `Hot` if `temperature` is above 25.
+    steps:
+      - 'If `temperature` is greater than `25`, print `"Hot"`.'
+    check: test
+    setup: |
+      const temperature = 30;
+    output: Hot
+    solution: |
+      if (temperature > 25) {
+        console.log("Hot");
+      }
+  - id: js-bonus-if-pass-fail
+    prompt: Print `Pass` if `score` is at least 50, and `Fail` otherwise.
+    steps:
+      - 'If `score` is at least `50`, print `"Pass"`.'
+      - 'Otherwise, print `"Fail"`.'
+    check: test
+    setup: |
+      const score = 42;
+    output: Fail
+    solution: |
+      if (score >= 50) {
+        console.log("Pass");
+      } else {
+        console.log("Fail");
+      }
+  - id: js-bonus-ticket-price
+    prompt: 'Set the variable `price` by `age`: `0` for children under 7, `5` for ages 7–17, and `10` otherwise.'
+    steps:
+      - 'Create a variable `price` with `let`.'
+      - 'If `age` is less than `7`, set `price` to `0`.'
+      - 'Else, if `age` is less than `18`, set `price` to `5`.'
+      - 'Otherwise, set `price` to `10`.'
+    check: test
+    setup: |
+      const age = 12;
+    examples:
+      - { code: 'price', result: '5' }
+    solution: |
+      let price;
+      if (age < 7) {
+        price = 0;
+      } else if (age < 18) {
+        price = 5;
+      } else {
+        price = 10;
+      }
+  - id: js-bonus-ternary-light
+    prompt: 'Create a constant `action` with the ternary operator: `"go"` if `light` is `"green"`, otherwise `"stop"`.'
+    steps:
+      - 'The condition is `light === "green"`.'
+      - 'When it is true, the value is `"go"`; otherwise `"stop"`.'
+    check: test
+    setup: |
+      const light = "red";
+    examples:
+      - { code: 'action', result: '"stop"' }
+    solution: |
+      const action = light === "green" ? "go" : "stop";
+  - id: js-bonus-if-username
+    prompt: Print `Too short` if `username` has fewer than 3 characters, `Too long` if it has more than 12, and `OK` otherwise.
+    steps:
+      - 'If `username.length` is less than `3`, print `"Too short"`.'
+      - 'Else, if `username.length` is greater than `12`, print `"Too long"`.'
+      - 'Otherwise, print `"OK"`.'
+    check: test
+    setup: |
+      const username = "grace_hopper_1906";
+    output: Too long
+    solution: |
+      if (username.length < 3) {
+        console.log("Too short");
+      } else if (username.length > 12) {
+        console.log("Too long");
+      } else {
+        console.log("OK");
+      }

@@ -26,7 +26,18 @@ type Phase = 'answer' | 'checking' | 'correct' | 'retype' | 'retyped'
  * One rapid-fire card: type the answer from memory. On a miss the model answer is shown and must be
  * typed out once before moving on, since writing it is what builds recall.
  */
-export function CardDrill({ card, isNew, onFinish }: { card: DeckCard; isNew: boolean; onFinish: (r: DrillResult) => void }) {
+export function CardDrill({
+  card,
+  isNew,
+  bonus = false,
+  onFinish,
+}: {
+  card: DeckCard
+  isNew: boolean
+  /** A bonus exercise: logged as such, and it isn't scheduled for review. */
+  bonus?: boolean
+  onFinish: (r: DrillResult) => void
+}) {
   const [phase, setPhase] = useState<Phase>('answer')
   const [answer, setAnswer] = useState('')
   const [retype, setRetype] = useState('')
@@ -51,7 +62,7 @@ export function CardDrill({ card, isNew, onFinish }: { card: DeckCard; isNew: bo
       usedHint,
       override,
       error: err,
-      mode: 'practice',
+      mode: bonus ? 'bonus' : 'practice',
       at: new Date().toISOString(),
     })
 
@@ -191,7 +202,7 @@ export function CardDrill({ card, isNew, onFinish }: { card: DeckCard; isNew: bo
 
       {phase === 'retyped' ? (
         <div className="feedback feedback-revealed" role="status">
-          <p className="feedback-title">{m.retypeDone}</p>
+          <p className="feedback-title">{bonus ? m.retypeDoneBonus : m.retypeDone}</p>
           <button className="btn btn-primary" onClick={() => finish()} autoFocus>
             {m.continue}
           </button>

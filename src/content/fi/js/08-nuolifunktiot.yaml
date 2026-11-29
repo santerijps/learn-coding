@@ -207,3 +207,69 @@ cards:
       function kuvaa(n, f) {
         return `${n} → ${f(n)}`;
       }
+bonus:
+  - id: js-bonus-arrow-half
+    prompt: Kirjoita nuolifunktio `puolita`, joka palauttaa luvun jaettuna kahdella.
+    check: test
+    examples:
+      - { code: 'puolita(10)', result: '5' }
+      - { code: 'puolita(3)', result: '1.5' }
+    tests:
+      - '!Object.hasOwn(puolita, "prototype")'
+    solution: |
+      const puolita = (x) => x / 2;
+  - id: js-bonus-arrow-is-positive
+    prompt: Kirjoita nuolifunktio `onPositiivinen(n)`, joka palauttaa `true`, jos luku on suurempi kuin nolla.
+    check: test
+    examples:
+      - { code: 'onPositiivinen(5)', result: 'true' }
+      - { code: 'onPositiivinen(0)', result: 'false' }
+    tests:
+      - '!Object.hasOwn(onPositiivinen, "prototype")'
+    solution: |
+      const onPositiivinen = (n) => n > 0;
+  - id: js-bonus-arrow-default-currency
+    prompt: Kirjoita nuolifunktio `muotoileHinta(summa, valuutta)`, joka palauttaa merkkijonon kuten `"5 €"`. Valuutan oletusarvo on `"€"`.
+    steps:
+      - 'Anna parametrille `valuutta` oletusarvo `"€"` parametrilistassa.'
+      - 'Palauta `` `${summa} ${valuutta}` ``.'
+    check: test
+    examples:
+      - { code: 'muotoileHinta(5)', result: '"5 €"' }
+      - { code: 'muotoileHinta(10, "$")', result: '"10 $"' }
+    solution: |
+      const muotoileHinta = (summa, valuutta = "€") => `${summa} ${valuutta}`;
+  - id: js-bonus-arrow-callback-twice-value
+    prompt: Kirjoita funktio `kahdesti(f, x)`, joka kutsuu funktiota `f` arvolla `x`, kutsuu sitten `f`:ää uudelleen sen tuloksella ja palauttaa lopputuloksen.
+    steps:
+      - 'Kutsu `f(x)` ja tallenna tulos vakioon `kerran`.'
+      - 'Palauta `f(kerran)`.'
+    check: test
+    examples:
+      - { code: 'kahdesti((n) => n + 3, 1)', result: '7' }
+      - { code: 'kahdesti((s) => s + "!", "moi")', result: '"moi!!"' }
+    solution: |
+      const kahdesti = (f, x) => {
+        const kerran = f(x);
+        return f(kerran);
+      };
+  - id: js-bonus-arrow-grade
+    prompt: 'Kirjoita aaltosulkeellinen nuolifunktio `tulos(pisteet)`, joka palauttaa `"läpi"`, jos `pisteet` on vähintään 50, ja muuten `"hylätty"`.'
+    steps:
+      - 'Kirjoita `const tulos = (pisteet) => { … };`'
+      - 'Aaltosulkeiden sisällä: jos `pisteet` on vähintään `50`, palauta `"läpi"`.'
+      - 'Muuten palauta `"hylätty"`.'
+    check: test
+    examples:
+      - { code: 'tulos(75)', result: '"läpi"' }
+      - { code: 'tulos(50)', result: '"läpi"' }
+      - { code: 'tulos(49)', result: '"hylätty"' }
+    tests:
+      - '!Object.hasOwn(tulos, "prototype")'
+    solution: |
+      const tulos = (pisteet) => {
+        if (pisteet >= 50) {
+          return "läpi";
+        }
+        return "hylätty";
+      };

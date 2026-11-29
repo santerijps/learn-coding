@@ -28,7 +28,7 @@ export type AttemptLog = {
   override: boolean
   error?: string
   /** Where the attempt happened. Missing on attempts logged before challenges existed. */
-  mode?: 'practice' | 'challenge'
+  mode?: 'practice' | 'challenge' | 'bonus'
   at: string
 }
 

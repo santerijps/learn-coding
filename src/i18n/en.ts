@@ -77,6 +77,7 @@ export const en: Messages = {
   retypePlaceholder: 'Type the model answer…',
   retypeWrong: 'Not yet. Compare with the model answer and try again.',
   retypeDone: 'Good! This card will come back soon.',
+  retypeDoneBonus: 'Good! Typing it out helps it stick.',
   modelAnswer: 'Model answer',
   sameAsModel: 'Same as the model answer.',
   modelAnswerAlt: 'Model answer (another way to write it)',
@@ -99,6 +100,12 @@ export const en: Messages = {
 
   // Lesson practice, stats and weak cards
   practiceLesson: 'Practice this lesson',
+  bonusExercises: 'Bonus exercises',
+  bonusButton: (n) => `Bonus exercises (${n})`,
+  bonusIntro: "More exercises like the ones in this lesson. They don't change your review schedule, so do them as often as you like.",
+  bonusNone: "This lesson doesn't have bonus exercises yet.",
+  bonusAgain: 'Do them again',
+  backToLesson: (title) => `Back to: ${title}`,
   practiceAllLessons: 'Round from all lessons',
   stats: 'Stats',
   statsPracticed: 'Cards practiced',

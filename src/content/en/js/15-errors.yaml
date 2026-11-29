@@ -307,3 +307,110 @@ cards:
           return null;
         }
       }
+bonus:
+  - id: js-bonus-throw-empty-name
+    prompt: 'Write a function `checkName(name)` that throws `new Error("Name is required")` if `name` is an empty string, and otherwise returns the name.'
+    steps:
+      - 'If `name` is equal to `""`, throw `new Error("Name is required")`.'
+      - 'Otherwise, return `name`.'
+    check: test
+    examples:
+      - { code: 'checkName("Ada")', result: '"Ada"' }
+      - { code: 'checkName("")', throws: 'Name is required' }
+    solution: |
+      function checkName(name) {
+        if (name === "") {
+          throw new Error("Name is required");
+        }
+        return name;
+      }
+  - id: js-bonus-catch-default-number
+    prompt: Write a function `toNumberOrZero(text)` that returns `readNumber(text)`, or `0` if `readNumber` throws.
+    steps:
+      - 'In a `try` block, return `readNumber(text)`.'
+      - 'In the `catch` block, return `0`.'
+    check: test
+    setup: |
+      function readNumber(text) {
+        const n = Number(text);
+        if (Number.isNaN(n)) {
+          throw new Error("Not a number");
+        }
+        return n;
+      }
+    examples:
+      - { code: 'toNumberOrZero("12")', result: '12' }
+      - { code: 'toNumberOrZero("dog")', result: '0' }
+    solution: |
+      function toNumberOrZero(text) {
+        try {
+          return readNumber(text);
+        } catch {
+          return 0;
+        }
+      }
+  - id: js-bonus-finally-count
+    prompt: Call `save()` inside try/catch. Print the error's message if it fails, and in a `finally` block add one to the variable `attempts`.
+    steps:
+      - 'In a `try` block, call `save()`.'
+      - 'In the `catch (error)` block, print `error.message`.'
+      - 'In the `finally` block, add one to `attempts`.'
+    check: test
+    setup: |
+      let attempts = 0;
+      function save() {
+        throw new Error("Disk full");
+      }
+    examples:
+      - { code: 'attempts', result: '1' }
+    output: Disk full
+    solution: |
+      try {
+        save();
+      } catch (error) {
+        console.log(error.message);
+      } finally {
+        attempts++;
+      }
+  - id: js-bonus-parse-name
+    prompt: Write a function `nameFromJson(json)` that parses the JSON string and returns its `name`. If parsing fails, return `"unknown"`.
+    steps:
+      - 'In a `try` block, parse `json` into a constant `data` and return `data.name`.'
+      - 'In the `catch` block, return `"unknown"`.'
+    check: test
+    examples:
+      - { code: 'nameFromJson(''{"name": "Ada"}'')', result: '"Ada"' }
+      - { code: 'nameFromJson("{ oops")', result: '"unknown"' }
+    solution: |
+      function nameFromJson(json) {
+        try {
+          const data = JSON.parse(json);
+          return data.name;
+        } catch {
+          return "unknown";
+        }
+      }
+  - id: js-bonus-error-count-valid
+    prompt: Write a function `countValid(texts)` that returns how many of the JSON strings in `texts` can be parsed. Count with a loop and try/catch.
+    steps:
+      - 'Create a variable `count` with the value `0`.'
+      - 'For each `text` of `texts`:'
+      - ['In a `try` block, call `JSON.parse(text)` and then add one to `count`.', 'In the `catch` block, do nothing.']
+      - 'Return `count`.'
+    check: test
+    examples:
+      - { code: 'countValid([''{"a": 1}'', "oops", "[1, 2]"])', result: '2' }
+      - { code: 'countValid([])', result: '0' }
+    solution: |
+      function countValid(texts) {
+        let count = 0;
+        for (const text of texts) {
+          try {
+            JSON.parse(text);
+            count++;
+          } catch {
+            // Not valid JSON: don't count it.
+          }
+        }
+        return count;
+      }

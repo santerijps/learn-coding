@@ -147,3 +147,49 @@ cards:
       console.log(1);
       console.log(2);
       console.log(3);
+bonus:
+  - id: js-bonus-log-goodbye
+    prompt: Tulosta konsoliin teksti `Näkemiin`.
+    check: test
+    output: Näkemiin
+    solution: |
+      console.log("Näkemiin");
+  - id: js-bonus-log-product
+    prompt: Tulosta laskutoimituksen `8 * 4` tulos.
+    check: test
+    output: '32'
+    tests:
+      - '__raw[0][0] === 32'
+    solution: |
+      console.log(8 * 4);
+  - id: js-bonus-log-three-words
+    prompt: Tulosta kolme riviä, `Paikoillenne`, `Valmiit` ja `Nyt`, tässä järjestyksessä.
+    check: test
+    output: |
+      Paikoillenne
+      Valmiit
+      Nyt
+    solution: |
+      console.log("Paikoillenne");
+      console.log("Valmiit");
+      console.log("Nyt");
+  - id: js-bonus-log-two-args
+    prompt: Tulosta yhdellä `console.log`-kutsulla teksti `Vuosi` ja luku `2026` kahtena erillisenä argumenttina.
+    check: test
+    output: Vuosi 2026
+    tests:
+      - '__raw.length === 1 && __raw[0][0] === "Vuosi" && __raw[0][1] === 2026'
+    solution: |
+      console.log("Vuosi", 2026);
+  - id: js-bonus-log-difference
+    prompt: Tulosta laskutoimituksen `100 - 58` tulos ja seuraavalle riville teksti `Valmis`.
+    steps:
+      - 'Tulosta `100 - 58`.'
+      - 'Tulosta `"Valmis"`.'
+    check: test
+    output: |
+      42
+      Valmis
+    solution: |
+      console.log(100 - 58);
+      console.log("Valmis");

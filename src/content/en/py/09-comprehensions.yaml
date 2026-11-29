@@ -203,3 +203,55 @@ cards:
     solution: |
       ordered = sorted(players, key=lambda p: p["score"], reverse=True)
       ranking = [p["name"] for p in ordered]
+bonus:
+  - id: py-bonus-comprehension-plus-one
+    prompt: Use a list comprehension to create a list `next_ages` where one is added to every element of `ages`.
+    check: test
+    setup: |
+      ages = [10, 20, 30]
+    examples:
+      - { code: 'next_ages', result: '[11, 21, 31]' }
+    solution: |
+      next_ages = [age + 1 for age in ages]
+  - id: py-bonus-comprehension-long-words
+    prompt: Use a list comprehension to create a list `long_words` with only the words of `words` that have more than 3 letters.
+    check: test
+    setup: |
+      words = ["a", "tree", "is", "green"]
+    examples:
+      - { code: 'long_words', result: '["tree", "green"]' }
+    solution: |
+      long_words = [word for word in words if len(word) > 3]
+  - id: py-bonus-dict-comprehension-squares
+    prompt: Use a dictionary comprehension to create a dictionary `squares` that maps each number in `numbers` to its square.
+    check: test
+    setup: |
+      numbers = [1, 2, 3]
+    examples:
+      - { code: 'squares', result: '{1: 1, 2: 4, 3: 9}' }
+    solution: |
+      squares = {n: n * n for n in numbers}
+  - id: py-bonus-sorted-by-price
+    prompt: Sort the list `products` by price (`"price"`) from cheapest to most expensive into a new list `ordered`.
+    steps:
+      - 'Call `sorted(products, key=…)`.'
+      - 'The key is a lambda that gives each product''s price: `lambda p: p["price"]`.'
+    check: test
+    setup: |
+      products = [{"name": "cake", "price": 6}, {"name": "tea", "price": 3}]
+    examples:
+      - { code: 'ordered', result: '[{"name": "tea", "price": 3}, {"name": "cake", "price": 6}]' }
+    solution: |
+      ordered = sorted(products, key=lambda p: p["price"])
+  - id: py-bonus-comprehension-passed-names
+    prompt: Write a function `passed(results)` that returns the names of the students whose score is at least 50, sorted alphabetically. `results` is a dictionary from name to score.
+    steps:
+      - 'Make a list comprehension over `results.items()` that keeps `name` when `score >= 50`.'
+      - 'Return the list sorted with `sorted`.'
+    check: test
+    examples:
+      - { code: 'passed({"Tim": 40, "Grace": 80, "Ada": 95})', result: '["Ada", "Grace"]' }
+      - { code: 'passed({})', result: '[]' }
+    solution: |
+      def passed(results):
+          return sorted([name for name, score in results.items() if score >= 50])

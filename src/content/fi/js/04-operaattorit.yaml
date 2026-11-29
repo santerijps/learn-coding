@@ -201,3 +201,56 @@ cards:
       - { code: 'saaAanestaa', result: 'true' }
     solution: |
       const saaAanestaa = Number(ikaTeksti) >= 18 && onKansalainen;
+bonus:
+  - id: js-bonus-modulo-ten
+    prompt: Tallenna jakojäännös, kun `luku` jaetaan kymmenellä, vakioon `viimeinenNumero`.
+    check: test
+    setup: |
+      const luku = 347;
+    examples:
+      - { code: 'viimeinenNumero', result: '7' }
+    solution: |
+      const viimeinenNumero = luku % 10;
+  - id: js-bonus-is-odd
+    prompt: Luo vakio `onPariton`, joka on `true`, jos `luku` on pariton.
+    check: test
+    setup: |
+      const luku = 9;
+    examples:
+      - { code: 'onPariton', result: 'true' }
+    solution: |
+      const onPariton = luku % 2 !== 0;
+  - id: js-bonus-minus-assign
+    prompt: Vähennä muuttujan `energia` arvoa kahdellakymmenellä käyttäen operaattoria `-=`.
+    check: test
+    setup: |
+      let energia = 100;
+    examples:
+      - { code: 'energia', result: '80' }
+    solution: |
+      energia -= 20;
+  - id: js-bonus-can-drive
+    prompt: Luo vakio `saaAjaa`, joka on tosi, kun `ika` on vähintään 18 **ja** `onKortti` on tosi.
+    check: test
+    setup: |
+      const ika = 17;
+      const onKortti = true;
+    examples:
+      - { code: 'saaAjaa', result: 'false' }
+    solution: |
+      const saaAjaa = ika >= 18 && onKortti;
+  - id: js-bonus-ops-split-bill
+    prompt: '`lasku` on ravintolalasku ja `henkilot` ruokailijoiden määrä. Luo vakio `tipinKanssa`, joka on lasku plus 20 %:n tippi, ja vakio `henkea`, joka on `tipinKanssa` jaettuna ruokailijoiden kesken.'
+    steps:
+      - 'Luo vakio `tipinKanssa`, jonka arvo on `lasku * 1.2`.'
+      - 'Luo vakio `henkea`, jonka arvo on `tipinKanssa / henkilot`.'
+    check: test
+    setup: |
+      const lasku = 50;
+      const henkilot = 4;
+    examples:
+      - { code: 'tipinKanssa', result: '60' }
+      - { code: 'henkea', result: '15' }
+    solution: |
+      const tipinKanssa = lasku * 1.2;
+      const henkea = tipinKanssa / henkilot;

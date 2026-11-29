@@ -1,4 +1,4 @@
-import { lessonSchema, type DeckCard, type Track, type TrackId, type AnswerLanguage } from './schema'
+import { lessonSchema, type Card, type DeckCard, type Track, type TrackId, type AnswerLanguage } from './schema'
 
 export type TrackSource = {
   id: TrackId
@@ -12,8 +12,12 @@ export type TrackSource = {
 export type Course = {
   tracks: Track[]
   trackById: Map<TrackId, Track>
+  /** The spaced-repetition deck: every lesson's `cards`. */
   deck: DeckCard[]
   cardById: Map<string, DeckCard>
+  /** Every lesson's bonus exercises, outside the deck. */
+  bonusDeck: DeckCard[]
+  bonusById: Map<string, DeckCard>
 }
 
 /** Validates raw lesson data into a course. Throws with the lesson and field path on any problem. */
@@ -34,21 +38,26 @@ export function buildCourse(sources: TrackSource[]): Course {
       }
       const lesson = result.data
       claim(lesson.id, src.id)
-      for (const card of lesson.cards) claim(card.id, lesson.id)
+      for (const card of [...lesson.cards, ...lesson.bonus]) claim(card.id, lesson.id)
       return lesson
     }),
   }))
 
-  const deck: DeckCard[] = tracks.flatMap((t) =>
-    t.lessons.flatMap((l) =>
-      l.cards.map((c) => ({ ...c, lessonId: l.id, lessonTitle: l.title, track: t.id, language: ('language' in c && c.language) || t.language })),
-    ),
-  )
+  const toDeck = (pick: (l: Track['lessons'][number]) => Card[]): DeckCard[] =>
+    tracks.flatMap((t) =>
+      t.lessons.flatMap((l) =>
+        pick(l).map((c) => ({ ...c, lessonId: l.id, lessonTitle: l.title, track: t.id, language: ('language' in c && c.language) || t.language })),
+      ),
+    )
+  const deck = toDeck((l) => l.cards)
+  const bonusDeck = toDeck((l) => l.bonus)
 
   return {
     tracks,
     trackById: new Map(tracks.map((t) => [t.id, t])),
     deck,
     cardById: new Map(deck.map((c) => [c.id, c])),
+    bonusDeck,
+    bonusById: new Map(bonusDeck.map((c) => [c.id, c])),
   }
 }

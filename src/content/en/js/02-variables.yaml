@@ -203,3 +203,58 @@ cards:
       console.log(count);
       count = count * 2;
       console.log(count);
+bonus:
+  - id: js-bonus-const-city
+    prompt: Create a constant `city` whose value is the string `"Helsinki"`.
+    check: test
+    examples:
+      - { code: 'city', result: '"Helsinki"' }
+    tests:
+      - '__isConst(() => { city = "x"; })'
+    solution: |
+      const city = "Helsinki";
+  - id: js-bonus-let-steps
+    prompt: Create a variable `steps` with the value `100`, then increase it by `50`.
+    steps:
+      - 'Create a variable `steps` with `let` and give it the value `100`.'
+      - 'Set `steps` to `steps + 50`.'
+    check: test
+    examples:
+      - { code: 'steps', result: '150' }
+    solution: |
+      let steps = 100;
+      steps = steps + 50;
+  - id: js-bonus-const-perimeter
+    prompt: Create constants `width` (5) and `height` (2), and a constant `perimeter` that is `2 * (width + height)`.
+    check: test
+    examples:
+      - { code: 'perimeter', result: '14' }
+    solution: |
+      const width = 5;
+      const height = 2;
+      const perimeter = 2 * (width + height);
+  - id: js-bonus-let-temperature
+    prompt: Create a variable `temperature` with the value `20`, lower it by `5`, and print it.
+    steps:
+      - 'Create a variable `temperature` with `let` and give it the value `20`.'
+      - 'Set `temperature` to `temperature - 5`.'
+      - 'Print `temperature`.'
+    check: test
+    examples:
+      - { code: 'temperature', result: '15' }
+    output: '15'
+    solution: |
+      let temperature = 20;
+      temperature = temperature - 5;
+      console.log(temperature);
+  - id: js-bonus-const-half
+    prompt: Create a constant `half` whose value is the variable `total` divided by two, and print it.
+    check: test
+    setup: |
+      const total = 30;
+    examples:
+      - { code: 'half', result: '15' }
+    output: '15'
+    solution: |
+      const half = total / 2;
+      console.log(half);

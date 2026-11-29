@@ -238,3 +238,58 @@ cards:
       function addItem(cart, item) {
         return [...cart, { quantity: 1, ...item }];
       }
+bonus:
+  - id: js-bonus-destructure-product
+    prompt: Unpack the constants `title` and `price` from the object `product` with destructuring.
+    check: test
+    setup: |
+      const product = { title: "Lamp", price: 25, stock: 3 };
+    examples:
+      - { code: 'title', result: '"Lamp"' }
+      - { code: 'price', result: '25' }
+    solution: |
+      const { title, price } = product;
+  - id: js-bonus-destructure-first-rest
+    prompt: Unpack the first element of `queue` into a constant `first` and the rest into an array `rest`.
+    check: test
+    setup: |
+      const queue = ["Ada", "Linus", "Grace"];
+    examples:
+      - { code: 'first', result: '"Ada"' }
+      - { code: 'rest', result: '["Linus", "Grace"]' }
+    solution: |
+      const [first, ...rest] = queue;
+  - id: js-bonus-spread-add-front
+    prompt: Create an array `withZero` that has `0` first and then all the elements of `numbers`, using spread.
+    check: test
+    setup: |
+      const numbers = [1, 2, 3];
+    examples:
+      - { code: 'withZero', result: '[0, 1, 2, 3]' }
+    solution: |
+      const withZero = [0, ...numbers];
+  - id: js-bonus-spread-merge-settings
+    prompt: Create an object `settings` that combines `defaults` and `overrides`, so that values in `overrides` win.
+    steps:
+      - 'Spread `defaults` first, then `overrides`: `{ ...defaults, ...overrides }`.'
+    check: test
+    setup: |
+      const defaults = { theme: "light", language: "en" };
+      const overrides = { theme: "dark" };
+    examples:
+      - { code: 'settings', result: '{ theme: "dark", language: "en" }' }
+    solution: |
+      const settings = { ...defaults, ...overrides };
+  - id: js-bonus-rest-max
+    prompt: Write a function `largest(...numbers)` that returns the largest of its arguments, using `Math.max` with spread.
+    steps:
+      - 'The rest parameter `...numbers` collects the arguments into an array.'
+      - 'Return `Math.max(...numbers)`.'
+    check: test
+    examples:
+      - { code: 'largest(3, 9, 4)', result: '9' }
+      - { code: 'largest(-1, -5)', result: '-1' }
+    solution: |
+      function largest(...numbers) {
+        return Math.max(...numbers);
+      }

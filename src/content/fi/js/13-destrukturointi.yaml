@@ -238,3 +238,58 @@ cards:
       function lisaaTuote(kori, tuote) {
         return [...kori, { maara: 1, ...tuote }];
       }
+bonus:
+  - id: js-bonus-destructure-product
+    prompt: Pura oliosta `tuote` vakiot `nimi` ja `hinta` destrukturoinnilla.
+    check: test
+    setup: |
+      const tuote = { nimi: "Lamppu", hinta: 25, varasto: 3 };
+    examples:
+      - { code: 'nimi', result: '"Lamppu"' }
+      - { code: 'hinta', result: '25' }
+    solution: |
+      const { nimi, hinta } = tuote;
+  - id: js-bonus-destructure-first-rest
+    prompt: Pura taulukon `jono` ensimmäinen alkio vakioon `eka` ja loput taulukkoon `loput`.
+    check: test
+    setup: |
+      const jono = ["Ada", "Linus", "Grace"];
+    examples:
+      - { code: 'eka', result: '"Ada"' }
+      - { code: 'loput', result: '["Linus", "Grace"]' }
+    solution: |
+      const [eka, ...loput] = jono;
+  - id: js-bonus-spread-add-front
+    prompt: Luo spreadilla taulukko `nollaAlkuun`, jossa on ensin `0` ja sitten kaikki taulukon `luvut` alkiot.
+    check: test
+    setup: |
+      const luvut = [1, 2, 3];
+    examples:
+      - { code: 'nollaAlkuun', result: '[0, 1, 2, 3]' }
+    solution: |
+      const nollaAlkuun = [0, ...luvut];
+  - id: js-bonus-spread-merge-settings
+    prompt: Luo olio `asetukset`, joka yhdistää oliot `oletukset` ja `muutokset` niin, että `muutokset`-olion arvot voittavat.
+    steps:
+      - 'Levitä ensin `oletukset` ja sitten `muutokset`: `{ ...oletukset, ...muutokset }`.'
+    check: test
+    setup: |
+      const oletukset = { teema: "vaalea", kieli: "fi" };
+      const muutokset = { teema: "tumma" };
+    examples:
+      - { code: 'asetukset', result: '{ teema: "tumma", kieli: "fi" }' }
+    solution: |
+      const asetukset = { ...oletukset, ...muutokset };
+  - id: js-bonus-rest-max
+    prompt: Kirjoita funktio `suurin(...luvut)`, joka palauttaa suurimman argumenteistaan käyttäen `Math.max`-funktiota spreadin kanssa.
+    steps:
+      - 'Rest-parametri `...luvut` kerää argumentit taulukkoon.'
+      - 'Palauta `Math.max(...luvut)`.'
+    check: test
+    examples:
+      - { code: 'suurin(3, 9, 4)', result: '9' }
+      - { code: 'suurin(-1, -5)', result: '-1' }
+    solution: |
+      function suurin(...luvut) {
+        return Math.max(...luvut);
+      }

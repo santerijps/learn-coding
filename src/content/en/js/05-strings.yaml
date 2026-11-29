@@ -192,3 +192,57 @@ cards:
     solution: |
       const clean = input.trim();
       const isLong = clean.length > 10;
+bonus:
+  - id: js-bonus-template-welcome
+    prompt: Create a constant `welcome` like `"Welcome, Grace!"`. Build it with a template literal from the variable `name`.
+    check: test
+    setup: |
+      const name = "Grace";
+    examples:
+      - { code: 'welcome', result: '"Welcome, Grace!"' }
+    solution: |
+      const welcome = `Welcome, ${name}!`;
+  - id: js-bonus-last-char
+    prompt: Store the last character of the string `sentence` in a constant `lastChar`. Use `at`.
+    check: test
+    setup: |
+      const sentence = "Is this a question?";
+    examples:
+      - { code: 'lastChar', result: '"?"' }
+    solution: |
+      const lastChar = sentence.at(-1);
+  - id: js-bonus-slice-year
+    prompt: Store the year (the first four characters) of the date string `date` in a constant `year`.
+    check: test
+    setup: |
+      const date = "2026-11-29";
+    examples:
+      - { code: 'year', result: '"2026"' }
+    solution: |
+      const year = date.slice(0, 4);
+  - id: js-bonus-str-username
+    prompt: 'Create a constant `username` from `input`: remove the spaces from the start and end, and convert it to lower case.'
+    steps:
+      - 'Remove the spaces with `input.trim()`.'
+      - 'Convert the result to lower case with `.toLowerCase()`.'
+      - 'Store it in a constant `username`.'
+    check: test
+    setup: |
+      const input = "  AdaL  ";
+    examples:
+      - { code: 'username', result: '"adal"' }
+    solution: |
+      const username = input.trim().toLowerCase();
+  - id: js-bonus-str-slug
+    prompt: 'Create a constant `slug` from `title` for a web address: remove the spaces from the start and end, convert it to lower case and replace the remaining spaces with `-`.'
+    steps:
+      - 'Remove the spaces from the start and end with `title.trim()`.'
+      - 'Convert the result to lower case with `.toLowerCase()`.'
+      - 'Replace every `" "` with `"-"` using `.replaceAll(" ", "-")`.'
+    check: test
+    setup: |
+      const title = "  Learn To Code  ";
+    examples:
+      - { code: 'slug', result: '"learn-to-code"' }
+    solution: |
+      const slug = title.trim().toLowerCase().replaceAll(" ", "-");

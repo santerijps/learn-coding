@@ -224,3 +224,67 @@ cards:
               if char in "aeiou":
                   count += 1
           return count
+bonus:
+  - id: py-bonus-def-triple
+    prompt: Write a function `triple(x)` that returns the number multiplied by three.
+    check: test
+    examples:
+      - { code: 'triple(4)', result: '12' }
+      - { code: 'triple(-1)', result: '-3' }
+    solution: |
+      def triple(x):
+          return x * 3
+  - id: py-bonus-def-area
+    prompt: Write a function `area(width, height)` that returns the area of a rectangle.
+    check: test
+    examples:
+      - { code: 'area(3, 4)', result: '12' }
+      - { code: 'area(5, 1)', result: '5' }
+    solution: |
+      def area(width, height):
+          return width * height
+  - id: py-bonus-def-default-greeting
+    prompt: 'Write a function `greet(name, greeting="Hi")` that returns a string like `"Hi Ada!"` using both parameters.'
+    check: test
+    examples:
+      - { code: 'greet("Ada")', result: '"Hi Ada!"' }
+      - { code: 'greet("Ada", greeting="Hello")', result: '"Hello Ada!"' }
+    solution: |
+      def greet(name, greeting="Hi"):
+          return f"{greeting} {name}!"
+  - id: py-bonus-def-greeting-by-hour
+    prompt: 'Write a function `greeting(hour)` that returns `"Good morning"` before 12, `"Good afternoon"` before 18, and `"Good evening"` otherwise.'
+    steps:
+      - 'If `hour` is less than `12`, return `"Good morning"`.'
+      - 'If `hour` is less than `18`, return `"Good afternoon"`.'
+      - 'Otherwise, return `"Good evening"`.'
+    check: test
+    examples:
+      - { code: 'greeting(9)', result: '"Good morning"' }
+      - { code: 'greeting(15)', result: '"Good afternoon"' }
+      - { code: 'greeting(21)', result: '"Good evening"' }
+    solution: |
+      def greeting(hour):
+          if hour < 12:
+              return "Good morning"
+          if hour < 18:
+              return "Good afternoon"
+          return "Good evening"
+  - id: py-bonus-def-count-char
+    prompt: Write a function `count_char(text, char)` that counts with a loop how many times `char` appears in `text`.
+    steps:
+      - 'Create a variable `count` with the value `0`.'
+      - 'For each `c` in `text`:'
+      - ['If `c` is equal to `char`, add one to `count`.']
+      - 'Return `count`.'
+    check: test
+    examples:
+      - { code: 'count_char("banana", "a")', result: '3' }
+      - { code: 'count_char("hello", "z")', result: '0' }
+    solution: |
+      def count_char(text, char):
+          count = 0
+          for c in text:
+              if c == char:
+                  count += 1
+          return count

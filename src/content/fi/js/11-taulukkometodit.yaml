@@ -225,3 +225,57 @@ cards:
     solution: |
       const hyvaksytyt = pisteet.filter((p) => p >= 50).length;
       const yhteenveto = `${hyvaksytyt}/${pisteet.length} hyväksytty`;
+bonus:
+  - id: js-bonus-map-plus-one
+    prompt: Luo taulukko `ensiVuonna`, jossa jokaiseen taulukon `iat` alkioon on lisätty yksi. Käytä `map`-metodia.
+    check: test
+    setup: |
+      const iat = [10, 20, 30];
+    examples:
+      - { code: 'ensiVuonna', result: '[11, 21, 31]' }
+    solution: |
+      const ensiVuonna = iat.map((ika) => ika + 1);
+  - id: js-bonus-filter-long-words
+    prompt: Luo taulukko `pitkat`, jossa ovat vain ne taulukon `sanat` sanat, joissa on yli 3 kirjainta. Käytä `filter`-metodia.
+    check: test
+    setup: |
+      const sanat = ["ja", "puu", "on", "vihreä"];
+    examples:
+      - { code: 'pitkat', result: '["vihreä"]' }
+    solution: |
+      const pitkat = sanat.filter((sana) => sana.length > 3);
+  - id: js-bonus-find-word
+    prompt: Etsi taulukosta `nimet` ensimmäinen nimi, joka alkaa kirjaimella `"G"`, ja tallenna se vakioon `loytyi`. Käytä `find`-metodia.
+    check: test
+    setup: |
+      const nimet = ["Ada", "Grace", "Linus", "Guido"];
+    examples:
+      - { code: 'loytyi', result: '"Grace"' }
+    solution: |
+      const loytyi = nimet.find((nimi) => nimi.startsWith("G"));
+  - id: js-bonus-reduce-max
+    prompt: Etsi taulukon `luvut` suurin luku `reduce`-metodilla ja tallenna se vakioon `suurin`. Älä käytä `Math.max`-funktiota.
+    steps:
+      - 'Kutsu `luvut.reduce((max, x) => …, luvut[0])`.'
+      - 'Palauta takaisinkutsussa `x`, jos se on suurempi kuin `max`, ja muuten `max` (`x > max ? x : max`).'
+    check: test
+    setup: |
+      const luvut = [3, 17, 8, 12];
+    examples:
+      - { code: 'suurin', result: '17' }
+    solution: |
+      const suurin = luvut.reduce((max, x) => (x > max ? x : max), luvut[0]);
+  - id: js-bonus-methods-total-expensive
+    prompt: Kirjoita funktio `kalliidenSumma(hinnat)`, joka palauttaa vähintään 10 maksavien hintojen summan. Ketjuta `filter` ja `reduce`.
+    steps:
+      - 'Pidä `filter`-metodilla vain hinnat, jotka ovat vähintään `10`.'
+      - 'Laske ne yhteen `reduce`-metodilla nollasta alkaen.'
+      - 'Palauta summa.'
+    check: test
+    examples:
+      - { code: 'kalliidenSumma([5, 12, 30, 9])', result: '42' }
+      - { code: 'kalliidenSumma([1, 2])', result: '0' }
+    solution: |
+      function kalliidenSumma(hinnat) {
+        return hinnat.filter((h) => h >= 10).reduce((summa, h) => summa + h, 0);
+      }

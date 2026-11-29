@@ -300,3 +300,80 @@ cards:
       for word in sentence.split():
           if len(word) > len(longest):
               longest = word
+bonus:
+  - id: py-bonus-for-range-zero
+    prompt: Print the numbers 0, 1 and 2 with a for loop and `range`, each on its own line.
+    steps:
+      - 'Loop with `for i in range(3):`.'
+      - ['Inside the loop, print `i`.']
+    check: test
+    output: |
+      0
+      1
+      2
+    solution: |
+      for i in range(3):
+          print(i)
+  - id: py-bonus-loop-product
+    prompt: Multiply all the numbers in `numbers` together with a loop, into a variable `product`.
+    steps:
+      - 'Create a variable `product` with the value `1`.'
+      - 'For each `number` in `numbers`:'
+      - ['Multiply `product` by `number` (`product *= number` or `product = product * number`).']
+    check: test
+    setup: |
+      numbers = [2, 3, 4]
+    examples:
+      - { code: 'product', result: '24' }
+    solution: |
+      product = 1
+      for number in numbers:
+          product = product * number
+  - id: py-bonus-loop-count-long
+    prompt: Count with a loop how many words in `words` have more than 4 letters, in a variable `long_words`.
+    steps:
+      - 'Create a variable `long_words` with the value `0`.'
+      - 'For each `word` in `words`:'
+      - ['If `len(word)` is greater than `4`, add one to `long_words`.']
+    check: test
+    setup: |
+      words = ["tea", "coffee", "milk", "juice"]
+    examples:
+      - { code: 'long_words', result: '2' }
+    solution: |
+      long_words = 0
+      for word in words:
+          if len(word) > 4:
+              long_words += 1
+  - id: py-bonus-skip-negatives
+    prompt: Print the elements of `numbers` in order, but skip the negative ones with `continue`.
+    steps:
+      - 'For each `number` in `numbers`:'
+      - ['If `number` is less than `0`, skip to the next one with `continue`.', 'Print `number`.']
+    check: test
+    setup: |
+      numbers = [3, -1, 5, -2, 8]
+    output: |
+      3
+      5
+      8
+    solution: |
+      for number in numbers:
+          if number < 0:
+              continue
+          print(number)
+  - id: py-bonus-loop-reverse
+    prompt: Build the string `word` backwards with a loop into a variable `backwards`.
+    steps:
+      - 'Create a variable `backwards` with the value `""`.'
+      - 'For each `char` in `word`:'
+      - ['Put `char` in front of what you have so far: `backwards = char + backwards`.']
+    check: test
+    setup: |
+      word = "stressed"
+    examples:
+      - { code: 'backwards', result: '"desserts"' }
+    solution: |
+      backwards = ""
+      for char in word:
+          backwards = char + backwards

@@ -206,3 +206,38 @@ cards:
     accepted:
       - winget install --id OpenJS.NodeJS.LTS
       - winget install -e --id OpenJS.NodeJS.LTS
+bonus:
+  - id: js-bonus-tools-run-app
+    prompt: Aja tiedosto `app.js` Node.js:llä.
+    check: match
+    language: shell
+    solution: node app.js
+  - id: js-bonus-tools-npm-version
+    prompt: Tarkista, mikä npm:n versio on asennettu.
+    check: match
+    language: shell
+    solution: npm --version
+    accepted:
+      - npm -v
+  - id: js-bonus-tools-install-express
+    prompt: Asenna npm:llä paketti `express`.
+    check: match
+    language: shell
+    solution: npm install express
+    accepted:
+      - npm i express
+  - id: js-bonus-tools-run-test
+    prompt: Aja npm:llä `package.json`-tiedoston skripti `test`.
+    check: match
+    language: shell
+    solution: npm run test
+    accepted:
+      - npm test
+  - id: js-bonus-tools-install-dev-eslint
+    prompt: Asenna npm:llä paketti `eslint` kehitysriippuvuudeksi.
+    check: match
+    language: shell
+    solution: npm install -D eslint
+    accepted:
+      - npm install --save-dev eslint
+      - npm i -D eslint

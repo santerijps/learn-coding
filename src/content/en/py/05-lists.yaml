@@ -198,3 +198,54 @@ cards:
     solution: |
       words = sentence.split()
       summary = f"first: {words[0]}, last: {words[-1]}"
+bonus:
+  - id: py-bonus-list-numbers
+    prompt: Create a list `primes` containing the numbers `2`, `3`, `5` and `7` in that order.
+    check: test
+    examples:
+      - { code: 'primes', result: '[2, 3, 5, 7]' }
+    solution: |
+      primes = [2, 3, 5, 7]
+  - id: py-bonus-list-replace
+    prompt: Change the second element of the list `fruits` to `"pear"`.
+    check: test
+    setup: |
+      fruits = ["apple", "banana", "kiwi"]
+    examples:
+      - { code: 'fruits', result: '["apple", "pear", "kiwi"]' }
+    solution: |
+      fruits[1] = "pear"
+  - id: py-bonus-list-insert
+    prompt: Insert the string `"first"` at the beginning of the list `queue`.
+    check: test
+    setup: |
+      queue = ["second", "third"]
+    examples:
+      - { code: 'queue', result: '["first", "second", "third"]' }
+    solution: |
+      queue.insert(0, "first")
+  - id: py-bonus-list-min-max
+    prompt: Store the smallest number of `scores` in a variable `lowest` and the largest in a variable `highest`.
+    check: test
+    setup: |
+      scores = [7, 2, 9, 4]
+    examples:
+      - { code: 'lowest', result: '2' }
+      - { code: 'highest', result: '9' }
+    solution: |
+      lowest = min(scores)
+      highest = max(scores)
+  - id: py-bonus-list-range-spread
+    prompt: Create a variable `spread` that is the difference between the largest and the smallest number in `temperatures`, and a variable `count` with the number of temperatures.
+    steps:
+      - 'Create a variable `spread` with the value `max(temperatures) - min(temperatures)`.'
+      - 'Create a variable `count` with the value `len(temperatures)`.'
+    check: test
+    setup: |
+      temperatures = [12, 18, 9, 15]
+    examples:
+      - { code: 'spread', result: '9' }
+      - { code: 'count', result: '4' }
+    solution: |
+      spread = max(temperatures) - min(temperatures)
+      count = len(temperatures)

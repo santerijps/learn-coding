@@ -203,3 +203,58 @@ cards:
       console.log(laskuri);
       laskuri = laskuri * 2;
       console.log(laskuri);
+bonus:
+  - id: js-bonus-const-city
+    prompt: Luo vakio `kaupunki`, jonka arvo on merkkijono `"Helsinki"`.
+    check: test
+    examples:
+      - { code: 'kaupunki', result: '"Helsinki"' }
+    tests:
+      - '__isConst(() => { kaupunki = "x"; })'
+    solution: |
+      const kaupunki = "Helsinki";
+  - id: js-bonus-let-steps
+    prompt: Luo muuttuja `askeleet` arvolla `100` ja kasvata sitä sitten `50`:llä.
+    steps:
+      - 'Luo `let`-muuttuja `askeleet` ja anna sille arvo `100`.'
+      - 'Aseta `askeleet`-muuttujan arvoksi `askeleet + 50`.'
+    check: test
+    examples:
+      - { code: 'askeleet', result: '150' }
+    solution: |
+      let askeleet = 100;
+      askeleet = askeleet + 50;
+  - id: js-bonus-const-perimeter
+    prompt: Luo vakiot `leveys` (5) ja `korkeus` (2) sekä vakio `piiri`, joka on `2 * (leveys + korkeus)`.
+    check: test
+    examples:
+      - { code: 'piiri', result: '14' }
+    solution: |
+      const leveys = 5;
+      const korkeus = 2;
+      const piiri = 2 * (leveys + korkeus);
+  - id: js-bonus-let-temperature
+    prompt: Luo muuttuja `lampotila` arvolla `20`, laske sitä `5`:llä ja tulosta se.
+    steps:
+      - 'Luo `let`-muuttuja `lampotila` ja anna sille arvo `20`.'
+      - 'Aseta `lampotila`-muuttujan arvoksi `lampotila - 5`.'
+      - 'Tulosta `lampotila`.'
+    check: test
+    examples:
+      - { code: 'lampotila', result: '15' }
+    output: '15'
+    solution: |
+      let lampotila = 20;
+      lampotila = lampotila - 5;
+      console.log(lampotila);
+  - id: js-bonus-const-half
+    prompt: Luo vakio `puolet`, jonka arvo on muuttuja `yhteensa` jaettuna kahdella, ja tulosta se.
+    check: test
+    setup: |
+      const yhteensa = 30;
+    examples:
+      - { code: 'puolet', result: '15' }
+    output: '15'
+    solution: |
+      const puolet = yhteensa / 2;
+      console.log(puolet);

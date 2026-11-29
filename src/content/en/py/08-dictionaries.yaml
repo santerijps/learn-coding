@@ -228,3 +228,55 @@ cards:
           for word in sentence.lower().split():
               counts[word] = counts.get(word, 0) + 1
           return counts
+bonus:
+  - id: py-bonus-dict-book
+    prompt: Create a dictionary `book` where the key `"title"` has the value `"Dune"` and the key `"pages"` has the value `412`.
+    check: test
+    examples:
+      - { code: 'book', result: '{"title": "Dune", "pages": 412}' }
+    solution: |
+      book = {"title": "Dune", "pages": 412}
+  - id: py-bonus-dict-update
+    prompt: Change the value of the key `"age"` in the dictionary `user` to `37`.
+    check: test
+    setup: |
+      user = {"name": "Ada", "age": 36}
+    examples:
+      - { code: 'user', result: '{"name": "Ada", "age": 37}' }
+    solution: |
+      user["age"] = 37
+  - id: py-bonus-dict-values
+    prompt: Create a list `scores` containing the values of the dictionary `points`.
+    check: test
+    setup: |
+      points = {"ada": 10, "grace": 7}
+    examples:
+      - { code: 'scores', result: '[10, 7]' }
+    solution: |
+      scores = list(points.values())
+  - id: py-bonus-set-add
+    prompt: Add the value `"python"` to the set `tags`.
+    check: test
+    setup: |
+      tags = {"code", "web"}
+    examples:
+      - { code: 'tags', result: '{"code", "web", "python"}' }
+    solution: |
+      tags.add("python")
+  - id: py-bonus-dict-total-stock
+    prompt: Write a function `total_stock(stock)` that returns the sum of all the values in the dictionary `stock`. Use a loop over `.items()`.
+    steps:
+      - 'Create a variable `total` with the value `0`.'
+      - 'Loop with `for item, amount in stock.items():`.'
+      - ['Add `amount` to `total`.']
+      - 'Return `total`.'
+    check: test
+    examples:
+      - { code: 'total_stock({"apples": 3, "pears": 5})', result: '8' }
+      - { code: 'total_stock({})', result: '0' }
+    solution: |
+      def total_stock(stock):
+          total = 0
+          for item, amount in stock.items():
+              total += amount
+          return total
