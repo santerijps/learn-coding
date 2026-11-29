@@ -64,24 +64,28 @@ cards:
   - id: py-assign-string
     prompt: 'Luo muuttuja `nimi`, jonka arvo on `"Ada"`.'
     check: test
-    tests:
-      - 'nimi == "Ada"'
+    examples:
+      - { code: 'nimi', result: '"Ada"' }
     solution: |
       nimi = "Ada"
   - id: py-assign-update
     prompt: Luo muuttuja `pisteet` arvolla `10` ja kasvata sitä sitten viidellä operaattorilla `+=`.
+    steps:
+      - 'Luo muuttuja `pisteet`, jonka arvo on `10`.'
+      - 'Lisää siihen `5` lauseella `pisteet += 5`.'
     check: test
-    tests:
-      - 'pisteet == 15'
+    examples:
+      - { code: 'pisteet', result: '15' }
     solution: |
       pisteet = 10
       pisteet += 5
   - id: py-assign-calc
     prompt: Luo muuttujat `leveys` (4) ja `korkeus` (3) sekä muuttuja `ala`, joka on niiden tulo.
     check: test
-    tests:
-      - 'leveys == 4 and korkeus == 3'
-      - 'ala == 12'
+    examples:
+      - { code: 'leveys', result: '4' }
+      - { code: 'korkeus', result: '3' }
+      - { code: 'ala', result: '12' }
     solution: |
       leveys = 4
       korkeus = 3
@@ -89,16 +93,17 @@ cards:
   - id: py-bool
     prompt: Luo muuttuja `valmis`, jonka arvo on tosi, ja muuttuja `kesken`, jonka arvo on epätosi.
     check: test
-    tests:
-      - 'valmis is True and kesken is False'
+    examples:
+      - { code: 'valmis', result: 'True' }
+      - { code: 'kesken', result: 'False' }
     solution: |
       valmis = True
       kesken = False
   - id: py-none
     prompt: Luo muuttuja `tulos`, jolla ei ole arvoa (`None`).
     check: test
-    tests:
-      - '"tulos" in dir() and tulos is None'
+    examples:
+      - { code: 'tulos', result: 'None' }
     solution: |
       tulos = None
   - id: py-str-to-int
@@ -106,8 +111,10 @@ cards:
     check: test
     setup: |
       syote = "42"
+    examples:
+      - { code: 'luku', result: '42' }
     tests:
-      - 'luku == 42 and type(luku) is int'
+      - 'type(luku) is int'
     solution: |
       luku = int(syote)
   - id: py-str-to-float
@@ -115,8 +122,8 @@ cards:
     check: test
     setup: |
       hinta_teksti = "4.95"
-    tests:
-      - 'hinta == 4.95'
+    examples:
+      - { code: 'hinta', result: '4.95' }
     solution: |
       hinta = float(hinta_teksti)
   - id: py-int-to-str
@@ -124,8 +131,8 @@ cards:
     check: test
     setup: |
       vuosi = 2026
-    tests:
-      - 'teksti == "2026"'
+    examples:
+      - { code: 'teksti', result: '"2026"' }
     solution: |
       teksti = str(vuosi)
   - id: py-type
@@ -133,8 +140,8 @@ cards:
     check: test
     setup: |
       arvo = 3.14
-    tests:
-      - 'tyyppi is float'
+    examples:
+      - { code: 'tyyppi', result: 'float' }
     solution: |
       tyyppi = type(arvo)
   - id: py-swap
@@ -143,16 +150,25 @@ cards:
     setup: |
       a = 1
       b = 2
-    tests:
-      - 'a == 2 and b == 1'
+    examples:
+      - { code: 'a', result: '2' }
+      - { code: 'b', result: '1' }
     solution: |
       a, b = b, a
   - id: py-vars-total-print
     prompt: 'Luo muuttujat `hinta` (12) ja `maara` (3), muuttuja `yhteensa`, joka on niiden tulo, ja tulosta `yhteensa`.'
+    steps:
+      - 'Luo muuttuja `hinta`, jonka arvo on `12`.'
+      - 'Luo muuttuja `maara`, jonka arvo on `3`.'
+      - 'Luo muuttuja `yhteensa`, jonka arvo on `hinta * maara`.'
+      - 'Tulosta `yhteensa`.'
     check: test
-    tests:
-      - 'hinta == 12 and maara == 3 and yhteensa == 36'
-      - '__logs == ["36"]'
+    examples:
+      - { code: 'hinta', result: '12' }
+      - { code: 'maara', result: '3' }
+      - { code: 'yhteensa', result: '36' }
+    output: |
+      36
     solution: |
       hinta = 12
       maara = 3
@@ -160,12 +176,16 @@ cards:
       print(yhteensa)
   - id: py-vars-input-double
     prompt: 'Merkkijono `syote` sisältää kokonaisluvun. Muunna se kokonaisluvuksi muuttujaan `luku` ja tulosta luku kaksinkertaisena.'
+    steps:
+      - 'Luo muuttuja `luku`, jonka arvo on `int(syote)`.'
+      - 'Tulosta `luku * 2`.'
     check: test
     setup: |
       syote = "21"
-    tests:
-      - 'luku == 21'
-      - '__logs == ["42"]'
+    examples:
+      - { code: 'luku', result: '21' }
+    output: |
+      42
     solution: |
       luku = int(syote)
       print(luku * 2)

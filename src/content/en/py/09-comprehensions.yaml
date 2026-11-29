@@ -65,8 +65,8 @@ cards:
     check: test
     setup: |
       numbers = [1, 2, 3]
-    tests:
-      - 'doubled == [2, 4, 6]'
+    examples:
+      - { code: 'doubled', result: '[2, 4, 6]' }
     solution: |
       doubled = [x * 2 for x in numbers]
   - id: py-comprehension-filter
@@ -74,17 +74,21 @@ cards:
     check: test
     setup: |
       numbers = [1, 2, 3, 4, 5, 6]
-    tests:
-      - 'evens == [2, 4, 6]'
+    examples:
+      - { code: 'evens', result: '[2, 4, 6]' }
     solution: |
       evens = [x for x in numbers if x % 2 == 0]
   - id: py-comprehension-both
     prompt: Create a list `result` containing the odd numbers of `numbers` squared.
+    steps:
+      - 'Write a list comprehension: `[… for x in numbers if …]`.'
+      - 'The condition keeps only odd numbers: `x % 2 == 1`.'
+      - 'Each kept number becomes `x * x`.'
     check: test
     setup: |
       numbers = [1, 2, 3, 4, 5]
-    tests:
-      - 'result == [1, 9, 25]'
+    examples:
+      - { code: 'result', result: '[1, 9, 25]' }
     solution: |
       result = [x * x for x in numbers if x % 2 == 1]
   - id: py-comprehension-strings
@@ -92,8 +96,8 @@ cards:
     check: test
     setup: |
       names = ["ada", "linus"]
-    tests:
-      - 'upper == ["ADA", "LINUS"]'
+    examples:
+      - { code: 'upper', result: '["ADA", "LINUS"]' }
     solution: |
       upper = [name.upper() for name in names]
   - id: py-dict-comprehension
@@ -101,8 +105,8 @@ cards:
     check: test
     setup: |
       names = ["Ada", "Linus"]
-    tests:
-      - 'lengths == {"Ada": 3, "Linus": 5}'
+    examples:
+      - { code: 'lengths', result: '{"Ada": 3, "Linus": 5}' }
     solution: |
       lengths = {name: len(name) for name in names}
   - id: py-any
@@ -110,8 +114,8 @@ cards:
     check: test
     setup: |
       numbers = [3, -1, 4]
-    tests:
-      - 'has_negatives is True'
+    examples:
+      - { code: 'has_negatives', result: 'True' }
     solution: |
       has_negatives = any(x < 0 for x in numbers)
   - id: py-all
@@ -119,55 +123,74 @@ cards:
     check: test
     setup: |
       scores = [55, 70, 49]
-    tests:
-      - 'all_passed is False'
+    examples:
+      - { code: 'all_passed', result: 'False' }
     solution: |
       all_passed = all(s >= 50 for s in scores)
   - id: py-sorted-key
     prompt: 'Sort the list `users` by age (`"age"`) from youngest to oldest into a new list `ordered`.'
+    steps:
+      - 'Call `sorted(users, key=…)`.'
+      - 'The key is a lambda that gives each user''s age: `lambda u: u["age"]`.'
     check: test
     setup: |
       users = [{"name": "Grace", "age": 45}, {"name": "Ada", "age": 36}]
-    tests:
-      - '[u["name"] for u in ordered] == ["Ada", "Grace"]'
+    examples:
+      - { code: 'ordered', result: '[{"name": "Ada", "age": 36}, {"name": "Grace", "age": 45}]' }
     solution: |
       ordered = sorted(users, key=lambda u: u["age"])
   - id: py-sorted-reverse
     prompt: Sort the list `names` by length from longest to shortest into a new list `ordered`.
+    steps:
+      - 'Call `sorted` with `key=len` to sort by length.'
+      - 'Add `reverse=True` to get the longest first.'
     check: test
     setup: |
       names = ["Ada", "Grace", "Linus", "Al"]
-    tests:
-      - '[len(n) for n in ordered] == [5, 5, 3, 2]'
+    examples:
+      - { code: 'ordered', result: '["Grace", "Linus", "Ada", "Al"]' }
     solution: |
       ordered = sorted(names, key=len, reverse=True)
   - id: py-lambda
     prompt: Create a lambda function `double` that returns a number doubled.
     check: test
+    examples:
+      - { code: 'double(4)', result: '8' }
     tests:
-      - 'double(4) == 8'
       - 'double.__name__ == "<lambda>"'
     solution: |
       double = lambda x: x * 2
   - id: py-comprehension-cheap
     prompt: 'The dictionary `prices` maps products to prices. Use a list comprehension to create a list `cheap` with the names of the products that cost less than 5.'
+    steps:
+      - 'Loop over the pairs: `for name, price in prices.items()`.'
+      - 'Keep only the ones where `price < 5`.'
+      - 'Put `name` in the new list.'
     check: test
     setup: |
       prices = {"coffee": 4.5, "cake": 6, "tea": 3}
-    tests:
-      - 'cheap == ["coffee", "tea"]'
+    examples:
+      - { code: 'cheap', result: '["coffee", "tea"]' }
     solution: |
       cheap = [name for name, price in prices.items() if price < 5]
   - id: py-comprehension-tags
-    prompt: 'Write a function `parse_tags(text)` that splits the text on commas and returns the tags in lower case with the spaces around them removed, leaving out empty tags. Use a list comprehension.'
+    prompt: 'Write a function `parse_tags(text)` that turns a comma-separated text into a list of clean tags: lower case, no spaces around them, no empty tags.'
+    steps:
+      - 'Split the text on commas: `text.split(",")`.'
+      - 'For each `tag`, keep it only if `tag.strip()` is not empty.'
+      - 'Each kept tag becomes `tag.strip().lower()`.'
+      - 'Return the list comprehension.'
     check: test
-    tests:
-      - 'parse_tags(" Python, WEB ,, code ") == ["python", "web", "code"]'
+    examples:
+      - { code: 'parse_tags(" Python, WEB ,, code ")', result: '["python", "web", "code"]' }
     solution: |
       def parse_tags(text):
           return [tag.strip().lower() for tag in text.split(",") if tag.strip()]
   - id: py-comprehension-ranking
-    prompt: 'Create a list `ranking` with the names of the players in `players`, from the highest score to the lowest. Sort with `sorted` and a lambda, then take the names with a list comprehension.'
+    prompt: 'Create a list `ranking` with the names of the players in `players`, from the highest score to the lowest.'
+    steps:
+      - 'Create a variable `ordered` with `sorted(players, key=lambda p: p["score"], reverse=True)`.'
+      - 'Create `ranking` with a list comprehension that takes `p["name"]` for each `p` in `ordered`.'
     check: test
     setup: |
       players = [
@@ -175,8 +198,8 @@ cards:
           {"name": "Tim", "score": 95},
           {"name": "Grace", "score": 80},
       ]
-    tests:
-      - 'ranking == ["Tim", "Grace", "Ada"]'
+    examples:
+      - { code: 'ranking', result: '["Tim", "Grace", "Ada"]' }
     solution: |
       ordered = sorted(players, key=lambda p: p["score"], reverse=True)
       ranking = [p["name"] for p in ordered]

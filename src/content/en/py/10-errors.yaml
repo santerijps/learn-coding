@@ -63,11 +63,14 @@ exercises:
 cards:
   - id: py-try-except
     prompt: Convert `user_input` to an integer in a variable `number`. If the conversion fails (`ValueError`), set `number` to `0`.
+    steps:
+      - 'In a `try` block, set `number` to `int(user_input)`.'
+      - 'In an `except ValueError` block, set `number` to `0`.'
     check: test
     setup: |
       user_input = "cat"
-    tests:
-      - 'number == 0'
+    examples:
+      - { code: 'number', result: '0' }
     solution: |
       try:
           number = int(user_input)
@@ -75,10 +78,13 @@ cards:
           number = 0
   - id: py-zero-division
     prompt: Write a function `divide(a, b)` that returns `a / b`, or `None` if the division raises `ZeroDivisionError`.
+    steps:
+      - 'In a `try` block, return `a / b`.'
+      - 'In an `except ZeroDivisionError` block, return `None`.'
     check: test
-    tests:
-      - 'divide(6, 3) == 2'
-      - 'divide(1, 0) is None'
+    examples:
+      - { code: 'divide(6, 3)', result: '2' }
+      - { code: 'divide(1, 0)', result: 'None' }
     solution: |
       def divide(a, b):
           try:
@@ -87,10 +93,15 @@ cards:
               return None
   - id: py-raise
     prompt: 'Write a function `set_age(age)` that raises `ValueError("Age cannot be negative")` if the age is below zero, and otherwise returns the age.'
+    steps:
+      - 'If `age` is less than `0`, raise `ValueError("Age cannot be negative")`.'
+      - 'Otherwise, return `age`.'
     check: test
+    examples:
+      - { code: 'set_age(30)', result: '30' }
+      - { code: 'set_age(-1)', throws: 'Age cannot be negative' }
     tests:
-      - 'set_age(30) == 30'
-      - '__raises(lambda: set_age(-1), ValueError, "Age cannot be negative")'
+      - '__raises(lambda: set_age(-1), ValueError)'
     solution: |
       def set_age(age):
           if age < 0:
@@ -98,12 +109,15 @@ cards:
           return age
   - id: py-except-as
     prompt: Call `load()` inside a try block and print the error's message if it raises `FileNotFoundError`.
+    steps:
+      - 'In a `try` block, call `load()`.'
+      - 'In an `except FileNotFoundError as error` block, print `error`.'
     check: test
     setup: |
       def load():
           raise FileNotFoundError("File not found")
-    tests:
-      - '__logs == ["File not found"]'
+    output: |
+      File not found
     solution: |
       try:
           load()
@@ -111,6 +125,10 @@ cards:
           print(error)
   - id: py-finally
     prompt: Call `risky()` so that its `RuntimeError` is caught, and print `Done` in a finally block.
+    steps:
+      - 'In a `try` block, call `risky()`.'
+      - 'In an `except RuntimeError as error` block, print `error`.'
+      - 'In a `finally` block, print `"Done"`.'
     check: test
     setup: |
       def risky():
@@ -125,12 +143,16 @@ cards:
       finally:
           print("Done")
   - id: py-try-else
-    prompt: Convert `user_input` to a number. Print `Not a number` on a `ValueError`, and in the `else` block print the number doubled.
+    prompt: 'Convert `user_input` to an integer and print it doubled. If the conversion fails, print `Not a number` instead.'
+    steps:
+      - 'In a `try` block, set `number` to `int(user_input)`.'
+      - 'In an `except ValueError` block, print `"Not a number"`.'
+      - 'In an `else` block (runs only when there was no error), print `number * 2`.'
     check: test
     setup: |
       user_input = "21"
-    tests:
-      - '__logs == ["42"]'
+    output: |
+      42
     solution: |
       try:
           number = int(user_input)
@@ -140,11 +162,14 @@ cards:
           print(number * 2)
   - id: py-key-error
     prompt: 'Get the value of the key `"language"` from the dictionary `settings` with square brackets into a variable `language`. On a `KeyError`, use `"en"`.'
+    steps:
+      - 'In a `try` block, set `language` to `settings["language"]`.'
+      - 'In an `except KeyError` block, set `language` to `"en"`.'
     check: test
     setup: |
       settings = {}
-    tests:
-      - 'language == "en"'
+    examples:
+      - { code: 'language', result: '"en"' }
     solution: |
       try:
           language = settings["language"]
@@ -152,10 +177,15 @@ cards:
           language = "en"
   - id: py-parse-or-raise
     prompt: 'Write a function `read_number(text)` that returns `int(text)`, but raises `ValueError("Not a number")` if the conversion fails.'
+    steps:
+      - 'In a `try` block, return `int(text)`.'
+      - 'In an `except ValueError` block, raise `ValueError("Not a number")`.'
     check: test
+    examples:
+      - { code: 'read_number("5")', result: '5' }
+      - { code: 'read_number("cat")', throws: 'Not a number' }
     tests:
-      - 'read_number("5") == 5'
-      - '__raises(lambda: read_number("cat"), ValueError, "Not a number")'
+      - '__raises(lambda: read_number("cat"), ValueError)'
     solution: |
       def read_number(text):
           try:
@@ -164,20 +194,27 @@ cards:
               raise ValueError("Not a number")
   - id: py-error-message
     prompt: 'Create a variable `error` that is a `ValueError` with the message `"Oops"`, and print its message.'
+    steps:
+      - 'Create a variable `error` with the value `ValueError("Oops")`.'
+      - 'Print `error` (printing an error shows its message).'
     check: test
+    output: |
+      Oops
     tests:
       - 'isinstance(error, ValueError) and str(error) == "Oops"'
-      - '__logs == ["Oops"]'
     solution: |
       error = ValueError("Oops")
       print(error)
   - id: py-try-flag
     prompt: Set the variable `succeeded` to `True` if `int(user_input)` works, and to `False` if it raises `ValueError`.
+    steps:
+      - 'In a `try` block, call `int(user_input)` and then set `succeeded` to `True`.'
+      - 'In an `except ValueError` block, set `succeeded` to `False`.'
     check: test
     setup: |
       user_input = "12"
-    tests:
-      - 'succeeded is True'
+    examples:
+      - { code: 'succeeded', result: 'True' }
     solution: |
       try:
           int(user_input)
@@ -185,11 +222,19 @@ cards:
       except ValueError:
           succeeded = False
   - id: py-errors-parse-numbers
-    prompt: 'Write a function `parse_numbers(texts)` that converts a list of strings to integers and returns them. If a conversion raises `ValueError`, raise `ValueError(f"Not a number: {text}")` instead.'
+    prompt: 'Write a function `parse_numbers(texts)` that converts a list of strings to integers. If a string isn''t a number, raise a `ValueError` that names it.'
+    steps:
+      - 'Create an empty list `numbers`.'
+      - 'For each `text` in `texts`:'
+      - - 'In a `try` block, append `int(text)` to `numbers`.'
+        - 'In an `except ValueError` block, raise `ValueError(f"Not a number: {text}")`.'
+      - 'Return `numbers`.'
     check: test
+    examples:
+      - { code: 'parse_numbers(["1", "22"])', result: '[1, 22]' }
+      - { code: 'parse_numbers(["1", "x"])', throws: 'Not a number: x' }
     tests:
-      - 'parse_numbers(["1", "22"]) == [1, 22]'
-      - '__raises(lambda: parse_numbers(["1", "x"]), ValueError, "Not a number: x")'
+      - '__raises(lambda: parse_numbers(["1", "x"]), ValueError)'
     solution: |
       def parse_numbers(texts):
           numbers = []
@@ -201,20 +246,31 @@ cards:
           return numbers
   - id: py-errors-average
     prompt: 'Write a function `average(numbers)` that raises `ValueError("Empty list")` if the list is empty, and otherwise returns the average of the numbers.'
+    steps:
+      - 'If `len(numbers)` is `0`, raise `ValueError("Empty list")`.'
+      - 'Otherwise, return `sum(numbers) / len(numbers)`.'
     check: test
+    examples:
+      - { code: 'average([2, 4, 9])', result: '5' }
+      - { code: 'average([])', throws: 'Empty list' }
     tests:
-      - 'average([2, 4, 9]) == 5'
-      - '__raises(lambda: average([]), ValueError, "Empty list")'
+      - '__raises(lambda: average([]), ValueError)'
     solution: |
       def average(numbers):
           if len(numbers) == 0:
               raise ValueError("Empty list")
           return sum(numbers) / len(numbers)
   - id: py-errors-valid-numbers
-    prompt: 'Write a function `valid_numbers(texts)` that returns a list of the strings that can be converted to integers, as integers. Skip the ones that raise `ValueError`.'
+    prompt: 'Write a function `valid_numbers(texts)` that returns the strings that are whole numbers, converted to integers. Skip the others.'
+    steps:
+      - 'Create an empty list `numbers`.'
+      - 'For each `text` in `texts`:'
+      - - 'In a `try` block, append `int(text)` to `numbers`.'
+        - 'In an `except ValueError` block, skip it with `continue`.'
+      - 'Return `numbers`.'
     check: test
-    tests:
-      - 'valid_numbers(["1", "x", "3", ""]) == [1, 3]'
+    examples:
+      - { code: 'valid_numbers(["1", "x", "3", ""])', result: '[1, 3]' }
     solution: |
       def valid_numbers(texts):
           numbers = []

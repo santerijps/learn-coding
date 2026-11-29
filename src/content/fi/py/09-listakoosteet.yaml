@@ -65,8 +65,8 @@ cards:
     check: test
     setup: |
       luvut = [1, 2, 3]
-    tests:
-      - 'tuplat == [2, 4, 6]'
+    examples:
+      - { code: 'tuplat', result: '[2, 4, 6]' }
     solution: |
       tuplat = [x * 2 for x in luvut]
   - id: py-comprehension-filter
@@ -74,17 +74,21 @@ cards:
     check: test
     setup: |
       luvut = [1, 2, 3, 4, 5, 6]
-    tests:
-      - 'parilliset == [2, 4, 6]'
+    examples:
+      - { code: 'parilliset', result: '[2, 4, 6]' }
     solution: |
       parilliset = [x for x in luvut if x % 2 == 0]
   - id: py-comprehension-both
     prompt: Luo lista `tulos`, jossa ovat listan `luvut` parittomat luvut toiseen potenssiin korotettuina.
+    steps:
+      - 'Kirjoita listakooste: `[… for x in luvut if …]`.'
+      - 'Ehto pitää vain parittomat luvut: `x % 2 == 1`.'
+      - 'Jokaisesta mukaan otetusta luvusta tulee `x * x`.'
     check: test
     setup: |
       luvut = [1, 2, 3, 4, 5]
-    tests:
-      - 'tulos == [1, 9, 25]'
+    examples:
+      - { code: 'tulos', result: '[1, 9, 25]' }
     solution: |
       tulos = [x * x for x in luvut if x % 2 == 1]
   - id: py-comprehension-strings
@@ -92,8 +96,8 @@ cards:
     check: test
     setup: |
       nimet = ["ada", "linus"]
-    tests:
-      - 'isot == ["ADA", "LINUS"]'
+    examples:
+      - { code: 'isot', result: '["ADA", "LINUS"]' }
     solution: |
       isot = [nimi.upper() for nimi in nimet]
   - id: py-dict-comprehension
@@ -101,8 +105,8 @@ cards:
     check: test
     setup: |
       nimet = ["Ada", "Linus"]
-    tests:
-      - 'pituudet == {"Ada": 3, "Linus": 5}'
+    examples:
+      - { code: 'pituudet', result: '{"Ada": 3, "Linus": 5}' }
     solution: |
       pituudet = {nimi: len(nimi) for nimi in nimet}
   - id: py-any
@@ -110,8 +114,8 @@ cards:
     check: test
     setup: |
       luvut = [3, -1, 4]
-    tests:
-      - 'on_negatiivisia is True'
+    examples:
+      - { code: 'on_negatiivisia', result: 'True' }
     solution: |
       on_negatiivisia = any(x < 0 for x in luvut)
   - id: py-all
@@ -119,55 +123,74 @@ cards:
     check: test
     setup: |
       pisteet = [55, 70, 49]
-    tests:
-      - 'kaikki_lapi is False'
+    examples:
+      - { code: 'kaikki_lapi', result: 'False' }
     solution: |
       kaikki_lapi = all(p >= 50 for p in pisteet)
   - id: py-sorted-key
     prompt: 'Järjestä lista `kayttajat` iän (`"ika"`) mukaan nuorimmasta vanhimpaan uuteen listaan `jarjestetty`.'
+    steps:
+      - 'Kutsu `sorted(kayttajat, key=…)`.'
+      - 'Avain on lambda, joka antaa käyttäjän iän: `lambda k: k["ika"]`.'
     check: test
     setup: |
       kayttajat = [{"nimi": "Grace", "ika": 45}, {"nimi": "Ada", "ika": 36}]
-    tests:
-      - '[k["nimi"] for k in jarjestetty] == ["Ada", "Grace"]'
+    examples:
+      - { code: 'jarjestetty', result: '[{"nimi": "Ada", "ika": 36}, {"nimi": "Grace", "ika": 45}]' }
     solution: |
       jarjestetty = sorted(kayttajat, key=lambda k: k["ika"])
   - id: py-sorted-reverse
     prompt: Järjestä lista `nimet` pituuden mukaan pisimmästä lyhimpään uuteen listaan `jarjestetty`.
+    steps:
+      - 'Kutsu `sorted`-funktiota parametrilla `key=len`, jolloin järjestys tehdään pituuden mukaan.'
+      - 'Lisää `reverse=True`, jolloin pisin tulee ensin.'
     check: test
     setup: |
       nimet = ["Ada", "Grace", "Linus", "Al"]
-    tests:
-      - '[len(n) for n in jarjestetty] == [5, 5, 3, 2]'
+    examples:
+      - { code: 'jarjestetty', result: '["Grace", "Linus", "Ada", "Al"]' }
     solution: |
       jarjestetty = sorted(nimet, key=len, reverse=True)
   - id: py-lambda
     prompt: Luo lambda-funktio `tuplaa`, joka palauttaa luvun kaksinkertaisena.
     check: test
+    examples:
+      - { code: 'tuplaa(4)', result: '8' }
     tests:
-      - 'tuplaa(4) == 8'
       - 'tuplaa.__name__ == "<lambda>"'
     solution: |
       tuplaa = lambda x: x * 2
   - id: py-comprehension-cheap
     prompt: 'Sanakirja `hinnat` kertoo tuotteiden hinnat. Luo listakoosteella lista `halvat`, jossa on alle 5 maksavien tuotteiden nimet.'
+    steps:
+      - 'Käy parit läpi: `for nimi, hinta in hinnat.items()`.'
+      - 'Pidä vain ne, joissa `hinta < 5`.'
+      - 'Laita uuteen listaan `nimi`.'
     check: test
     setup: |
       hinnat = {"kahvi": 4.5, "kakku": 6, "tee": 3}
-    tests:
-      - 'halvat == ["kahvi", "tee"]'
+    examples:
+      - { code: 'halvat', result: '["kahvi", "tee"]' }
     solution: |
       halvat = [nimi for nimi, hinta in hinnat.items() if hinta < 5]
   - id: py-comprehension-tags
-    prompt: 'Kirjoita funktio `tunnisteet(teksti)`, joka jakaa tekstin pilkkujen kohdalta ja palauttaa tunnisteet pienillä kirjaimilla ilman ympäröiviä välilyöntejä, tyhjät tunnisteet pois jättäen. Käytä listakoostetta.'
+    prompt: 'Kirjoita funktio `tunnisteet(teksti)`, joka muuttaa pilkuilla erotellun tekstin siistiksi tunnistelistaksi: pienet kirjaimet, ei välilyöntejä ympärillä, ei tyhjiä tunnisteita.'
+    steps:
+      - 'Jaa teksti pilkkujen kohdalta: `teksti.split(",")`.'
+      - 'Pidä jokainen `t` vain, jos `t.strip()` ei ole tyhjä.'
+      - 'Jokaisesta mukaan otetusta tulee `t.strip().lower()`.'
+      - 'Palauta listakooste.'
     check: test
-    tests:
-      - 'tunnisteet(" Python, WEB ,, koodi ") == ["python", "web", "koodi"]'
+    examples:
+      - { code: 'tunnisteet(" Python, WEB ,, koodi ")', result: '["python", "web", "koodi"]' }
     solution: |
       def tunnisteet(teksti):
           return [t.strip().lower() for t in teksti.split(",") if t.strip()]
   - id: py-comprehension-ranking
-    prompt: 'Luo lista `tulokset`, jossa on `pelaajat`-listan pelaajien nimet suurimmista pisteistä pienimpiin. Järjestä `sorted`-funktiolla ja lambdalla ja ota nimet sitten listakoosteella.'
+    prompt: 'Luo lista `tulokset`, jossa on `pelaajat`-listan pelaajien nimet suurimmista pisteistä pienimpiin.'
+    steps:
+      - 'Luo muuttuja `jarjestetyt` lausekkeella `sorted(pelaajat, key=lambda p: p["pisteet"], reverse=True)`.'
+      - 'Luo `tulokset` listakoosteella, joka ottaa `p["nimi"]` jokaiselle `p`:lle listassa `jarjestetyt`.'
     check: test
     setup: |
       pelaajat = [
@@ -175,8 +198,8 @@ cards:
           {"nimi": "Tim", "pisteet": 95},
           {"nimi": "Grace", "pisteet": 80},
       ]
-    tests:
-      - 'tulokset == ["Tim", "Grace", "Ada"]'
+    examples:
+      - { code: 'tulokset', result: '["Tim", "Grace", "Ada"]' }
     solution: |
       jarjestetyt = sorted(pelaajat, key=lambda p: p["pisteet"], reverse=True)
       tulokset = [p["nimi"] for p in jarjestetyt]

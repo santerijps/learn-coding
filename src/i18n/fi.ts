@@ -60,6 +60,13 @@ export const fi = {
   // Practice
   cardCounter: (i: number, n: number) => `Kortti ${i}/${n}`,
   submitHintCode: (mod: string) => `${mod}+Enter tarkistaa · Enter vaihtaa riviä`,
+  stepsLabel: 'Vaihe vaiheelta',
+  examplesLabel: 'Testitapaukset',
+  exampleCode: 'Koodi',
+  exampleResult: 'Odotettu tulos',
+  exampleThrows: 'heittää virheen',
+  exampleRaises: 'heittää virheen',
+  expectedOutput: 'Odotettu tuloste',
   givenCode: 'Valmiina annettu koodi',
   submitHintShell: 'Enter tarkistaa',
   answerPlaceholderCode: 'Kirjoita koodi tähän…',

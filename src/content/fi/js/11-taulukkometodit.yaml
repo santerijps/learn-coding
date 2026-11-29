@@ -87,8 +87,8 @@ cards:
     check: test
     setup: |
       const luvut = [1, 2, 3];
-    tests:
-      - 'JSON.stringify(tuplat) === "[2,4,6]"'
+    examples:
+      - { code: 'tuplat', result: '[2, 4, 6]' }
     solution: |
       const tuplat = luvut.map((x) => x * 2);
   - id: js-filter
@@ -96,8 +96,8 @@ cards:
     check: test
     setup: |
       const luvut = [1, 2, 3, 4, 5, 6];
-    tests:
-      - 'JSON.stringify(parilliset) === "[2,4,6]"'
+    examples:
+      - { code: 'parilliset', result: '[2, 4, 6]' }
     solution: |
       const parilliset = luvut.filter((x) => x % 2 === 0);
   - id: js-find
@@ -105,8 +105,8 @@ cards:
     check: test
     setup: |
       const luvut = [4, 11, 7, 20];
-    tests:
-      - 'eka === 11'
+    examples:
+      - { code: 'eka', result: '11' }
     solution: |
       const eka = luvut.find((x) => x > 10);
   - id: js-reduce-sum
@@ -114,8 +114,8 @@ cards:
     check: test
     setup: |
       const luvut = [5, 10, 15];
-    tests:
-      - 'summa === 30'
+    examples:
+      - { code: 'summa', result: '30' }
     solution: |
       const summa = luvut.reduce((kertyma, x) => kertyma + x, 0);
   - id: js-some
@@ -123,8 +123,8 @@ cards:
     check: test
     setup: |
       const luvut = [3, -1, 4];
-    tests:
-      - 'onNegatiivisia === true'
+    examples:
+      - { code: 'onNegatiivisia', result: 'true' }
     solution: |
       const onNegatiivisia = luvut.some((x) => x < 0);
   - id: js-sort-numbers
@@ -132,18 +132,22 @@ cards:
     check: test
     setup: |
       const luvut = [10, 1, 5, 100];
-    tests:
-      - 'JSON.stringify(luvut) === "[1,5,10,100]"'
+    examples:
+      - { code: 'luvut', result: '[1, 5, 10, 100]' }
     hint: Pelkkä `sort()` järjestää alkiot tekstinä. Anna sille vertailufunktio `(a, b) => a - b`.
     solution: |
       luvut.sort((a, b) => a - b);
   - id: js-chain
     prompt: Luo taulukko `tulos`, jossa ovat taulukon `luvut` parittomat luvut toiseen potenssiin korotettuina. Ketjuta `filter` ja `map`.
+    steps:
+      - 'Pidä vain parittomat luvut `filter`-metodilla: `x % 2 === 1`.'
+      - 'Korota jokainen toiseen potenssiin `map`-metodilla: `x * x`.'
+      - 'Tallenna tulos vakioon `tulos`.'
     check: test
     setup: |
       const luvut = [1, 2, 3, 4, 5];
-    tests:
-      - 'JSON.stringify(tulos) === "[1,9,25]"'
+    examples:
+      - { code: 'tulos', result: '[1, 9, 25]' }
     solution: |
       const tulos = luvut.filter((x) => x % 2 === 1).map((x) => x * x);
   - id: js-map-strings
@@ -151,8 +155,8 @@ cards:
     check: test
     setup: |
       const nimet = ["ada", "linus"];
-    tests:
-      - 'JSON.stringify(isot) === JSON.stringify(["ADA", "LINUS"])'
+    examples:
+      - { code: 'isot', result: '["ADA", "LINUS"]' }
     solution: |
       const isot = nimet.map((nimi) => nimi.toUpperCase());
   - id: js-every
@@ -160,8 +164,8 @@ cards:
     check: test
     setup: |
       const pisteet = [55, 70, 49];
-    tests:
-      - 'kaikkiLapi === false'
+    examples:
+      - { code: 'kaikkiLapi', result: 'false' }
     solution: |
       const kaikkiLapi = pisteet.every((p) => p >= 50);
   - id: js-for-each
@@ -169,16 +173,21 @@ cards:
     check: test
     setup: |
       const varit = ["punainen", "sininen"];
-    tests:
-      - '__logs.join(",") === "punainen,sininen"'
+    output: |
+      punainen
+      sininen
     solution: |
       varit.forEach((vari) => console.log(vari));
   - id: js-methods-average
     prompt: 'Kirjoita funktio `keskiarvo(luvut)`, joka palauttaa taulukon keskiarvon `reduce`-metodilla laskettuna. Tyhjälle taulukolle palauta `0`.'
+    steps:
+      - 'Jos `luvut.length` on `0`, palauta `0`.'
+      - 'Laske lukujen summa `reduce`-metodilla vakioon `summa`.'
+      - 'Palauta `summa / luvut.length`.'
     check: test
-    tests:
-      - 'keskiarvo([2, 4, 9]) === 5'
-      - 'keskiarvo([]) === 0'
+    examples:
+      - { code: 'keskiarvo([2, 4, 9])', result: '5' }
+      - { code: 'keskiarvo([])', result: '0' }
     solution: |
       function keskiarvo(luvut) {
         if (luvut.length === 0) {
@@ -188,10 +197,14 @@ cards:
         return summa / luvut.length;
       }
   - id: js-methods-short-names
-    prompt: 'Kirjoita funktio `lyhyetNimet(nimet)`, joka palauttaa alle 5 kirjaimen nimet isoilla kirjaimilla yhdeksi merkkijonoksi yhdistettynä erottimella `", "`.'
+    prompt: 'Kirjoita funktio `lyhyetNimet(nimet)`, joka palauttaa alle 5 kirjaimen nimet isoilla kirjaimilla yhtenä merkkijonona erottimella `", "`.'
+    steps:
+      - 'Pidä `filter`-metodilla vain nimet, joiden `length` on pienempi kuin `5`.'
+      - 'Muuta jokainen isoiksi kirjaimiksi `map`-metodilla.'
+      - 'Yhdistä ne `.join(", ")`-metodilla ja palauta tulos.'
     check: test
-    tests:
-      - 'lyhyetNimet(["Ada", "Grace", "Linus", "Tim"]) === "ADA, TIM"'
+    examples:
+      - { code: 'lyhyetNimet(["Ada", "Grace", "Linus", "Tim"])', result: '"ADA, TIM"' }
     solution: |
       function lyhyetNimet(nimet) {
         return nimet
@@ -200,12 +213,15 @@ cards:
           .join(", ");
       }
   - id: js-methods-pass-summary
-    prompt: 'Luo vakio `yhteenveto`, esimerkiksi `"2/4 hyväksytty"`: montako `pisteet`-taulukon tuloksista on vähintään 50, kaikista tuloksista. Laske hyväksytyt `filter`-metodilla.'
+    prompt: 'Luo vakio `yhteenveto`, joka kertoo, montako `pisteet`-taulukon tuloksista on hyväksyttyjä (vähintään 50) kaikista tuloksista, esimerkiksi `"2/4 hyväksytty"`.'
+    steps:
+      - 'Laske hyväksytyt: `pisteet.filter((p) => p >= 50).length`. Tallenna määrä vakioon `hyvaksytyt`.'
+      - 'Luo `yhteenveto` template literalilla: `hyvaksytyt`, `/`, `pisteet.length` ja lopuksi ` hyväksytty`.'
     check: test
     setup: |
       const pisteet = [40, 75, 90, 30];
-    tests:
-      - 'yhteenveto === "2/4 hyväksytty"'
+    examples:
+      - { code: 'yhteenveto', result: '"2/4 hyväksytty"' }
     solution: |
       const hyvaksytyt = pisteet.filter((p) => p >= 50).length;
       const yhteenveto = `${hyvaksytyt}/${pisteet.length} hyväksytty`;

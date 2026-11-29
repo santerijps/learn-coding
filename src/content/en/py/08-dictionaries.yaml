@@ -79,8 +79,8 @@ cards:
   - id: py-dict-create
     prompt: 'Create a dictionary `user` where the key `"name"` has the value `"Ada"` and the key `"age"` has the value `36`.'
     check: test
-    tests:
-      - 'user == {"name": "Ada", "age": 36}'
+    examples:
+      - { code: 'user', result: '{"name": "Ada", "age": 36}' }
     solution: |
       user = {"name": "Ada", "age": 36}
   - id: py-dict-read
@@ -88,8 +88,8 @@ cards:
     check: test
     setup: |
       product = {"name": "Coffee", "price": 4.5}
-    tests:
-      - 'price == 4.5'
+    examples:
+      - { code: 'price', result: '4.5' }
     solution: |
       price = product["price"]
   - id: py-dict-add
@@ -97,8 +97,8 @@ cards:
     check: test
     setup: |
       car = {"make": "Volvo"}
-    tests:
-      - 'car == {"make": "Volvo", "color": "red"}'
+    examples:
+      - { code: 'car', result: '{"make": "Volvo", "color": "red"}' }
     solution: |
       car["color"] = "red"
   - id: py-dict-get-default
@@ -106,8 +106,8 @@ cards:
     check: test
     setup: |
       settings = {"theme": "dark"}
-    tests:
-      - 'language == "en"'
+    examples:
+      - { code: 'language', result: '"en"' }
     solution: |
       language = settings.get("language", "en")
   - id: py-dict-del
@@ -115,8 +115,8 @@ cards:
     check: test
     setup: |
       user = {"name": "Ada", "password": "1234"}
-    tests:
-      - 'user == {"name": "Ada"}'
+    examples:
+      - { code: 'user', result: '{"name": "Ada"}' }
     solution: |
       del user["password"]
   - id: py-dict-in
@@ -124,17 +124,21 @@ cards:
     check: test
     setup: |
       user = {"name": "Ada", "email": "ada@example.com"}
-    tests:
-      - 'has_email is True'
+    examples:
+      - { code: 'has_email', result: 'True' }
     solution: |
       has_email = "email" in user
   - id: py-dict-items
     prompt: 'Print each key and value of the dictionary `prices` in the form `coffee 4.5`.'
+    steps:
+      - 'Loop with `for item, price in prices.items():`.'
+      - - 'Print `item` and `price` (`print(item, price)`).'
     check: test
     setup: |
       prices = {"coffee": 4.5, "tea": 3.0}
-    tests:
-      - '__logs == ["coffee 4.5", "tea 3.0"]'
+    output: |
+      coffee 4.5
+      tea 3.0
     solution: |
       for item, price in prices.items():
           print(item, price)
@@ -143,17 +147,21 @@ cards:
     check: test
     setup: |
       settings = {"theme": "dark", "language": "en"}
-    tests:
-      - 'keys == ["theme", "language"]'
+    examples:
+      - { code: 'keys', result: '["theme", "language"]' }
     solution: |
       keys = list(settings.keys())
   - id: py-dict-count
     prompt: Count into a dictionary `counts` how many times each word appears in the list `words`.
+    steps:
+      - 'Create an empty dictionary `counts`.'
+      - 'For each `word` in `words`:'
+      - - 'Set `counts[word]` to `counts.get(word, 0) + 1`.'
     check: test
     setup: |
       words = ["a", "b", "a"]
-    tests:
-      - 'counts == {"a": 2, "b": 1}'
+    examples:
+      - { code: 'counts', result: '{"a": 2, "b": 1}' }
     solution: |
       counts = {}
       for word in words:
@@ -163,16 +171,21 @@ cards:
     check: test
     setup: |
       numbers = [1, 2, 2, 3, 3, 3]
-    tests:
-      - 'unique == {1, 2, 3}'
+    examples:
+      - { code: 'unique', result: '{1, 2, 3}' }
     solution: |
       unique = set(numbers)
   - id: py-dict-cart-total
-    prompt: 'Write a function `cart_total(cart)` that returns the total of the list `cart`. Each item is a dictionary with the keys `"price"` and `"quantity"`.'
+    prompt: 'Write a function `cart_total(cart)` that returns the total price of the items in `cart`. Each item is a dictionary with the keys `"price"` and `"quantity"`.'
+    steps:
+      - 'Create a variable `total` with the value `0`.'
+      - 'For each `item` in `cart`:'
+      - - 'Add `item["price"] * item["quantity"]` to `total`.'
+      - 'Return `total`.'
     check: test
-    tests:
-      - 'cart_total([{"price": 2, "quantity": 3}, {"price": 5, "quantity": 1}]) == 11'
-      - 'cart_total([]) == 0'
+    examples:
+      - { code: 'cart_total([{"price": 2, "quantity": 3}, {"price": 5, "quantity": 1}])', result: '11' }
+      - { code: 'cart_total([])', result: '0' }
     solution: |
       def cart_total(cart):
           total = 0
@@ -181,6 +194,10 @@ cards:
           return total
   - id: py-dict-adult-names
     prompt: 'Create a list `adults` with the names of the users in `users` who are at least 18. Use a loop.'
+    steps:
+      - 'Create an empty list `adults`.'
+      - 'For each `user` in `users`:'
+      - - 'If `user["age"]` is at least `18`, append `user["name"]` to `adults`.'
     check: test
     setup: |
       users = [
@@ -188,18 +205,23 @@ cards:
           {"name": "Tim", "age": 12},
           {"name": "Grace", "age": 18},
       ]
-    tests:
-      - 'adults == ["Ada", "Grace"]'
+    examples:
+      - { code: 'adults', result: '["Ada", "Grace"]' }
     solution: |
       adults = []
       for user in users:
           if user["age"] >= 18:
               adults.append(user["name"])
   - id: py-dict-word-counts
-    prompt: 'Write a function `word_counts(sentence)` that returns a dictionary telling how many times each word of the sentence appears. Convert the sentence to lower case first.'
+    prompt: 'Write a function `word_counts(sentence)` that returns a dictionary telling how many times each word of the sentence appears, ignoring upper and lower case.'
+    steps:
+      - 'Create an empty dictionary `counts`.'
+      - 'For each `word` in `sentence.lower().split()`:'
+      - - 'Set `counts[word]` to `counts.get(word, 0) + 1`.'
+      - 'Return `counts`.'
     check: test
-    tests:
-      - 'word_counts("The cat and the hat") == {"the": 2, "cat": 1, "and": 1, "hat": 1}'
+    examples:
+      - { code: 'word_counts("The cat and the hat")', result: '{"the": 2, "cat": 1, "and": 1, "hat": 1}' }
     solution: |
       def word_counts(sentence):
           counts = {}

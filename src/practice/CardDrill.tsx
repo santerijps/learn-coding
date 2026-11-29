@@ -10,6 +10,7 @@ import { Editor } from '../ui/Editor'
 import { CodeBlock } from '../ui/CodeBlock'
 import { AnswerDiff } from '../ui/AnswerDiff'
 import { Inline } from '../ui/Markdown'
+import { CardBrief } from './CardBrief'
 
 export type DrillResult = {
   correct: boolean
@@ -92,15 +93,7 @@ export function CardDrill({ card, isNew, onFinish }: { card: DeckCard; isNew: bo
         {card.lessonTitle}
         {isNew ? <span className="badge badge-new">{m.newCard}</span> : null}
       </p>
-      <h2 className="drill-prompt">
-        <Inline text={card.prompt} />
-      </h2>
-      {card.check === 'test' && card.setup.trim() ? (
-        <div className="given">
-          <p className="label">{m.givenCode}</p>
-          <CodeBlock code={card.setup} language={card.language} />
-        </div>
-      ) : null}
+      <CardBrief card={card} />
 
       {phase === 'answer' || phase === 'checking' ? (
         <>

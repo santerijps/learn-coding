@@ -64,24 +64,28 @@ cards:
   - id: py-assign-string
     prompt: 'Create a variable `name` with the value `"Ada"`.'
     check: test
-    tests:
-      - 'name == "Ada"'
+    examples:
+      - { code: 'name', result: '"Ada"' }
     solution: |
       name = "Ada"
   - id: py-assign-update
     prompt: Create a variable `score` with the value `10`, then increase it by five with `+=`.
+    steps:
+      - 'Create a variable `score` with the value `10`.'
+      - 'Add `5` to it with `score += 5`.'
     check: test
-    tests:
-      - 'score == 15'
+    examples:
+      - { code: 'score', result: '15' }
     solution: |
       score = 10
       score += 5
   - id: py-assign-calc
     prompt: Create variables `width` (4) and `height` (3), and a variable `area` that is their product.
     check: test
-    tests:
-      - 'width == 4 and height == 3'
-      - 'area == 12'
+    examples:
+      - { code: 'width', result: '4' }
+      - { code: 'height', result: '3' }
+      - { code: 'area', result: '12' }
     solution: |
       width = 4
       height = 3
@@ -89,16 +93,17 @@ cards:
   - id: py-bool
     prompt: Create a variable `done` whose value is true, and a variable `pending` whose value is false.
     check: test
-    tests:
-      - 'done is True and pending is False'
+    examples:
+      - { code: 'done', result: 'True' }
+      - { code: 'pending', result: 'False' }
     solution: |
       done = True
       pending = False
   - id: py-none
     prompt: Create a variable `result` that has no value (`None`).
     check: test
-    tests:
-      - '"result" in dir() and result is None'
+    examples:
+      - { code: 'result', result: 'None' }
     solution: |
       result = None
   - id: py-str-to-int
@@ -106,8 +111,10 @@ cards:
     check: test
     setup: |
       user_input = "42"
+    examples:
+      - { code: 'number', result: '42' }
     tests:
-      - 'number == 42 and type(number) is int'
+      - 'type(number) is int'
     solution: |
       number = int(user_input)
   - id: py-str-to-float
@@ -115,8 +122,8 @@ cards:
     check: test
     setup: |
       price_text = "4.95"
-    tests:
-      - 'price == 4.95'
+    examples:
+      - { code: 'price', result: '4.95' }
     solution: |
       price = float(price_text)
   - id: py-int-to-str
@@ -124,8 +131,8 @@ cards:
     check: test
     setup: |
       year = 2026
-    tests:
-      - 'text == "2026"'
+    examples:
+      - { code: 'text', result: '"2026"' }
     solution: |
       text = str(year)
   - id: py-type
@@ -133,8 +140,8 @@ cards:
     check: test
     setup: |
       value = 3.14
-    tests:
-      - 'kind is float'
+    examples:
+      - { code: 'kind', result: 'float' }
     solution: |
       kind = type(value)
   - id: py-swap
@@ -143,16 +150,25 @@ cards:
     setup: |
       a = 1
       b = 2
-    tests:
-      - 'a == 2 and b == 1'
+    examples:
+      - { code: 'a', result: '2' }
+      - { code: 'b', result: '1' }
     solution: |
       a, b = b, a
   - id: py-vars-total-print
     prompt: 'Create variables `price` (12) and `quantity` (3), a variable `total` that is their product, and print `total`.'
+    steps:
+      - 'Create a variable `price` with the value `12`.'
+      - 'Create a variable `quantity` with the value `3`.'
+      - 'Create a variable `total` with the value `price * quantity`.'
+      - 'Print `total`.'
     check: test
-    tests:
-      - 'price == 12 and quantity == 3 and total == 36'
-      - '__logs == ["36"]'
+    examples:
+      - { code: 'price', result: '12' }
+      - { code: 'quantity', result: '3' }
+      - { code: 'total', result: '36' }
+    output: |
+      36
     solution: |
       price = 12
       quantity = 3
@@ -160,12 +176,16 @@ cards:
       print(total)
   - id: py-vars-input-double
     prompt: 'The string `user_input` contains a whole number. Convert it to an integer in a variable `number` and print the number doubled.'
+    steps:
+      - 'Create a variable `number` with the value `int(user_input)`.'
+      - 'Print `number * 2`.'
     check: test
     setup: |
       user_input = "21"
-    tests:
-      - 'number == 21'
-      - '__logs == ["42"]'
+    examples:
+      - { code: 'number', result: '21' }
+    output: |
+      42
     solution: |
       number = int(user_input)
       print(number * 2)

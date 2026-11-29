@@ -58,6 +58,13 @@ export const en: Messages = {
   // Practice
   cardCounter: (i, n) => `Card ${i}/${n}`,
   submitHintCode: (mod) => `${mod}+Enter checks · Enter adds a line`,
+  stepsLabel: 'Step by step',
+  examplesLabel: 'Test cases',
+  exampleCode: 'Code',
+  exampleResult: 'Expected result',
+  exampleThrows: 'throws an error',
+  exampleRaises: 'raises an error',
+  expectedOutput: 'Expected output',
   givenCode: 'Code you are given',
   submitHintShell: 'Enter checks',
   answerPlaceholderCode: 'Type your code here…',

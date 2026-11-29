@@ -73,43 +73,45 @@ cards:
   - id: py-def-return
     prompt: 'Kirjoita funktio `tervehdi()`, joka palauttaa merkkijonon `"Hei!"`.'
     check: test
-    tests:
-      - 'tervehdi() == "Hei!"'
+    examples:
+      - { code: 'tervehdi()', result: '"Hei!"' }
     solution: |
       def tervehdi():
           return "Hei!"
   - id: py-def-param
     prompt: Kirjoita funktio `nelio(x)`, joka palauttaa luvun neliön.
     check: test
-    tests:
-      - 'nelio(3) == 9'
-      - 'nelio(-2) == 4'
+    examples:
+      - { code: 'nelio(3)', result: '9' }
+      - { code: 'nelio(-2)', result: '4' }
     solution: |
       def nelio(x):
           return x * x
   - id: py-def-two-params
     prompt: Kirjoita funktio `summa(a, b)`, joka palauttaa kahden luvun summan.
     check: test
-    tests:
-      - 'summa(2, 3) == 5'
+    examples:
+      - { code: 'summa(2, 3)', result: '5' }
     solution: |
       def summa(a, b):
           return a + b
   - id: py-def-bool
     prompt: Kirjoita funktio `on_aikuinen(ika)`, joka palauttaa `True`, jos ikä on vähintään 18, ja muuten `False`.
+    steps:
+      - 'Palauta tieto siitä, onko `ika` vähintään `18`: `return ika >= 18`.'
     check: test
-    tests:
-      - 'on_aikuinen(18) is True'
-      - 'on_aikuinen(17) is False'
+    examples:
+      - { code: 'on_aikuinen(18)', result: 'True' }
+      - { code: 'on_aikuinen(17)', result: 'False' }
     solution: |
       def on_aikuinen(ika):
           return ika >= 18
   - id: py-default-param
-    prompt: 'Kirjoita funktio `tervehdi(nimi="vieras")`, joka palauttaa merkkijonon `f"Hei {nimi}!"`.'
+    prompt: 'Kirjoita funktio `tervehdi(nimi="vieras")`, joka palauttaa tervehdyksen kuten `"Hei Ada!"`. Ilman argumenttia se tervehtii vierasta.'
     check: test
-    tests:
-      - 'tervehdi("Ada") == "Hei Ada!"'
-      - 'tervehdi() == "Hei vieras!"'
+    examples:
+      - { code: 'tervehdi("Ada")', result: '"Hei Ada!"' }
+      - { code: 'tervehdi()', result: '"Hei vieras!"' }
     solution: |
       def tervehdi(nimi="vieras"):
           return f"Hei {nimi}!"
@@ -119,24 +121,30 @@ cards:
     setup: |
       def luo_kayttaja(nimi, ika=None, admin=False):
           return {"nimi": nimi, "ika": ika, "admin": admin}
-    tests:
-      - 'kayttaja == {"nimi": "Ada", "ika": None, "admin": True}'
+    examples:
+      - { code: 'kayttaja', result: '{"nimi": "Ada", "ika": None, "admin": True}' }
     solution: |
       kayttaja = luo_kayttaja(nimi="Ada", admin=True)
   - id: py-return-tuple
     prompt: Kirjoita funktio `min_max(luvut)`, joka palauttaa listan pienimmän ja suurimman luvun monikkona.
+    steps:
+      - 'Etsi pienin luku funktiolla `min(luvut)` ja suurin funktiolla `max(luvut)`.'
+      - 'Palauta molemmat pilkulla erotettuina: `return pienin, suurin`.'
     check: test
-    tests:
-      - 'min_max([3, 9, 1]) == (1, 9)'
+    examples:
+      - { code: 'min_max([3, 9, 1])', result: '(1, 9)' }
     solution: |
       def min_max(luvut):
           return min(luvut), max(luvut)
   - id: py-early-return
     prompt: Kirjoita funktio `jaa(a, b)`, joka palauttaa `None`, jos `b` on nolla, ja muuten osamäärän `a / b`.
+    steps:
+      - 'Jos `b` on yhtä kuin `0`, palauta `None`.'
+      - 'Muuten palauta `a / b`.'
     check: test
-    tests:
-      - 'jaa(6, 2) == 3'
-      - 'jaa(1, 0) is None'
+    examples:
+      - { code: 'jaa(6, 2)', result: '3' }
+      - { code: 'jaa(1, 0)', result: 'None' }
     solution: |
       def jaa(a, b):
           if b == 0:
@@ -144,9 +152,13 @@ cards:
           return a / b
   - id: py-import-math
     prompt: Tuo moduuli `math` ja laske luvun `16` neliöjuuri muuttujaan `juuri` funktiolla `math.sqrt`.
+    steps:
+      - 'Kirjoita `import math`.'
+      - 'Luo muuttuja `juuri`, jonka arvo on `math.sqrt(16)`.'
     check: test
+    examples:
+      - { code: 'juuri', result: '4.0' }
     tests:
-      - 'juuri == 4.0'
       - 'math.sqrt(4) == 2'
     solution: |
       import math
@@ -157,11 +169,18 @@ cards:
     solution: |
       from random import randint
   - id: py-def-fizzbuzz
-    prompt: 'Kirjoita funktio `fizz_buzz(n)`, joka palauttaa `"FizzBuzz"`, jos `n` on jaollinen sekä 3:lla että 5:llä, `"Fizz"`, jos vain 3:lla, `"Buzz"`, jos vain 5:llä, ja muuten luvun merkkijonona.'
+    prompt: 'Kirjoita funktio `fizz_buzz(n)`, joka palauttaa `"Fizz"`, `"Buzz"`, `"FizzBuzz"` tai luvun merkkijonona sen mukaan, millä `n` on jaollinen.'
+    steps:
+      - 'Jos `n % 15` on `0`, palauta `"FizzBuzz"`.'
+      - 'Jos `n % 3` on `0`, palauta `"Fizz"`.'
+      - 'Jos `n % 5` on `0`, palauta `"Buzz"`.'
+      - 'Muuten palauta `str(n)`.'
     check: test
-    tests:
-      - 'fizz_buzz(15) == "FizzBuzz" and fizz_buzz(9) == "Fizz" and fizz_buzz(10) == "Buzz"'
-      - 'fizz_buzz(7) == "7"'
+    examples:
+      - { code: 'fizz_buzz(15)', result: '"FizzBuzz"' }
+      - { code: 'fizz_buzz(9)', result: '"Fizz"' }
+      - { code: 'fizz_buzz(10)', result: '"Buzz"' }
+      - { code: 'fizz_buzz(7)', result: '"7"' }
     solution: |
       def fizz_buzz(n):
           if n % 15 == 0:
@@ -172,11 +191,15 @@ cards:
               return "Buzz"
           return str(n)
   - id: py-def-cart-total
-    prompt: 'Kirjoita funktio `ostoskorin_summa(hinta, maara, on_jasen=False)`, joka tallentaa `hinta * maara` muuttujaan `yhteensa`, vähentää siitä 10 %, jos `on_jasen` on tosi, ja palauttaa `yhteensa`.'
+    prompt: 'Kirjoita funktio `ostoskorin_summa(hinta, maara, on_jasen=False)`, joka palauttaa loppusumman. Jäsen saa 10 % alennusta.'
+    steps:
+      - 'Luo muuttuja `yhteensa`, jonka arvo on `hinta * maara`.'
+      - 'Jos `on_jasen` on tosi, aseta `yhteensa`-muuttujan arvoksi `yhteensa * 0.9`.'
+      - 'Palauta `yhteensa`.'
     check: test
-    tests:
-      - 'ostoskorin_summa(10, 3) == 30'
-      - 'ostoskorin_summa(10, 5, True) == 45'
+    examples:
+      - { code: 'ostoskorin_summa(10, 3)', result: '30' }
+      - { code: 'ostoskorin_summa(10, 5, True)', result: '45' }
     solution: |
       def ostoskorin_summa(hinta, maara, on_jasen=False):
           yhteensa = hinta * maara
@@ -184,12 +207,17 @@ cards:
               yhteensa = yhteensa * 0.9
           return yhteensa
   - id: py-def-count-vowels
-    prompt: 'Kirjoita funktio `laske_vokaalit(teksti)`, joka laskee silmukalla, montako kirjaimista a, e, i, o, u, y, ä ja ö tekstissä on, isoina tai pieninä.'
+    prompt: 'Kirjoita funktio `laske_vokaalit(teksti)`, joka palauttaa, montako vokaalia (a, e, i, o, u, y, ä, ö) tekstissä on, isoina tai pieninä.'
+    steps:
+      - 'Luo muuttuja `maara`, jonka arvo on `0`.'
+      - 'Jokaiselle `merkki`-merkille merkkijonossa `teksti.lower()`:'
+      - - 'Jos `merkki` on merkkijonossa `"aeiouyäö"`, kasvata `maara`-muuttujaa yhdellä.'
+      - 'Palauta `maara`.'
     check: test
-    tests:
-      - 'laske_vokaalit("Ada Lovelace") == 6'
-      - 'laske_vokaalit("Äiti") == 3'
-      - 'laske_vokaalit("xz") == 0'
+    examples:
+      - { code: 'laske_vokaalit("Ada Lovelace")', result: '6' }
+      - { code: 'laske_vokaalit("Äiti")', result: '3' }
+      - { code: 'laske_vokaalit("xz")', result: '0' }
     solution: |
       def laske_vokaalit(teksti):
           maara = 0

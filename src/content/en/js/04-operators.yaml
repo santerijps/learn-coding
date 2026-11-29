@@ -80,8 +80,8 @@ cards:
     check: test
     setup: |
       const number = 17;
-    tests:
-      - 'remainder === 2'
+    examples:
+      - { code: 'remainder', result: '2' }
     solution: |
       const remainder = number % 3;
   - id: js-is-even
@@ -89,8 +89,8 @@ cards:
     check: test
     setup: |
       const number = 8;
-    tests:
-      - 'isEven === true'
+    examples:
+      - { code: 'isEven', result: 'true' }
     solution: |
       const isEven = number % 2 === 0;
   - id: js-plus-assign
@@ -111,8 +111,8 @@ cards:
     setup: |
       const age = 20;
       const hasTicket = true;
-    tests:
-      - 'canEnter === true'
+    examples:
+      - { code: 'canEnter', result: 'true' }
     solution: |
       const canEnter = age >= 18 && hasTicket;
   - id: js-not
@@ -120,15 +120,15 @@ cards:
     check: test
     setup: |
       const isRaining = false;
-    tests:
-      - 'notRaining === true'
+    examples:
+      - { code: 'notRaining', result: 'true' }
     solution: |
       const notRaining = !isRaining;
   - id: js-power
     prompt: Calculate `2` to the power of `10` with the `**` operator and store it in a constant `result`.
     check: test
-    tests:
-      - 'result === 1024'
+    examples:
+      - { code: 'result', result: '1024' }
     solution: |
       const result = 2 ** 10;
   - id: js-or
@@ -137,8 +137,8 @@ cards:
     setup: |
       const isSaturday = false;
       const isSunday = true;
-    tests:
-      - 'dayOff === true'
+    examples:
+      - { code: 'dayOff', result: 'true' }
     solution: |
       const dayOff = isSaturday || isSunday;
   - id: js-not-equal
@@ -147,8 +147,8 @@ cards:
     setup: |
       const a = 5;
       const b = 7;
-    tests:
-      - 'different === true'
+    examples:
+      - { code: 'different', result: 'true' }
     solution: |
       const different = a !== b;
   - id: js-range-check
@@ -156,37 +156,48 @@ cards:
     check: test
     setup: |
       const number = 10;
-    tests:
-      - 'inRange === true'
+    examples:
+      - { code: 'inRange', result: 'true' }
     solution: |
       const inRange = number >= 1 && number <= 10;
   - id: js-ops-price-with-tax
     prompt: 'The string `priceText` contains a price. Convert it to a number in a constant `price`, and create a constant `total` that is the price plus 25% tax.'
+    steps:
+      - 'Create a constant `price` with the value `Number(priceText)`.'
+      - 'Create a constant `total` with the value `price * 1.25` (the price plus 25%).'
     check: test
     setup: |
       const priceText = "20";
-    tests:
-      - 'price === 20 && total === 25'
+    examples:
+      - { code: 'price', result: '20' }
+      - { code: 'total', result: '25' }
     solution: |
       const price = Number(priceText);
       const total = price * 1.25;
   - id: js-ops-minutes-seconds
-    prompt: '`totalSeconds` is a duration in seconds. Create a constant `seconds` that is the remainder of dividing it by 60, and a constant `minutes` with the whole minutes (subtract `seconds` first, then divide by 60).'
+    prompt: '`totalSeconds` is a duration in seconds. Split it into whole `minutes` and the `seconds` left over.'
+    steps:
+      - 'Create a constant `seconds` with the value `totalSeconds % 60` (the remainder).'
+      - 'Create a constant `minutes` with the value `(totalSeconds - seconds) / 60`.'
     check: test
     setup: |
       const totalSeconds = 135;
-    tests:
-      - 'seconds === 15 && minutes === 2'
+    examples:
+      - { code: 'seconds', result: '15' }
+      - { code: 'minutes', result: '2' }
     solution: |
       const seconds = totalSeconds % 60;
       const minutes = (totalSeconds - seconds) / 60;
   - id: js-ops-can-vote
     prompt: 'The string `ageText` contains an age. Create a constant `canVote` that is true when the age, converted to a number, is at least 18 **and** `isCitizen` is true.'
+    steps:
+      - 'Convert `ageText` to a number with `Number(ageText)`.'
+      - 'Create a constant `canVote` that is true when that number is `>= 18` **and** `isCitizen` is true.'
     check: test
     setup: |
       const ageText = "18";
       const isCitizen = true;
-    tests:
-      - 'canVote === true'
+    examples:
+      - { code: 'canVote', result: 'true' }
     solution: |
       const canVote = Number(ageText) >= 18 && isCitizen;

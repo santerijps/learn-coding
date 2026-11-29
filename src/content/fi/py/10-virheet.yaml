@@ -63,11 +63,14 @@ exercises:
 cards:
   - id: py-try-except
     prompt: Muunna `syote` kokonaisluvuksi muuttujaan `luku`. Jos muunnos epäonnistuu (`ValueError`), aseta `luku`-muuttujan arvoksi `0`.
+    steps:
+      - 'Aseta `try`-lohkossa `luku`-muuttujan arvoksi `int(syote)`.'
+      - 'Aseta `except ValueError` -lohkossa `luku`-muuttujan arvoksi `0`.'
     check: test
     setup: |
       syote = "kissa"
-    tests:
-      - 'luku == 0'
+    examples:
+      - { code: 'luku', result: '0' }
     solution: |
       try:
           luku = int(syote)
@@ -75,10 +78,13 @@ cards:
           luku = 0
   - id: py-zero-division
     prompt: Kirjoita funktio `jaa(a, b)`, joka palauttaa `a / b`, tai `None`, jos jakaminen aiheuttaa virheen `ZeroDivisionError`.
+    steps:
+      - 'Palauta `try`-lohkossa `a / b`.'
+      - 'Palauta `except ZeroDivisionError` -lohkossa `None`.'
     check: test
-    tests:
-      - 'jaa(6, 3) == 2'
-      - 'jaa(1, 0) is None'
+    examples:
+      - { code: 'jaa(6, 3)', result: '2' }
+      - { code: 'jaa(1, 0)', result: 'None' }
     solution: |
       def jaa(a, b):
           try:
@@ -87,10 +93,15 @@ cards:
               return None
   - id: py-raise
     prompt: 'Kirjoita funktio `aseta_ika(ika)`, joka heittää virheen `ValueError("Ikä ei voi olla negatiivinen")`, jos ikä on alle nollan, ja muuten palauttaa iän.'
+    steps:
+      - 'Jos `ika` on pienempi kuin `0`, heitä `ValueError("Ikä ei voi olla negatiivinen")`.'
+      - 'Muuten palauta `ika`.'
     check: test
+    examples:
+      - { code: 'aseta_ika(30)', result: '30' }
+      - { code: 'aseta_ika(-1)', throws: 'Ikä ei voi olla negatiivinen' }
     tests:
-      - 'aseta_ika(30) == 30'
-      - '__raises(lambda: aseta_ika(-1), ValueError, "Ikä ei voi olla negatiivinen")'
+      - '__raises(lambda: aseta_ika(-1), ValueError)'
     solution: |
       def aseta_ika(ika):
           if ika < 0:
@@ -98,12 +109,15 @@ cards:
           return ika
   - id: py-except-as
     prompt: Kutsu funktiota `lataa()` try-rakenteessa ja tulosta virheen viesti, jos se heittää virheen `FileNotFoundError`.
+    steps:
+      - 'Kutsu `try`-lohkossa `lataa()`.'
+      - 'Tulosta `except FileNotFoundError as virhe` -lohkossa `virhe`.'
     check: test
     setup: |
       def lataa():
           raise FileNotFoundError("Tiedostoa ei löytynyt")
-    tests:
-      - '__logs == ["Tiedostoa ei löytynyt"]'
+    output: |
+      Tiedostoa ei löytynyt
     solution: |
       try:
           lataa()
@@ -111,6 +125,10 @@ cards:
           print(virhe)
   - id: py-finally
     prompt: Kutsu funktiota `riskialtis()` niin, että sen virhe `RuntimeError` otetaan kiinni, ja tulosta `Valmis` finally-lohkossa.
+    steps:
+      - 'Kutsu `try`-lohkossa `riskialtis()`.'
+      - 'Tulosta `except RuntimeError as virhe` -lohkossa `virhe`.'
+      - 'Tulosta `finally`-lohkossa `"Valmis"`.'
     check: test
     setup: |
       def riskialtis():
@@ -125,12 +143,16 @@ cards:
       finally:
           print("Valmis")
   - id: py-try-else
-    prompt: Muunna `syote` luvuksi. Tulosta `Ei luku`, jos tulee `ValueError`, ja `else`-lohkossa luvun kaksinkertainen arvo.
+    prompt: 'Muunna `syote` kokonaisluvuksi ja tulosta se kaksinkertaisena. Jos muunnos epäonnistuu, tulosta sen sijaan `Ei luku`.'
+    steps:
+      - 'Aseta `try`-lohkossa `luku`-muuttujan arvoksi `int(syote)`.'
+      - 'Tulosta `except ValueError` -lohkossa `"Ei luku"`.'
+      - 'Tulosta `else`-lohkossa (suoritetaan vain, jos virhettä ei tullut) `luku * 2`.'
     check: test
     setup: |
       syote = "21"
-    tests:
-      - '__logs == ["42"]'
+    output: |
+      42
     solution: |
       try:
           luku = int(syote)
@@ -140,11 +162,14 @@ cards:
           print(luku * 2)
   - id: py-key-error
     prompt: 'Hae sanakirjasta `asetukset` avaimen `"kieli"` arvo muuttujaan `kieli` hakasulkeilla. Jos tulee `KeyError`, aseta arvoksi `"fi"`.'
+    steps:
+      - 'Aseta `try`-lohkossa `kieli`-muuttujan arvoksi `asetukset["kieli"]`.'
+      - 'Aseta `except KeyError` -lohkossa `kieli`-muuttujan arvoksi `"fi"`.'
     check: test
     setup: |
       asetukset = {}
-    tests:
-      - 'kieli == "fi"'
+    examples:
+      - { code: 'kieli', result: '"fi"' }
     solution: |
       try:
           kieli = asetukset["kieli"]
@@ -152,10 +177,15 @@ cards:
           kieli = "fi"
   - id: py-parse-or-raise
     prompt: 'Kirjoita funktio `lue_luku(teksti)`, joka palauttaa `int(teksti)`, mutta heittää virheen `ValueError("Ei luku")`, jos muunnos epäonnistuu.'
+    steps:
+      - 'Palauta `try`-lohkossa `int(teksti)`.'
+      - 'Heitä `except ValueError` -lohkossa `ValueError("Ei luku")`.'
     check: test
+    examples:
+      - { code: 'lue_luku("5")', result: '5' }
+      - { code: 'lue_luku("kissa")', throws: 'Ei luku' }
     tests:
-      - 'lue_luku("5") == 5'
-      - '__raises(lambda: lue_luku("kissa"), ValueError, "Ei luku")'
+      - '__raises(lambda: lue_luku("kissa"), ValueError)'
     solution: |
       def lue_luku(teksti):
           try:
@@ -164,20 +194,27 @@ cards:
               raise ValueError("Ei luku")
   - id: py-error-message
     prompt: 'Luo muuttuja `virhe`, joka on `ValueError`-virhe viestillä `"Hups"`, ja tulosta sen viesti.'
+    steps:
+      - 'Luo muuttuja `virhe`, jonka arvo on `ValueError("Hups")`.'
+      - 'Tulosta `virhe` (virheen tulostus näyttää sen viestin).'
     check: test
+    output: |
+      Hups
     tests:
       - 'isinstance(virhe, ValueError) and str(virhe) == "Hups"'
-      - '__logs == ["Hups"]'
     solution: |
       virhe = ValueError("Hups")
       print(virhe)
   - id: py-try-flag
     prompt: Aseta muuttujan `onnistui` arvoksi `True`, jos `int(syote)` onnistuu, ja `False`, jos se heittää virheen `ValueError`.
+    steps:
+      - 'Kutsu `try`-lohkossa `int(syote)` ja aseta sen jälkeen `onnistui`-muuttujan arvoksi `True`.'
+      - 'Aseta `except ValueError` -lohkossa `onnistui`-muuttujan arvoksi `False`.'
     check: test
     setup: |
       syote = "12"
-    tests:
-      - 'onnistui is True'
+    examples:
+      - { code: 'onnistui', result: 'True' }
     solution: |
       try:
           int(syote)
@@ -185,11 +222,19 @@ cards:
       except ValueError:
           onnistui = False
   - id: py-errors-parse-numbers
-    prompt: 'Kirjoita funktio `luvuiksi(tekstit)`, joka muuntaa merkkijonolistan kokonaisluvuiksi ja palauttaa ne. Jos muunnos aiheuttaa `ValueError`-virheen, heitä sen sijaan `ValueError(f"Ei luku: {teksti}")`.'
+    prompt: 'Kirjoita funktio `luvuiksi(tekstit)`, joka muuntaa merkkijonolistan kokonaisluvuiksi. Jos jokin merkkijono ei ole luku, heitä `ValueError`, joka kertoo sen.'
+    steps:
+      - 'Luo tyhjä lista `luvut`.'
+      - 'Jokaiselle `teksti`-alkiolle listassa `tekstit`:'
+      - - 'Lisää `try`-lohkossa `int(teksti)` listaan `luvut`.'
+        - 'Heitä `except ValueError` -lohkossa `ValueError(f"Ei luku: {teksti}")`.'
+      - 'Palauta `luvut`.'
     check: test
+    examples:
+      - { code: 'luvuiksi(["1", "22"])', result: '[1, 22]' }
+      - { code: 'luvuiksi(["1", "x"])', throws: 'Ei luku: x' }
     tests:
-      - 'luvuiksi(["1", "22"]) == [1, 22]'
-      - '__raises(lambda: luvuiksi(["1", "x"]), ValueError, "Ei luku: x")'
+      - '__raises(lambda: luvuiksi(["1", "x"]), ValueError)'
     solution: |
       def luvuiksi(tekstit):
           luvut = []
@@ -201,20 +246,31 @@ cards:
           return luvut
   - id: py-errors-average
     prompt: 'Kirjoita funktio `keskiarvo(luvut)`, joka heittää virheen `ValueError("Tyhjä lista")`, jos lista on tyhjä, ja muuten palauttaa lukujen keskiarvon.'
+    steps:
+      - 'Jos `len(luvut)` on `0`, heitä `ValueError("Tyhjä lista")`.'
+      - 'Muuten palauta `sum(luvut) / len(luvut)`.'
     check: test
+    examples:
+      - { code: 'keskiarvo([2, 4, 9])', result: '5' }
+      - { code: 'keskiarvo([])', throws: 'Tyhjä lista' }
     tests:
-      - 'keskiarvo([2, 4, 9]) == 5'
-      - '__raises(lambda: keskiarvo([]), ValueError, "Tyhjä lista")'
+      - '__raises(lambda: keskiarvo([]), ValueError)'
     solution: |
       def keskiarvo(luvut):
           if len(luvut) == 0:
               raise ValueError("Tyhjä lista")
           return sum(luvut) / len(luvut)
   - id: py-errors-valid-numbers
-    prompt: 'Kirjoita funktio `kelvolliset(tekstit)`, joka palauttaa listan niistä merkkijonoista, jotka voi muuntaa kokonaisluvuiksi, kokonaislukuina. Ohita ne, jotka aiheuttavat `ValueError`-virheen.'
+    prompt: 'Kirjoita funktio `kelvolliset(tekstit)`, joka palauttaa ne merkkijonot, jotka ovat kokonaislukuja, kokonaisluvuiksi muunnettuina. Ohita muut.'
+    steps:
+      - 'Luo tyhjä lista `luvut`.'
+      - 'Jokaiselle `teksti`-alkiolle listassa `tekstit`:'
+      - - 'Lisää `try`-lohkossa `int(teksti)` listaan `luvut`.'
+        - 'Ohita `except ValueError` -lohkossa `continue`-lauseella.'
+      - 'Palauta `luvut`.'
     check: test
-    tests:
-      - 'kelvolliset(["1", "x", "3", ""]) == [1, 3]'
+    examples:
+      - { code: 'kelvolliset(["1", "x", "3", ""])', result: '[1, 3]' }
     solution: |
       def kelvolliset(tekstit):
           luvut = []

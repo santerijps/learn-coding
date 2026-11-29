@@ -60,22 +60,22 @@ cards:
   - id: py-print-text
     prompt: Tulosta teksti `Hei maailma`.
     check: test
-    tests:
-      - '__logs == ["Hei maailma"]'
+    output: |
+      Hei maailma
     solution: |
       print("Hei maailma")
   - id: py-print-number
     prompt: Tulosta luku `42`.
     check: test
-    tests:
-      - '__logs == ["42"]'
+    output: |
+      42
     solution: |
       print(42)
   - id: py-print-calc
     prompt: Tulosta laskutoimituksen `7 * 6` tulos.
     check: test
-    tests:
-      - '__logs == ["42"]'
+    output: |
+      42
     solution: |
       print(7 * 6)
   - id: py-comment
@@ -86,43 +86,44 @@ cards:
   - id: py-print-two-lines
     prompt: Tulosta kaksi riviä, ensin `Hei` ja sitten `Moi`.
     check: test
-    tests:
-      - '__logs == ["Hei", "Moi"]'
+    output: |
+      Hei
+      Moi
     solution: |
       print("Hei")
       print("Moi")
   - id: py-print-multi-args
     prompt: Tulosta yhdellä `print`-kutsulla teksti `Vastaus:` ja luku `42` kahtena argumenttina.
     check: test
-    tests:
-      - '__logs == ["Vastaus: 42"]'
+    output: |
+      Vastaus: 42
     solution: |
       print("Vastaus:", 42)
   - id: py-floor-division
     prompt: Tulosta kokonaislukujaon `17 // 5` tulos.
     check: test
-    tests:
-      - '__logs == ["3"]'
+    output: |
+      3
     solution: |
       print(17 // 5)
   - id: py-modulo
     prompt: Tulosta jakojäännös, kun `17` jaetaan viidellä.
     check: test
-    tests:
-      - '__logs == ["2"]'
+    output: |
+      2
     solution: |
       print(17 % 5)
   - id: py-power
     prompt: Tulosta `2` potenssiin `10`.
     check: test
-    tests:
-      - '__logs == ["1024"]'
+    output: |
+      1024
     solution: |
       print(2 ** 10)
   - id: py-print-division
     prompt: Tulosta jakolaskun `7 / 2` tulos.
     check: test
-    tests:
-      - '__logs == ["3.5"]'
+    output: |
+      3.5
     solution: |
       print(7 / 2)

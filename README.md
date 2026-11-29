@@ -53,16 +53,31 @@ exercises:                   # understanding checks, in order
   - type: blank              # code with ___ per blank, blanks: [[accepted, ...], ...]
   - type: bug                # code + bugLine (1-based)
 cards:                       # rapid-fire cards (at least 10)
-  - id: js-array-push
-    prompt: Add the number `4` to the end of the array `numbers`.
+  - id: js-array-add-unique
+    prompt: Write a function `addUnique(list, item)` that adds `item` to the end of `list` if it isn't in the list yet, and returns the list.
+    steps:                   # optional: the logic step by step, for cards with branches, loops or several operations
+      - 'If `list` does **not** include `item`, push `item` to the end of `list`.'
+      - 'Return `list`.'
     check: test              # or: match (with optional accepted: [...], and language: shell for a terminal command in a code track)
-    setup: |
-      const numbers = [1, 2, 3];
-    tests:
-      - 'numbers.length === 4 && numbers[3] === 4'
+    examples:                # test cases the learner sees; `code` runs after the answer and must equal `result`
+      - { code: 'addUnique(["milk"], "bread")', result: '["milk", "bread"]' }
+      - { code: 'addUnique(["milk", "bread"], "milk")', result: '["milk", "bread"]' }
     solution: |
-      numbers.push(4);
+      function addUnique(list, item) {
+        if (!list.includes(item)) {
+          list.push(item);
+        }
+        return list;
+      }
 ```
+
+A `test` card is checked against everything it lists, and needs at least one of them:
+
+- `examples`: test cases shown to the learner as a table. `result` is compared by value, so arrays and objects work; in Python, `True`, `False` and `None` must match exactly. `code` can be several lines whose last line is the value to check, and `throws: <message>` replaces `result` for code that must throw (raise) an error with that message.
+- `output`: the exact printed output, shown to the learner as "Expected output".
+- `tests`: hidden expressions that must be truthy, for checks the learner doesn't need to see (for example "don't use `Math.max`", or `instanceof`). `setup` code runs before the answer and is shown as "Code you are given".
+
+Prefer examples and output over hidden tests, so the learner can see what is expected. Write the prompt as a one-line goal and put the logic in `steps` (if …, otherwise …; for each …), using the names the model answer uses.
 
 Put the cards that combine the lesson's topic with earlier lessons at the end of the list, and use only what earlier lessons have taught.
 

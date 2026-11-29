@@ -95,8 +95,8 @@ cards:
   - id: js-class-constructor
     prompt: Luo luokka `Henkilo`, jonka konstruktori tallentaa parametrin `nimi` ominaisuuteen `nimi`.
     check: test
-    tests:
-      - 'new Henkilo("Ada").nimi === "Ada"'
+    examples:
+      - { code: 'new Henkilo("Ada").nimi', result: '"Ada"' }
     solution: |
       class Henkilo {
         constructor(nimi) {
@@ -104,11 +104,11 @@ cards:
         }
       }
   - id: js-class-method
-    prompt: 'Luo luokka `Henkilo`, jonka konstruktori ottaa parametrin `nimi` ja jonka metodi `tervehdi()` palauttaa merkkijonon `"Hei, olen <nimi>"`.'
+    prompt: 'Luo luokka `Henkilo`, jonka konstruktori ottaa parametrin `nimi` ja jonka metodi `tervehdi()` palauttaa merkkijonon kuten `"Hei, olen Ada"`.'
     check: test
-    tests:
-      - 'new Henkilo("Ada").tervehdi() === "Hei, olen Ada"'
-      - 'new Henkilo("Linus").tervehdi() === "Hei, olen Linus"'
+    examples:
+      - { code: 'new Henkilo("Ada").tervehdi()', result: '"Hei, olen Ada"' }
+      - { code: 'new Henkilo("Linus").tervehdi()', result: '"Hei, olen Linus"' }
     solution: |
       class Henkilo {
         constructor(nimi) {
@@ -127,16 +127,24 @@ cards:
           this.merkki = merkki;
         }
       }
-    tests:
-      - 'auto instanceof Auto && auto.merkki === "Volvo"'
+    examples:
+      - { code: 'auto', result: 'new Auto("Volvo")' }
     solution: |
       const auto = new Auto("Volvo");
   - id: js-class-state
     prompt: Luo luokka `Laskuri`, jonka ominaisuus `arvo` alkaa nollasta ja jonka metodi `kasvata()` kasvattaa arvoa yhdellä.
+    steps:
+      - 'Aseta konstruktorissa `this.arvo`-ominaisuuden arvoksi `0`.'
+      - 'Lisää metodi `kasvata()`, joka kasvattaa `this.arvo`-ominaisuutta yhdellä.'
     check: test
-    tests:
-      - '(() => { const l = new Laskuri(); l.kasvata(); l.kasvata(); return l.arvo === 2; })()'
-      - 'new Laskuri().arvo === 0'
+    examples:
+      - { code: 'new Laskuri().arvo', result: '0' }
+      - code: |
+          const l = new Laskuri();
+          l.kasvata();
+          l.kasvata();
+          l.arvo
+        result: '2'
     solution: |
       class Laskuri {
         constructor() {
@@ -148,6 +156,9 @@ cards:
       }
   - id: js-class-extends
     prompt: 'Luo luokka `Kissa`, joka perii valmiin luokan `Elain` ja jonka metodi `aantele()` palauttaa merkkijonon `"Miau"`.'
+    steps:
+      - 'Kirjoita `class Kissa extends Elain { … }`.'
+      - 'Lisää sen sisään metodi `aantele()`, joka palauttaa `"Miau"`.'
     check: test
     setup: |
       class Elain {
@@ -158,10 +169,11 @@ cards:
           return "...";
         }
       }
+    examples:
+      - { code: 'new Kissa("Mirri").aantele()', result: '"Miau"' }
+      - { code: 'new Kissa("Mirri").nimi', result: '"Mirri"' }
     tests:
       - 'new Kissa("Mirri") instanceof Elain'
-      - 'new Kissa("Mirri").aantele() === "Miau"'
-      - 'new Kissa("Mirri").nimi === "Mirri"'
     solution: |
       class Kissa extends Elain {
         aantele() {
@@ -170,6 +182,11 @@ cards:
       }
   - id: js-class-super
     prompt: 'Luo luokka `Opiskelija`, joka perii valmiin luokan `Henkilo`. Sen konstruktori ottaa parametrit `nimi` ja `koulu`, välittää nimen yliluokalle ja tallentaa koulun ominaisuuteen `koulu`.'
+    steps:
+      - 'Kirjoita `class Opiskelija extends Henkilo { … }`.'
+      - 'Anna sille konstruktori `constructor(nimi, koulu)`.'
+      - - 'Kutsu ensin `super(nimi)`, jolloin `Henkilo` tallentaa nimen.'
+        - 'Aseta sitten `this.koulu`-ominaisuuden arvoksi `koulu`.'
     check: test
     setup: |
       class Henkilo {
@@ -177,8 +194,11 @@ cards:
           this.nimi = nimi;
         }
       }
+    examples:
+      - { code: 'new Opiskelija("Ada", "Aalto").nimi', result: '"Ada"' }
+      - { code: 'new Opiskelija("Ada", "Aalto").koulu', result: '"Aalto"' }
     tests:
-      - '(() => { const o = new Opiskelija("Ada", "Aalto"); return o instanceof Henkilo && o.nimi === "Ada" && o.koulu === "Aalto"; })()'
+      - 'new Opiskelija("Ada", "Aalto") instanceof Henkilo'
     hint: Kutsu konstruktorissa ensin `super(nimi);` ja aseta vasta sitten `this.koulu`.
     solution: |
       class Opiskelija extends Henkilo {
@@ -190,9 +210,9 @@ cards:
   - id: js-class-default-param
     prompt: Luo luokka `Tili`, jonka konstruktori ottaa parametrin `saldo` (oletusarvo `0`) ja tallentaa sen ominaisuuteen `saldo`.
     check: test
-    tests:
-      - 'new Tili().saldo === 0'
-      - 'new Tili(50).saldo === 50'
+    examples:
+      - { code: 'new Tili().saldo', result: '0' }
+      - { code: 'new Tili(50).saldo', result: '50' }
     solution: |
       class Tili {
         constructor(saldo = 0) {
@@ -201,9 +221,17 @@ cards:
       }
   - id: js-class-method-param
     prompt: Luo luokka `Tili`, jonka `saldo` alkaa nollasta ja jonka metodi `talleta(summa)` kasvattaa saldoa annetulla summalla.
+    steps:
+      - 'Aseta konstruktorissa `this.saldo`-ominaisuuden arvoksi `0`.'
+      - 'Lisää metodi `talleta(summa)`, joka lisää `summa`-arvon `this.saldo`-ominaisuuteen.'
     check: test
-    tests:
-      - '(() => { const t = new Tili(); t.talleta(20); t.talleta(5); return t.saldo === 25; })()'
+    examples:
+      - code: |
+          const t = new Tili();
+          t.talleta(20);
+          t.talleta(5);
+          t.saldo
+        result: '25'
     solution: |
       class Tili {
         constructor() {
@@ -223,9 +251,9 @@ cards:
           this.y = y;
         }
       }
-    tests:
-      - 'a instanceof Piste && a.x === 1 && a.y === 2'
-      - 'b instanceof Piste && b.x === 3 && b.y === 4'
+    examples:
+      - { code: 'a', result: 'new Piste(1, 2)' }
+      - { code: 'b', result: 'new Piste(3, 4)' }
     solution: |
       const a = new Piste(1, 2);
       const b = new Piste(3, 4);
@@ -236,16 +264,30 @@ cards:
       class Elain {}
       class Koira extends Elain {}
       const lemmikki = new Koira();
-    tests:
-      - 'onElain === true'
+    examples:
+      - { code: 'onElain', result: 'true' }
     solution: |
       const onElain = lemmikki instanceof Elain;
   - id: js-class-cart
-    prompt: 'Luo luokka `Ostoskori`, jonka `tuotteet` on aluksi tyhjä taulukko. Sen metodi `lisaa(nimi, hinta)` lisää `tuotteet`-taulukkoon olion `{ nimi, hinta }`, ja metodi `summa()` palauttaa hintojen summan.'
+    prompt: 'Luo luokka `Ostoskori`, joka tallentaa tuotteet taulukkoon ja osaa laskea niiden hinnat yhteen.'
+    steps:
+      - 'Aseta konstruktorissa `this.tuotteet`-ominaisuuden arvoksi tyhjä taulukko.'
+      - 'Lisää metodi `lisaa(nimi, hinta)`, joka lisää olion `{ nimi, hinta }` `this.tuotteet`-taulukkoon.'
+      - 'Lisää metodi `summa()`, joka palauttaa `this.tuotteet`-taulukon hintojen summan (esimerkiksi `reduce`-metodilla).'
     check: test
-    tests:
-      - '(() => { const k = new Ostoskori(); k.lisaa("tee", 3); k.lisaa("kakku", 5); return k.summa() === 8 && k.tuotteet.length === 2 && k.tuotteet[0].nimi === "tee"; })()'
-      - 'new Ostoskori().summa() === 0'
+    examples:
+      - { code: 'new Ostoskori().summa()', result: '0' }
+      - code: |
+          const k = new Ostoskori();
+          k.lisaa("tee", 3);
+          k.lisaa("kakku", 5);
+          k.summa()
+        result: '8'
+      - code: |
+          const k = new Ostoskori();
+          k.lisaa("tee", 3);
+          k.tuotteet
+        result: '[{ nimi: "tee", hinta: 3 }]'
     solution: |
       class Ostoskori {
         constructor() {
@@ -259,10 +301,32 @@ cards:
         }
       }
   - id: js-class-withdraw
-    prompt: 'Luo luokka `Tili`, jonka `saldo` alkaa nollasta ja jolla on metodit `talleta(summa)` ja `nosta(summa)`. Jos summa on saldoa suurempi, `nosta` palauttaa `false` eikä muuta mitään; muuten se vähentää summan ja palauttaa `true`.'
+    prompt: 'Luo luokka `Tili`, jonka `saldo` alkaa nollasta ja jolla on metodit `talleta(summa)` ja `nosta(summa)`. Saldoa suurempaa nostoa ei tehdä.'
+    steps:
+      - 'Aseta konstruktorissa `this.saldo`-ominaisuuden arvoksi `0`.'
+      - 'Lisää metodi `talleta(summa)`, joka lisää `summa`-arvon saldoon.'
+      - 'Lisää metodi `nosta(summa)`:'
+      - - 'Jos `summa` on suurempi kuin `this.saldo`, palauta `false`.'
+        - 'Muuten vähennä `summa` saldosta ja palauta `true`.'
     check: test
-    tests:
-      - '(() => { const t = new Tili(); t.talleta(50); return t.nosta(80) === false && t.saldo === 50 && t.nosta(20) === true && t.saldo === 30; })()'
+    examples:
+      - code: |
+          const t = new Tili();
+          t.talleta(50);
+          t.nosta(80)
+        result: 'false'
+      - code: |
+          const t = new Tili();
+          t.talleta(50);
+          t.nosta(20)
+        result: 'true'
+      - code: |
+          const t = new Tili();
+          t.talleta(50);
+          t.nosta(80);
+          t.nosta(20);
+          t.saldo
+        result: '30'
     solution: |
       class Tili {
         constructor() {
@@ -280,10 +344,29 @@ cards:
         }
       }
   - id: js-class-todo
-    prompt: 'Luo luokka `Tehtavalista`, jolla on taulukko `tehtavat`. Sen metodi `lisaa(teksti)` lisää olion `{ teksti, tehty: false }`, `merkitse(indeksi)` merkitsee sen kohdan tehtävän tehdyksi ja `jaljella()` palauttaa, montako tehtävää on tekemättä.'
+    prompt: 'Luo luokka `Tehtavalista`, joka pitää listaa tehtävistä, osaa merkitä ne tehdyiksi ja kertoo, montako on jäljellä.'
+    steps:
+      - 'Aseta konstruktorissa `this.tehtavat`-ominaisuuden arvoksi tyhjä taulukko.'
+      - 'Lisää metodi `lisaa(teksti)`, joka lisää olion `{ teksti, tehty: false }` `this.tehtavat`-taulukkoon.'
+      - 'Lisää metodi `merkitse(indeksi)`, joka asettaa kyseisen indeksin tehtävän `tehty`-arvoksi `true`.'
+      - 'Lisää metodi `jaljella()`, joka palauttaa, monenko tehtävän `tehty` on epätosi (esimerkiksi `filter`-metodilla ja `length`-ominaisuudella).'
     check: test
-    tests:
-      - '(() => { const l = new Tehtavalista(); l.lisaa("kauppa"); l.lisaa("kokkaa"); l.lisaa("syö"); l.merkitse(1); return l.jaljella() === 2 && l.tehtavat[1].tehty === true && l.tehtavat[0].teksti === "kauppa"; })()'
+    examples:
+      - code: |
+          const l = new Tehtavalista();
+          l.lisaa("kauppa");
+          l.lisaa("kokkaa");
+          l.lisaa("syö");
+          l.merkitse(1);
+          l.jaljella()
+        result: '2'
+      - code: |
+          const l = new Tehtavalista();
+          l.lisaa("kauppa");
+          l.lisaa("kokkaa");
+          l.merkitse(1);
+          l.tehtavat
+        result: '[{ teksti: "kauppa", tehty: false }, { teksti: "kokkaa", tehty: true }]'
     solution: |
       class Tehtavalista {
         constructor() {

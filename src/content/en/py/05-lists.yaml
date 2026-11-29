@@ -69,8 +69,8 @@ cards:
   - id: py-list-create
     prompt: 'Create a list `colors` containing the strings `"red"`, `"green"` and `"blue"` in that order.'
     check: test
-    tests:
-      - 'colors == ["red", "green", "blue"]'
+    examples:
+      - { code: 'colors', result: '["red", "green", "blue"]' }
     solution: |
       colors = ["red", "green", "blue"]
   - id: py-list-index
@@ -78,8 +78,8 @@ cards:
     check: test
     setup: |
       names = ["Ada", "Linus", "Grace"]
-    tests:
-      - 'first == "Ada"'
+    examples:
+      - { code: 'first', result: '"Ada"' }
     solution: |
       first = names[0]
   - id: py-list-last
@@ -87,8 +87,8 @@ cards:
     check: test
     setup: |
       queue = ["a", "b", "c", "d"]
-    tests:
-      - 'last == "d"'
+    examples:
+      - { code: 'last', result: '"d"' }
     solution: |
       last = queue[-1]
   - id: py-append
@@ -96,8 +96,8 @@ cards:
     check: test
     setup: |
       numbers = [1, 2, 3]
-    tests:
-      - 'numbers == [1, 2, 3, 4]'
+    examples:
+      - { code: 'numbers', result: '[1, 2, 3, 4]' }
     solution: |
       numbers.append(4)
   - id: py-pop
@@ -105,8 +105,9 @@ cards:
     check: test
     setup: |
       stack = [1, 2, 3]
-    tests:
-      - 'removed == 3 and stack == [1, 2]'
+    examples:
+      - { code: 'removed', result: '3' }
+      - { code: 'stack', result: '[1, 2]' }
     solution: |
       removed = stack.pop()
   - id: py-in-list
@@ -114,8 +115,8 @@ cards:
     check: test
     setup: |
       animals = ["dog", "cat"]
-    tests:
-      - 'found is True'
+    examples:
+      - { code: 'found', result: 'True' }
     solution: |
       found = "cat" in animals
   - id: py-list-len
@@ -123,8 +124,8 @@ cards:
     check: test
     setup: |
       tasks = ["clean", "code", "sleep"]
-    tests:
-      - 'count == 3'
+    examples:
+      - { code: 'count', result: '3' }
     solution: |
       count = len(tasks)
   - id: py-sorted
@@ -132,9 +133,9 @@ cards:
     check: test
     setup: |
       numbers = [10, 1, 5, 100]
-    tests:
-      - 'ordered == [1, 5, 10, 100]'
-      - 'numbers == [10, 1, 5, 100]'
+    examples:
+      - { code: 'ordered', result: '[1, 5, 10, 100]' }
+      - { code: 'numbers', result: '[10, 1, 5, 100]' }
     solution: |
       ordered = sorted(numbers)
   - id: py-sum
@@ -142,8 +143,8 @@ cards:
     check: test
     setup: |
       numbers = [4, 8, 15, 16]
-    tests:
-      - 'total == 43'
+    examples:
+      - { code: 'total', result: '43' }
     solution: |
       total = sum(numbers)
   - id: py-tuple-unpack
@@ -151,38 +152,49 @@ cards:
     check: test
     setup: |
       point = (3, 7)
-    tests:
-      - 'x == 3 and y == 7'
+    examples:
+      - { code: 'x', result: '3' }
+      - { code: 'y', result: '7' }
     solution: |
       x, y = point
   - id: py-list-add-unique
     prompt: 'Add `item` to the end of the list `shopping`, but only if the list doesn''t already contain it.'
+    steps:
+      - 'If `item` is **not** in `shopping` (`item not in shopping`), append `item` to `shopping`.'
     check: test
     setup: |
       shopping = ["milk", "bread"]
       item = "eggs"
-    tests:
-      - 'shopping == ["milk", "bread", "eggs"]'
+    examples:
+      - { code: 'shopping', result: '["milk", "bread", "eggs"]' }
     solution: |
       if item not in shopping:
           shopping.append(item)
   - id: py-list-average-passed
     prompt: 'Create a variable `average` with the average of the list `scores` (use `sum` and `len`), and a variable `passed` that is true when the average is at least 50.'
+    steps:
+      - 'Create a variable `average` with the value `sum(scores) / len(scores)`.'
+      - 'Create a variable `passed` that is true when `average` is at least `50`.'
     check: test
     setup: |
       scores = [40, 75, 90, 30]
-    tests:
-      - 'average == 58.75 and passed == True'
+    examples:
+      - { code: 'average', result: '58.75' }
+      - { code: 'passed', result: 'True' }
     solution: |
       average = sum(scores) / len(scores)
       passed = average >= 50
   - id: py-list-first-last-word
-    prompt: 'Split the string `sentence` into a list `words`, then create a variable `summary` like `"first: Ada, last: Grace"` from its first and last word.'
+    prompt: 'Split `sentence` into a list `words`, then create a `summary` of its first and last word, like `"first: Ada, last: Grace"`.'
+    steps:
+      - 'Create a variable `words` with the value `sentence.split()`.'
+      - 'Create a variable `summary` with an f-string that uses `words[0]` and `words[-1]`.'
     check: test
     setup: |
       sentence = "Ada Linus Grace"
-    tests:
-      - 'words == ["Ada", "Linus", "Grace"] and summary == "first: Ada, last: Grace"'
+    examples:
+      - { code: 'words', result: '["Ada", "Linus", "Grace"]' }
+      - { code: 'summary', result: '"first: Ada, last: Grace"' }
     solution: |
       words = sentence.split()
       summary = f"first: {words[0]}, last: {words[-1]}"

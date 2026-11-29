@@ -82,31 +82,48 @@ exercises:
 cards:
   - id: js-for-count
     prompt: Tulosta for-silmukalla luvut 1–5, jokainen omalle rivilleen.
+    steps:
+      - 'Aloita for-silmukka lauseella `let i = 1`.'
+      - 'Jatka niin kauan kuin `i <= 5`, ja kasvata `i`:tä yhdellä joka kierroksen jälkeen (`i++`).'
+      - - 'Silmukan sisällä:'
+        - 'Tulosta `i`.'
     check: test
-    tests:
-      - '__logs.join(",") === "1,2,3,4,5"'
+    output: |
+      1
+      2
+      3
+      4
+      5
     solution: |
       for (let i = 1; i <= 5; i++) {
         console.log(i);
       }
   - id: js-for-of
     prompt: Tulosta for...of-silmukalla jokainen taulukon `nimet` nimi.
+    steps:
+      - 'Jokaiselle `nimi`-alkiolle taulukossa `nimet`:'
+      - - 'Tulosta `nimi`.'
     check: test
     setup: |
       const nimet = ["Ada", "Linus"];
-    tests:
-      - '__logs.join(",") === "Ada,Linus"'
+    output: |
+      Ada
+      Linus
     solution: |
       for (const nimi of nimet) {
         console.log(nimi);
       }
   - id: js-loop-sum
     prompt: Laske taulukon `luvut` alkioiden summa silmukalla muuttujaan `summa`.
+    steps:
+      - 'Luo muuttuja `summa`, jonka arvo on `0`.'
+      - 'Jokaiselle `luku`-alkiolle taulukossa `luvut`:'
+      - - 'Lisää `luku` summaan (`summa += luku`).'
     check: test
     setup: |
       const luvut = [4, 8, 15, 16];
-    tests:
-      - 'summa === 43'
+    examples:
+      - { code: 'summa', result: '43' }
     solution: |
       let summa = 0;
       for (const luku of luvut) {
@@ -114,11 +131,15 @@ cards:
       }
   - id: js-loop-count-even
     prompt: Laske muuttujaan `parilliset`, montako parillista lukua taulukossa `luvut` on.
+    steps:
+      - 'Luo muuttuja `parilliset`, jonka arvo on `0`.'
+      - 'Jokaiselle `luku`-alkiolle taulukossa `luvut`:'
+      - - 'Jos `luku % 2` on yhtä kuin `0`, kasvata `parilliset`-muuttujaa yhdellä.'
     check: test
     setup: |
       const luvut = [1, 2, 3, 4, 6];
-    tests:
-      - 'parilliset === 3'
+    examples:
+      - { code: 'parilliset', result: '3' }
     solution: |
       let parilliset = 0;
       for (const luku of luvut) {
@@ -128,19 +149,32 @@ cards:
       }
   - id: js-for-down
     prompt: Tulosta silmukalla luvut 10, 8, 6, 4 ja 2 tässä järjestyksessä.
+    steps:
+      - 'Aloita for-silmukka lauseella `let i = 10`.'
+      - 'Jatka niin kauan kuin `i > 0`, ja vähennä `i`:stä kaksi joka kierroksen jälkeen (`i -= 2`).'
+      - - 'Silmukan sisällä: tulosta `i`.'
     check: test
-    tests:
-      - '__logs.join(",") === "10,8,6,4,2"'
+    output: |
+      10
+      8
+      6
+      4
+      2
     solution: |
       for (let i = 10; i > 0; i -= 2) {
         console.log(i);
       }
   - id: js-loop-find-index
-    prompt: Kirjoita funktio `etsi(taulukko, haettava)`, joka palauttaa haettavan alkion indeksin silmukalla, tai `-1`, jos alkiota ei löydy.
+    prompt: 'Kirjoita funktio `etsi(taulukko, haettava)`, joka palauttaa `haettava`-alkion indeksin, tai `-1`, jos alkiota ei ole. Käytä silmukkaa, älä `indexOf`-metodia.'
+    steps:
+      - 'Käy indeksit läpi: `for (let i = 0; i < taulukko.length; i++)`.'
+      - - 'Jos `taulukko[i]` on yhtä kuin `haettava`, palauta `i`.'
+      - 'Silmukan jälkeen (mitään ei löytynyt) palauta `-1`.'
     check: test
+    examples:
+      - { code: 'etsi([5, 7, 9], 9)', result: '2' }
+      - { code: 'etsi([1], 3)', result: '-1' }
     tests:
-      - 'etsi([5, 7, 9], 9) === 2'
-      - 'etsi([1], 3) === -1'
       - '!String(etsi).includes("indexOf")'
     solution: |
       function etsi(taulukko, haettava) {
@@ -153,9 +187,16 @@ cards:
       }
   - id: js-while-countdown
     prompt: Tulosta while-silmukalla luvut `3`, `2` ja `1` tässä järjestyksessä.
+    steps:
+      - 'Luo muuttuja `i`, jonka arvo on `3`.'
+      - 'Niin kauan kuin `i` on suurempi kuin `0`:'
+      - - 'Tulosta `i`.'
+        - 'Vähennä `i`:stä yksi (`i--`).'
     check: test
-    tests:
-      - '__logs.join(",") === "3,2,1"'
+    output: |
+      3
+      2
+      1
     solution: |
       let i = 3;
       while (i > 0) {
@@ -164,11 +205,15 @@ cards:
       }
   - id: js-loop-max
     prompt: Etsi silmukalla taulukon `luvut` suurin luku muuttujaan `suurin`. Älä käytä `Math.max`-funktiota.
+    steps:
+      - 'Luo muuttuja `suurin`, jonka arvo on `luvut[0]`.'
+      - 'Jokaiselle `luku`-alkiolle taulukossa `luvut`:'
+      - - 'Jos `luku` on suurempi kuin `suurin`, aseta `suurin`-muuttujan arvoksi `luku`.'
     check: test
     setup: |
       const luvut = [3, 17, 8, 12];
-    tests:
-      - 'suurin === 17'
+    examples:
+      - { code: 'suurin', result: '17' }
     solution: |
       let suurin = luvut[0];
       for (const luku of luvut) {
@@ -178,11 +223,16 @@ cards:
       }
   - id: js-loop-break
     prompt: Tulosta taulukon `luvut` alkiot järjestyksessä, mutta lopeta silmukka `break`-lauseella heti, kun vastaan tulee negatiivinen luku.
+    steps:
+      - 'Jokaiselle `luku`-alkiolle taulukossa `luvut`:'
+      - - 'Jos `luku` on pienempi kuin `0`, lopeta silmukka `break`-lauseella.'
+        - 'Muuten tulosta `luku`.'
     check: test
     setup: |
       const luvut = [4, 7, -1, 9];
-    tests:
-      - '__logs.join(",") === "4,7"'
+    output: |
+      4
+      7
     solution: |
       for (const luku of luvut) {
         if (luku < 0) {
@@ -192,11 +242,15 @@ cards:
       }
   - id: js-loop-chars
     prompt: Laske silmukalla, montako `"a"`-kirjainta merkkijonossa `sana` on, ja tallenna määrä muuttujaan `maara`.
+    steps:
+      - 'Luo muuttuja `maara`, jonka arvo on `0`.'
+      - 'Jokaiselle `kirjain`-merkille merkkijonossa `sana`:'
+      - - 'Jos `kirjain` on yhtä kuin `"a"`, kasvata `maara`-muuttujaa yhdellä.'
     check: test
     setup: |
       const sana = "banaani";
-    tests:
-      - 'maara === 3'
+    examples:
+      - { code: 'maara', result: '3' }
     solution: |
       let maara = 0;
       for (const kirjain of sana) {
@@ -205,10 +259,30 @@ cards:
         }
       }
   - id: js-loop-fizzbuzz
-    prompt: 'Tulosta silmukalla luvut 1–15, mutta tulosta 3:lla jaollisten lukujen tilalle `Fizz`, 5:llä jaollisten tilalle `Buzz` ja molemmilla jaollisten tilalle `FizzBuzz`.'
+    prompt: 'Tulosta silmukalla luvut 1–15, mutta korvaa 3:lla jaolliset sanalla `Fizz`, 5:llä jaolliset sanalla `Buzz` ja molemmilla jaolliset sanalla `FizzBuzz`.'
+    steps:
+      - 'Käy `i` läpi luvusta `1` lukuun `15`.'
+      - - 'Jos `i % 15` on `0`, tulosta `"FizzBuzz"`.'
+        - 'Muuten, jos `i % 3` on `0`, tulosta `"Fizz"`.'
+        - 'Muuten, jos `i % 5` on `0`, tulosta `"Buzz"`.'
+        - 'Muuten tulosta `i`.'
     check: test
-    tests:
-      - '__logs.join(",") === "1,2,Fizz,4,Buzz,Fizz,7,8,Fizz,Buzz,11,Fizz,13,14,FizzBuzz"'
+    output: |
+      1
+      2
+      Fizz
+      4
+      Buzz
+      Fizz
+      7
+      8
+      Fizz
+      Buzz
+      11
+      Fizz
+      13
+      14
+      FizzBuzz
     solution: |
       for (let i = 1; i <= 15; i++) {
         if (i % 15 === 0) {
@@ -222,11 +296,16 @@ cards:
         }
       }
   - id: js-loop-sum-positive
-    prompt: 'Kirjoita funktio `positiivistenSumma(luvut)`, joka laskee silmukalla yhteen vain taulukon positiiviset luvut ja palauttaa summan.'
+    prompt: 'Kirjoita funktio `positiivistenSumma(luvut)`, joka palauttaa taulukon positiivisten lukujen summan.'
+    steps:
+      - 'Luo muuttuja `summa`, jonka arvo on `0`.'
+      - 'Jokaiselle `n`-alkiolle taulukossa `luvut`:'
+      - - 'Jos `n` on suurempi kuin `0`, lisää `n` summaan.'
+      - 'Palauta `summa`.'
     check: test
-    tests:
-      - 'positiivistenSumma([3, -2, 5, -1]) === 8'
-      - 'positiivistenSumma([-1, -2]) === 0'
+    examples:
+      - { code: 'positiivistenSumma([3, -2, 5, -1])', result: '8' }
+      - { code: 'positiivistenSumma([-1, -2])', result: '0' }
     solution: |
       function positiivistenSumma(luvut) {
         let summa = 0;
@@ -238,11 +317,16 @@ cards:
         return summa;
       }
   - id: js-loop-longest-word
-    prompt: 'Kirjoita funktio `pisinSana(lause)`, joka jakaa lauseen sanoiksi ja palauttaa silmukalla niistä pisimmän. Jos useampi on yhtä pitkä, palauta ensimmäinen.'
+    prompt: 'Kirjoita funktio `pisinSana(lause)`, joka palauttaa lauseen pisimmän sanan. Jos useampi on yhtä pitkä, palauta ensimmäinen.'
+    steps:
+      - 'Luo muuttuja `pisin`, jonka arvo on `""`.'
+      - 'Jokaiselle `sana`-alkiolle taulukossa `lause.split(" ")`:'
+      - - 'Jos `sana.length` on suurempi kuin `pisin.length`, aseta `pisin`-muuttujan arvoksi `sana`.'
+      - 'Palauta `pisin`.'
     check: test
-    tests:
-      - 'pisinSana("opin JavaScriptiä tänään") === "JavaScriptiä"'
-      - 'pisinSana("kissa koira") === "kissa"'
+    examples:
+      - { code: 'pisinSana("opin JavaScriptiä tänään")', result: '"JavaScriptiä"' }
+      - { code: 'pisinSana("kissa koira")', result: '"kissa"' }
     solution: |
       function pisinSana(lause) {
         let pisin = "";

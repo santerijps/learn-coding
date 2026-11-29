@@ -90,8 +90,9 @@ cards:
     check: test
     setup: |
       const user = { name: "Ada", age: 36, country: "UK" };
-    tests:
-      - 'name === "Ada" && age === 36'
+    examples:
+      - { code: 'name', result: '"Ada"' }
+      - { code: 'age', result: '36' }
     solution: |
       const { name, age } = user;
   - id: js-destructure-array
@@ -99,8 +100,9 @@ cards:
     check: test
     setup: |
       const point = [3, 7];
-    tests:
-      - 'x === 3 && y === 7'
+    examples:
+      - { code: 'x', result: '3' }
+      - { code: 'y', result: '7' }
     solution: |
       const [x, y] = point;
   - id: js-spread-array
@@ -109,8 +111,8 @@ cards:
     setup: |
       const a = [1, 2];
       const b = [3, 4];
-    tests:
-      - 'JSON.stringify(all) === "[1,2,3,4]"'
+    examples:
+      - { code: 'all', result: '[1, 2, 3, 4]' }
     solution: |
       const all = [...a, ...b];
   - id: js-spread-object
@@ -118,24 +120,26 @@ cards:
     check: test
     setup: |
       const user = { name: "Ada", age: 36 };
+    examples:
+      - { code: 'updated', result: '{ name: "Ada", age: 37 }' }
+      - { code: 'user', result: '{ name: "Ada", age: 36 }' }
     tests:
-      - 'updated.age === 37 && updated.name === "Ada"'
-      - 'user.age === 36 && updated !== user'
+      - 'updated !== user'
     solution: |
       const updated = { ...user, age: 37 };
   - id: js-rest-params
     prompt: Write a function `sumAll(...numbers)` that returns the sum of all its arguments.
     check: test
-    tests:
-      - 'sumAll(1, 2, 3) === 6'
-      - 'sumAll() === 0'
+    examples:
+      - { code: 'sumAll(1, 2, 3)', result: '6' }
+      - { code: 'sumAll()', result: '0' }
     solution: |
       const sumAll = (...numbers) => numbers.reduce((s, x) => s + x, 0);
   - id: js-destructure-params
-    prompt: 'Write a function `introduce` that destructures the fields `name` and `job` from its parameter object and returns the string `"<name> is a <job>"`.'
+    prompt: 'Write a function `introduce({ name, job })` that destructures `name` and `job` from its parameter object and returns a string like `"Ada is a programmer"`.'
     check: test
-    tests:
-      - 'introduce({ name: "Ada", job: "programmer" }) === "Ada is a programmer"'
+    examples:
+      - { code: 'introduce({ name: "Ada", job: "programmer" })', result: '"Ada is a programmer"' }
     solution: |
       function introduce({ name, job }) {
         return `${name} is a ${job}`;
@@ -146,8 +150,9 @@ cards:
     setup: |
       let a = 1;
       let b = 2;
-    tests:
-      - 'a === 2 && b === 1'
+    examples:
+      - { code: 'a', result: '2' }
+      - { code: 'b', result: '1' }
     solution: |
       [a, b] = [b, a];
   - id: js-destructure-default
@@ -155,8 +160,8 @@ cards:
     check: test
     setup: |
       const settings = { language: "en" };
-    tests:
-      - 'theme === "light"'
+    examples:
+      - { code: 'theme', result: '"light"' }
     solution: |
       const { theme = "light" } = settings;
   - id: js-destructure-rename
@@ -164,8 +169,8 @@ cards:
     check: test
     setup: |
       const user = { name: "Ada" };
-    tests:
-      - 'userName === "Ada"'
+    examples:
+      - { code: 'userName', result: '"Ada"' }
     solution: |
       const { name: userName } = user;
   - id: js-spread-copy-array
@@ -173,15 +178,22 @@ cards:
     check: test
     setup: |
       const original = [1, 2, 3];
+    examples:
+      - { code: 'copy', result: '[1, 2, 3]' }
     tests:
-      - 'JSON.stringify(copy) === "[1,2,3]" && copy !== original'
+      - 'copy !== original'
     solution: |
       const copy = [...original];
   - id: js-destructure-oldest
-    prompt: 'Write a function `oldest(users)` that returns the name of the oldest user. Destructure `name` and `age` in the loop: `for (const { name, age } of users)`.'
+    prompt: 'Write a function `oldest(users)` that returns the name of the oldest user.'
+    steps:
+      - 'Create a variable `oldestName` with the value `""` and a variable `highest` with the value `-1`.'
+      - 'Loop over the users and destructure each one: `for (const { name, age } of users)`.'
+      - - 'If `age` is greater than `highest`, set `highest` to `age` and `oldestName` to `name`.'
+      - 'Return `oldestName`.'
     check: test
-    tests:
-      - 'oldest([{ name: "Ada", age: 36 }, { name: "Grace", age: 45 }, { name: "Tim", age: 12 }]) === "Grace"'
+    examples:
+      - { code: 'oldest([{ name: "Ada", age: 36 }, { name: "Grace", age: 45 }, { name: "Tim", age: 12 }])', result: '"Grace"' }
     solution: |
       function oldest(users) {
         let oldestName = "";
@@ -195,24 +207,33 @@ cards:
         return oldestName;
       }
   - id: js-destructure-min-max
-    prompt: 'Write a function `minMax(numbers)` that returns the array `[smallest, largest]`, using `Math.min` and `Math.max` with spread. Then unpack `low` and `high` from `minMax(scores)`.'
+    prompt: 'Write a function `minMax(numbers)` that returns the array `[smallest, largest]`. Then unpack `low` and `high` from `minMax(scores)`.'
+    steps:
+      - 'In `minMax`, return `[Math.min(...numbers), Math.max(...numbers)]`.'
+      - 'After the function, write `const [low, high] = minMax(scores);`'
     check: test
     setup: |
       const scores = [7, 2, 9, 4];
-    tests:
-      - 'low === 2 && high === 9'
-      - 'minMax([5, -1]).join(",") === "-1,5"'
+    examples:
+      - { code: 'minMax([5, -1])', result: '[-1, 5]' }
+      - { code: 'low', result: '2' }
+      - { code: 'high', result: '9' }
     solution: |
       function minMax(numbers) {
         return [Math.min(...numbers), Math.max(...numbers)];
       }
       const [low, high] = minMax(scores);
   - id: js-destructure-add-item
-    prompt: 'Write a function `addItem(cart, item)` that returns a new array with `item` at the end, without changing `cart`. The added item gets `quantity: 1` unless it already has a quantity.'
+    prompt: 'Write a function `addItem(cart, item)` that returns a **new** array with `item` added to the end. The item gets `quantity: 1` unless it already has a quantity.'
+    steps:
+      - 'Make the new item: `{ quantity: 1, ...item }` (a `quantity` in `item` overrides the `1`).'
+      - 'Return a new array with the old items and the new one: `[...cart, { quantity: 1, ...item }]`. `cart` itself doesn''t change.'
     check: test
+    examples:
+      - { code: 'addItem([], { name: "tea" })', result: '[{ name: "tea", quantity: 1 }]' }
+      - { code: 'addItem([{ name: "tea", quantity: 1 }], { name: "cake", quantity: 3 })', result: '[{ name: "tea", quantity: 1 }, { name: "cake", quantity: 3 }]' }
     tests:
-      - '(() => { const cart = []; const next = addItem(cart, { name: "tea" }); return cart.length === 0 && next.length === 1 && next[0].name === "tea" && next[0].quantity === 1; })()'
-      - 'addItem([], { name: "tea", quantity: 3 })[0].quantity === 3'
+      - '(() => { const cart = []; addItem(cart, { name: "tea" }); return cart.length === 0; })()'
     solution: |
       function addItem(cart, item) {
         return [...cart, { quantity: 1, ...item }];

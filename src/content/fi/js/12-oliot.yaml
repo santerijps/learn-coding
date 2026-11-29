@@ -90,8 +90,8 @@ cards:
   - id: js-object-create
     prompt: 'Luo olio `kayttaja`, jolla on ominaisuudet `nimi` (arvo `"Ada"`) ja `ika` (arvo `36`).'
     check: test
-    tests:
-      - 'kayttaja.nimi === "Ada" && kayttaja.ika === 36'
+    examples:
+      - { code: 'kayttaja', result: '{ nimi: "Ada", ika: 36 }' }
     solution: |
       const kayttaja = { nimi: "Ada", ika: 36 };
   - id: js-object-read
@@ -99,8 +99,8 @@ cards:
     check: test
     setup: |
       const tuote = { nimi: "Kahvi", hinta: 4.5 };
-    tests:
-      - 'hinta === 4.5'
+    examples:
+      - { code: 'hinta', result: '4.5' }
     solution: |
       const hinta = tuote.hinta;
   - id: js-object-add
@@ -108,8 +108,8 @@ cards:
     check: test
     setup: |
       const auto = { merkki: "Volvo" };
-    tests:
-      - 'auto.vari === "punainen" && auto.merkki === "Volvo"'
+    examples:
+      - { code: 'auto', result: '{ merkki: "Volvo", vari: "punainen" }' }
     solution: |
       auto.vari = "punainen";
   - id: js-object-bracket
@@ -118,8 +118,8 @@ cards:
     setup: |
       const henkilo = { nimi: "Linus", kaupunki: "Helsinki" };
       const kentta = "kaupunki";
-    tests:
-      - 'arvo === "Helsinki"'
+    examples:
+      - { code: 'arvo', result: '"Helsinki"' }
     solution: |
       const arvo = henkilo[kentta];
   - id: js-object-keys
@@ -127,8 +127,8 @@ cards:
     check: test
     setup: |
       const asetukset = { teema: "tumma", kieli: "fi" };
-    tests:
-      - 'JSON.stringify(avaimet) === JSON.stringify(["teema", "kieli"])'
+    examples:
+      - { code: 'avaimet', result: '["teema", "kieli"]' }
     solution: |
       const avaimet = Object.keys(asetukset);
   - id: js-find-object
@@ -139,15 +139,23 @@ cards:
         { nimi: "Ada", ika: 36 },
         { nimi: "Grace", ika: 45 },
       ];
-    tests:
-      - 'grace === kayttajat[1]'
+    examples:
+      - { code: 'grace', result: 'kayttajat[1]' }
     solution: |
       const grace = kayttajat.find((k) => k.nimi === "Grace");
   - id: js-object-method
     prompt: Luo olio `laskuri`, jolla on ominaisuus `arvo` (alkuarvo `0`) ja metodi `kasvata()`, joka kasvattaa arvoa yhdellä.
+    steps:
+      - 'Luo olio `laskuri`, jolla on ominaisuus `arvo: 0`.'
+      - 'Lisää olioon metodi `kasvata()`.'
+      - - 'Kasvata metodin sisällä `this.arvo`-ominaisuutta yhdellä.'
     check: test
-    tests:
-      - '(laskuri.kasvata(), laskuri.kasvata(), laskuri.arvo === 2)'
+    examples:
+      - code: |
+          laskuri.kasvata();
+          laskuri.kasvata();
+          laskuri.arvo
+        result: '2'
     solution: |
       const laskuri = {
         arvo: 0,
@@ -161,8 +169,8 @@ cards:
     setup: |
       const nimi = "Linus";
       const ika = 54;
-    tests:
-      - 'henkilo.nimi === "Linus" && henkilo.ika === 54'
+    examples:
+      - { code: 'henkilo', result: '{ nimi: "Linus", ika: 54 }' }
     solution: |
       const henkilo = { nimi, ika };
   - id: js-object-delete
@@ -170,8 +178,8 @@ cards:
     check: test
     setup: |
       const kayttaja = { nimi: "Ada", salasana: "1234" };
-    tests:
-      - '!("salasana" in kayttaja) && kayttaja.nimi === "Ada"'
+    examples:
+      - { code: 'kayttaja', result: '{ nimi: "Ada" }' }
     solution: |
       delete kayttaja.salasana;
   - id: js-optional-chaining
@@ -179,16 +187,21 @@ cards:
     check: test
     setup: |
       const kayttaja = { nimi: "Ada" };
-    tests:
-      - 'katu === undefined'
+    examples:
+      - { code: 'katu', result: 'undefined' }
     solution: |
       const katu = kayttaja.osoite?.katu;
   - id: js-object-cart-total
-    prompt: 'Kirjoita funktio `ostoskorinSumma(kori)`, joka palauttaa taulukon `kori` loppusumman. Jokainen tuote on olio, jolla on ominaisuudet `hinta` ja `maara`.'
+    prompt: 'Kirjoita funktio `ostoskorinSumma(kori)`, joka palauttaa `kori`-taulukon tuotteiden yhteishinnan. Jokaisella tuotteella on `hinta` ja `maara`.'
+    steps:
+      - 'Luo muuttuja `yhteensa`, jonka arvo on `0`.'
+      - 'Jokaiselle `tuote`-alkiolle taulukossa `kori`:'
+      - - 'Lisää `tuote.hinta * tuote.maara` muuttujaan `yhteensa`.'
+      - 'Palauta `yhteensa`.'
     check: test
-    tests:
-      - 'ostoskorinSumma([{ hinta: 2, maara: 3 }, { hinta: 5, maara: 1 }]) === 11'
-      - 'ostoskorinSumma([]) === 0'
+    examples:
+      - { code: 'ostoskorinSumma([{ hinta: 2, maara: 3 }, { hinta: 5, maara: 1 }])', result: '11' }
+      - { code: 'ostoskorinSumma([])', result: '0' }
     solution: |
       function ostoskorinSumma(kori) {
         let yhteensa = 0;
@@ -199,6 +212,10 @@ cards:
       }
   - id: js-object-adult-names
     prompt: 'Luo taulukko `aikuiset`, jossa on `kayttajat`-taulukon vähintään 18-vuotiaiden käyttäjien nimet. Käytä `filter`- ja `map`-metodeja.'
+    steps:
+      - 'Pidä `filter`-metodilla vain käyttäjät, joiden `ika` on vähintään `18`.'
+      - 'Ota jokaiselta `nimi` `map`-metodilla.'
+      - 'Tallenna tulos vakioon `aikuiset`.'
     check: test
     setup: |
       const kayttajat = [
@@ -206,15 +223,22 @@ cards:
         { nimi: "Tim", ika: 12 },
         { nimi: "Grace", ika: 18 },
       ];
-    tests:
-      - 'aikuiset.join(",") === "Ada,Grace"'
+    examples:
+      - { code: 'aikuiset', result: '["Ada", "Grace"]' }
     solution: |
       const aikuiset = kayttajat.filter((k) => k.ika >= 18).map((k) => k.nimi);
   - id: js-object-count-words
-    prompt: 'Kirjoita funktio `laskeSanat(sanat)`, joka palauttaa olion, joka kertoo, montako kertaa kukin sana esiintyy taulukossa: `laskeSanat(["a", "b", "a"])` palauttaa `{ a: 2, b: 1 }`.'
+    prompt: 'Kirjoita funktio `laskeSanat(sanat)`, joka palauttaa olion, joka kertoo, montako kertaa kukin sana esiintyy taulukossa.'
+    steps:
+      - 'Luo tyhjä olio `maarat`.'
+      - 'Jokaiselle `sana`-alkiolle taulukossa `sanat`:'
+      - - 'Jos `maarat[sana]` on jo olemassa, kasvata sitä yhdellä.'
+        - 'Muuten aseta `maarat[sana]`-arvoksi `1`.'
+      - 'Palauta `maarat`.'
     check: test
-    tests:
-      - '(() => { const m = laskeSanat(["a", "b", "a"]); return m.a === 2 && m.b === 1 && Object.keys(m).length === 2; })()'
+    examples:
+      - { code: 'laskeSanat(["a", "b", "a"])', result: '{ a: 2, b: 1 }' }
+      - { code: 'laskeSanat([])', result: '{}' }
     solution: |
       function laskeSanat(sanat) {
         const maarat = {};

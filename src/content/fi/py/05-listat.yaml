@@ -69,8 +69,8 @@ cards:
   - id: py-list-create
     prompt: 'Luo lista `varit`, jossa ovat merkkijonot `"punainen"`, `"vihreä"` ja `"sininen"` tässä järjestyksessä.'
     check: test
-    tests:
-      - 'varit == ["punainen", "vihreä", "sininen"]'
+    examples:
+      - { code: 'varit', result: '["punainen", "vihreä", "sininen"]' }
     solution: |
       varit = ["punainen", "vihreä", "sininen"]
   - id: py-list-index
@@ -78,8 +78,8 @@ cards:
     check: test
     setup: |
       nimet = ["Ada", "Linus", "Grace"]
-    tests:
-      - 'eka == "Ada"'
+    examples:
+      - { code: 'eka', result: '"Ada"' }
     solution: |
       eka = nimet[0]
   - id: py-list-last
@@ -87,8 +87,8 @@ cards:
     check: test
     setup: |
       jono = ["a", "b", "c", "d"]
-    tests:
-      - 'viimeinen == "d"'
+    examples:
+      - { code: 'viimeinen', result: '"d"' }
     solution: |
       viimeinen = jono[-1]
   - id: py-append
@@ -96,8 +96,8 @@ cards:
     check: test
     setup: |
       luvut = [1, 2, 3]
-    tests:
-      - 'luvut == [1, 2, 3, 4]'
+    examples:
+      - { code: 'luvut', result: '[1, 2, 3, 4]' }
     solution: |
       luvut.append(4)
   - id: py-pop
@@ -105,8 +105,9 @@ cards:
     check: test
     setup: |
       pino = [1, 2, 3]
-    tests:
-      - 'poistettu == 3 and pino == [1, 2]'
+    examples:
+      - { code: 'poistettu', result: '3' }
+      - { code: 'pino', result: '[1, 2]' }
     solution: |
       poistettu = pino.pop()
   - id: py-in-list
@@ -114,8 +115,8 @@ cards:
     check: test
     setup: |
       elaimet = ["koira", "kissa"]
-    tests:
-      - 'loytyi is True'
+    examples:
+      - { code: 'loytyi', result: 'True' }
     solution: |
       loytyi = "kissa" in elaimet
   - id: py-list-len
@@ -123,8 +124,8 @@ cards:
     check: test
     setup: |
       tehtavat = ["siivoa", "koodaa", "nuku"]
-    tests:
-      - 'maara == 3'
+    examples:
+      - { code: 'maara', result: '3' }
     solution: |
       maara = len(tehtavat)
   - id: py-sorted
@@ -132,9 +133,9 @@ cards:
     check: test
     setup: |
       luvut = [10, 1, 5, 100]
-    tests:
-      - 'jarjestetty == [1, 5, 10, 100]'
-      - 'luvut == [10, 1, 5, 100]'
+    examples:
+      - { code: 'jarjestetty', result: '[1, 5, 10, 100]' }
+      - { code: 'luvut', result: '[10, 1, 5, 100]' }
     solution: |
       jarjestetty = sorted(luvut)
   - id: py-sum
@@ -142,8 +143,8 @@ cards:
     check: test
     setup: |
       luvut = [4, 8, 15, 16]
-    tests:
-      - 'summa == 43'
+    examples:
+      - { code: 'summa', result: '43' }
     solution: |
       summa = sum(luvut)
   - id: py-tuple-unpack
@@ -151,38 +152,49 @@ cards:
     check: test
     setup: |
       piste = (3, 7)
-    tests:
-      - 'x == 3 and y == 7'
+    examples:
+      - { code: 'x', result: '3' }
+      - { code: 'y', result: '7' }
     solution: |
       x, y = piste
   - id: py-list-add-unique
     prompt: 'Lisää `tuote` listan `ostokset` loppuun, mutta vain jos listassa ei vielä ole sitä.'
+    steps:
+      - 'Jos `tuote` **ei** ole listassa `ostokset` (`tuote not in ostokset`), lisää `tuote` listaan metodilla `append`.'
     check: test
     setup: |
       ostokset = ["maito", "leipä"]
       tuote = "munat"
-    tests:
-      - 'ostokset == ["maito", "leipä", "munat"]'
+    examples:
+      - { code: 'ostokset', result: '["maito", "leipä", "munat"]' }
     solution: |
       if tuote not in ostokset:
           ostokset.append(tuote)
   - id: py-list-average-passed
     prompt: 'Luo muuttuja `keskiarvo`, jossa on listan `pisteet` keskiarvo (käytä `sum`- ja `len`-funktioita), ja muuttuja `hyvaksytty`, joka on tosi, kun keskiarvo on vähintään 50.'
+    steps:
+      - 'Luo muuttuja `keskiarvo`, jonka arvo on `sum(pisteet) / len(pisteet)`.'
+      - 'Luo muuttuja `hyvaksytty`, joka on tosi, kun `keskiarvo` on vähintään `50`.'
     check: test
     setup: |
       pisteet = [40, 75, 90, 30]
-    tests:
-      - 'keskiarvo == 58.75 and hyvaksytty == True'
+    examples:
+      - { code: 'keskiarvo', result: '58.75' }
+      - { code: 'hyvaksytty', result: 'True' }
     solution: |
       keskiarvo = sum(pisteet) / len(pisteet)
       hyvaksytty = keskiarvo >= 50
   - id: py-list-first-last-word
-    prompt: 'Jaa merkkijono `lause` sanalistaksi `sanat` ja luo sitten muuttuja `yhteenveto`, esimerkiksi `"eka: Ada, vika: Grace"`, sen ensimmäisestä ja viimeisestä sanasta.'
+    prompt: 'Jaa `lause` sanalistaksi `sanat` ja luo sitten `yhteenveto` sen ensimmäisestä ja viimeisestä sanasta, esimerkiksi `"eka: Ada, vika: Grace"`.'
+    steps:
+      - 'Luo muuttuja `sanat`, jonka arvo on `lause.split()`.'
+      - 'Luo muuttuja `yhteenveto` f-merkkijonolla, joka käyttää alkioita `sanat[0]` ja `sanat[-1]`.'
     check: test
     setup: |
       lause = "Ada Linus Grace"
-    tests:
-      - 'sanat == ["Ada", "Linus", "Grace"] and yhteenveto == "eka: Ada, vika: Grace"'
+    examples:
+      - { code: 'sanat', result: '["Ada", "Linus", "Grace"]' }
+      - { code: 'yhteenveto', result: '"eka: Ada, vika: Grace"' }
     solution: |
       sanat = lause.split()
       yhteenveto = f"eka: {sanat[0]}, vika: {sanat[-1]}"

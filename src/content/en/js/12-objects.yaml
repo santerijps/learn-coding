@@ -90,8 +90,8 @@ cards:
   - id: js-object-create
     prompt: 'Create an object `user` with the properties `name` (value `"Ada"`) and `age` (value `36`).'
     check: test
-    tests:
-      - 'user.name === "Ada" && user.age === 36'
+    examples:
+      - { code: 'user', result: '{ name: "Ada", age: 36 }' }
     solution: |
       const user = { name: "Ada", age: 36 };
   - id: js-object-read
@@ -99,8 +99,8 @@ cards:
     check: test
     setup: |
       const product = { name: "Coffee", price: 4.5 };
-    tests:
-      - 'price === 4.5'
+    examples:
+      - { code: 'price', result: '4.5' }
     solution: |
       const price = product.price;
   - id: js-object-add
@@ -108,8 +108,8 @@ cards:
     check: test
     setup: |
       const car = { make: "Volvo" };
-    tests:
-      - 'car.color === "red" && car.make === "Volvo"'
+    examples:
+      - { code: 'car', result: '{ make: "Volvo", color: "red" }' }
     solution: |
       car.color = "red";
   - id: js-object-bracket
@@ -118,8 +118,8 @@ cards:
     setup: |
       const person = { name: "Linus", city: "Helsinki" };
       const field = "city";
-    tests:
-      - 'value === "Helsinki"'
+    examples:
+      - { code: 'value', result: '"Helsinki"' }
     solution: |
       const value = person[field];
   - id: js-object-keys
@@ -127,8 +127,8 @@ cards:
     check: test
     setup: |
       const settings = { theme: "dark", language: "en" };
-    tests:
-      - 'JSON.stringify(keys) === JSON.stringify(["theme", "language"])'
+    examples:
+      - { code: 'keys', result: '["theme", "language"]' }
     solution: |
       const keys = Object.keys(settings);
   - id: js-find-object
@@ -139,15 +139,23 @@ cards:
         { name: "Ada", age: 36 },
         { name: "Grace", age: 45 },
       ];
-    tests:
-      - 'grace === users[1]'
+    examples:
+      - { code: 'grace', result: 'users[1]' }
     solution: |
       const grace = users.find((u) => u.name === "Grace");
   - id: js-object-method
     prompt: Create an object `counter` with a property `value` (starting at `0`) and a method `increment()` that increases the value by one.
+    steps:
+      - 'Create an object `counter` with the property `value: 0`.'
+      - 'Add a method `increment()` to the object.'
+      - - 'Inside the method, increase `this.value` by one.'
     check: test
-    tests:
-      - '(counter.increment(), counter.increment(), counter.value === 2)'
+    examples:
+      - code: |
+          counter.increment();
+          counter.increment();
+          counter.value
+        result: '2'
     solution: |
       const counter = {
         value: 0,
@@ -161,8 +169,8 @@ cards:
     setup: |
       const name = "Linus";
       const age = 54;
-    tests:
-      - 'person.name === "Linus" && person.age === 54'
+    examples:
+      - { code: 'person', result: '{ name: "Linus", age: 54 }' }
     solution: |
       const person = { name, age };
   - id: js-object-delete
@@ -170,8 +178,8 @@ cards:
     check: test
     setup: |
       const user = { name: "Ada", password: "1234" };
-    tests:
-      - '!("password" in user) && user.name === "Ada"'
+    examples:
+      - { code: 'user', result: '{ name: "Ada" }' }
     solution: |
       delete user.password;
   - id: js-optional-chaining
@@ -179,16 +187,21 @@ cards:
     check: test
     setup: |
       const user = { name: "Ada" };
-    tests:
-      - 'street === undefined'
+    examples:
+      - { code: 'street', result: 'undefined' }
     solution: |
       const street = user.address?.street;
   - id: js-object-cart-total
-    prompt: 'Write a function `cartTotal(cart)` that returns the total of the array `cart`. Each item is an object with the properties `price` and `quantity`.'
+    prompt: 'Write a function `cartTotal(cart)` that returns the total price of the items in `cart`. Each item has a `price` and a `quantity`.'
+    steps:
+      - 'Create a variable `total` with the value `0`.'
+      - 'For each `item` of `cart`:'
+      - - 'Add `item.price * item.quantity` to `total`.'
+      - 'Return `total`.'
     check: test
-    tests:
-      - 'cartTotal([{ price: 2, quantity: 3 }, { price: 5, quantity: 1 }]) === 11'
-      - 'cartTotal([]) === 0'
+    examples:
+      - { code: 'cartTotal([{ price: 2, quantity: 3 }, { price: 5, quantity: 1 }])', result: '11' }
+      - { code: 'cartTotal([])', result: '0' }
     solution: |
       function cartTotal(cart) {
         let total = 0;
@@ -199,6 +212,10 @@ cards:
       }
   - id: js-object-adult-names
     prompt: 'Create an array `adults` with the names of the users in `users` who are at least 18. Use `filter` and `map`.'
+    steps:
+      - 'Keep only the users whose `age` is at least `18` with `filter`.'
+      - 'Take each one''s `name` with `map`.'
+      - 'Store the result in a constant `adults`.'
     check: test
     setup: |
       const users = [
@@ -206,15 +223,22 @@ cards:
         { name: "Tim", age: 12 },
         { name: "Grace", age: 18 },
       ];
-    tests:
-      - 'adults.join(",") === "Ada,Grace"'
+    examples:
+      - { code: 'adults', result: '["Ada", "Grace"]' }
     solution: |
       const adults = users.filter((u) => u.age >= 18).map((u) => u.name);
   - id: js-object-count-words
-    prompt: 'Write a function `countWords(words)` that returns an object telling how many times each word appears in the array: `countWords(["a", "b", "a"])` returns `{ a: 2, b: 1 }`.'
+    prompt: 'Write a function `countWords(words)` that returns an object telling how many times each word appears in the array.'
+    steps:
+      - 'Create an empty object `counts`.'
+      - 'For each `word` of `words`:'
+      - - 'If `counts[word]` already exists, add one to it.'
+        - 'Otherwise, set `counts[word]` to `1`.'
+      - 'Return `counts`.'
     check: test
-    tests:
-      - '(() => { const c = countWords(["a", "b", "a"]); return c.a === 2 && c.b === 1 && Object.keys(c).length === 2; })()'
+    examples:
+      - { code: 'countWords(["a", "b", "a"])', result: '{ a: 2, b: 1 }' }
+      - { code: 'countWords([])', result: '{}' }
     solution: |
       function countWords(words) {
         const counts = {};

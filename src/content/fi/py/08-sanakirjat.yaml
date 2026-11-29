@@ -79,8 +79,8 @@ cards:
   - id: py-dict-create
     prompt: 'Luo sanakirja `kayttaja`, jossa avaimen `"nimi"` arvo on `"Ada"` ja avaimen `"ika"` arvo on `36`.'
     check: test
-    tests:
-      - 'kayttaja == {"nimi": "Ada", "ika": 36}'
+    examples:
+      - { code: 'kayttaja', result: '{"nimi": "Ada", "ika": 36}' }
     solution: |
       kayttaja = {"nimi": "Ada", "ika": 36}
   - id: py-dict-read
@@ -88,8 +88,8 @@ cards:
     check: test
     setup: |
       tuote = {"nimi": "Kahvi", "hinta": 4.5}
-    tests:
-      - 'hinta == 4.5'
+    examples:
+      - { code: 'hinta', result: '4.5' }
     solution: |
       hinta = tuote["hinta"]
   - id: py-dict-add
@@ -97,8 +97,8 @@ cards:
     check: test
     setup: |
       auto = {"merkki": "Volvo"}
-    tests:
-      - 'auto == {"merkki": "Volvo", "vari": "punainen"}'
+    examples:
+      - { code: 'auto', result: '{"merkki": "Volvo", "vari": "punainen"}' }
     solution: |
       auto["vari"] = "punainen"
   - id: py-dict-get-default
@@ -106,8 +106,8 @@ cards:
     check: test
     setup: |
       asetukset = {"teema": "tumma"}
-    tests:
-      - 'kieli == "fi"'
+    examples:
+      - { code: 'kieli', result: '"fi"' }
     solution: |
       kieli = asetukset.get("kieli", "fi")
   - id: py-dict-del
@@ -115,8 +115,8 @@ cards:
     check: test
     setup: |
       kayttaja = {"nimi": "Ada", "salasana": "1234"}
-    tests:
-      - 'kayttaja == {"nimi": "Ada"}'
+    examples:
+      - { code: 'kayttaja', result: '{"nimi": "Ada"}' }
     solution: |
       del kayttaja["salasana"]
   - id: py-dict-in
@@ -124,17 +124,21 @@ cards:
     check: test
     setup: |
       kayttaja = {"nimi": "Ada", "email": "ada@example.com"}
-    tests:
-      - 'on_email is True'
+    examples:
+      - { code: 'on_email', result: 'True' }
     solution: |
       on_email = "email" in kayttaja
   - id: py-dict-items
     prompt: 'Tulosta jokainen sanakirjan `hinnat` avain ja arvo muodossa `kahvi 4.5`.'
+    steps:
+      - 'Kirjoita silmukka `for tuote, hinta in hinnat.items():`.'
+      - - 'Tulosta `tuote` ja `hinta` (`print(tuote, hinta)`).'
     check: test
     setup: |
       hinnat = {"kahvi": 4.5, "tee": 3.0}
-    tests:
-      - '__logs == ["kahvi 4.5", "tee 3.0"]'
+    output: |
+      kahvi 4.5
+      tee 3.0
     solution: |
       for tuote, hinta in hinnat.items():
           print(tuote, hinta)
@@ -143,17 +147,21 @@ cards:
     check: test
     setup: |
       asetukset = {"teema": "tumma", "kieli": "fi"}
-    tests:
-      - 'avaimet == ["teema", "kieli"]'
+    examples:
+      - { code: 'avaimet', result: '["teema", "kieli"]' }
     solution: |
       avaimet = list(asetukset.keys())
   - id: py-dict-count
     prompt: Laske sanakirjaan `maarat`, montako kertaa kukin sana esiintyy listassa `sanat`.
+    steps:
+      - 'Luo tyhjä sanakirja `maarat`.'
+      - 'Jokaiselle `sana`-alkiolle listassa `sanat`:'
+      - - 'Aseta `maarat[sana]`-arvoksi `maarat.get(sana, 0) + 1`.'
     check: test
     setup: |
       sanat = ["a", "b", "a"]
-    tests:
-      - 'maarat == {"a": 2, "b": 1}'
+    examples:
+      - { code: 'maarat', result: '{"a": 2, "b": 1}' }
     solution: |
       maarat = {}
       for sana in sanat:
@@ -163,16 +171,21 @@ cards:
     check: test
     setup: |
       luvut = [1, 2, 2, 3, 3, 3]
-    tests:
-      - 'uniikit == {1, 2, 3}'
+    examples:
+      - { code: 'uniikit', result: '{1, 2, 3}' }
     solution: |
       uniikit = set(luvut)
   - id: py-dict-cart-total
-    prompt: 'Kirjoita funktio `ostoskorin_summa(kori)`, joka palauttaa listan `kori` loppusumman. Jokainen tuote on sanakirja, jossa on avaimet `"hinta"` ja `"maara"`.'
+    prompt: 'Kirjoita funktio `ostoskorin_summa(kori)`, joka palauttaa `kori`-listan tuotteiden yhteishinnan. Jokainen tuote on sanakirja, jossa on avaimet `"hinta"` ja `"maara"`.'
+    steps:
+      - 'Luo muuttuja `yhteensa`, jonka arvo on `0`.'
+      - 'Jokaiselle `tuote`-alkiolle listassa `kori`:'
+      - - 'Lisää `tuote["hinta"] * tuote["maara"]` muuttujaan `yhteensa`.'
+      - 'Palauta `yhteensa`.'
     check: test
-    tests:
-      - 'ostoskorin_summa([{"hinta": 2, "maara": 3}, {"hinta": 5, "maara": 1}]) == 11'
-      - 'ostoskorin_summa([]) == 0'
+    examples:
+      - { code: 'ostoskorin_summa([{"hinta": 2, "maara": 3}, {"hinta": 5, "maara": 1}])', result: '11' }
+      - { code: 'ostoskorin_summa([])', result: '0' }
     solution: |
       def ostoskorin_summa(kori):
           yhteensa = 0
@@ -181,6 +194,10 @@ cards:
           return yhteensa
   - id: py-dict-adult-names
     prompt: 'Luo lista `aikuiset`, jossa on `kayttajat`-listan vähintään 18-vuotiaiden käyttäjien nimet. Käytä silmukkaa.'
+    steps:
+      - 'Luo tyhjä lista `aikuiset`.'
+      - 'Jokaiselle `kayttaja`-alkiolle listassa `kayttajat`:'
+      - - 'Jos `kayttaja["ika"]` on vähintään `18`, lisää `kayttaja["nimi"]` listaan `aikuiset`.'
     check: test
     setup: |
       kayttajat = [
@@ -188,18 +205,23 @@ cards:
           {"nimi": "Tim", "ika": 12},
           {"nimi": "Grace", "ika": 18},
       ]
-    tests:
-      - 'aikuiset == ["Ada", "Grace"]'
+    examples:
+      - { code: 'aikuiset', result: '["Ada", "Grace"]' }
     solution: |
       aikuiset = []
       for kayttaja in kayttajat:
           if kayttaja["ika"] >= 18:
               aikuiset.append(kayttaja["nimi"])
   - id: py-dict-word-counts
-    prompt: 'Kirjoita funktio `sanamaarat(lause)`, joka palauttaa sanakirjan siitä, montako kertaa kukin lauseen sana esiintyy. Muunna lause ensin pieniksi kirjaimiksi.'
+    prompt: 'Kirjoita funktio `sanamaarat(lause)`, joka palauttaa sanakirjan siitä, montako kertaa kukin lauseen sana esiintyy, isoista ja pienistä kirjaimista välittämättä.'
+    steps:
+      - 'Luo tyhjä sanakirja `maarat`.'
+      - 'Jokaiselle `sana`-alkiolle listassa `lause.lower().split()`:'
+      - - 'Aseta `maarat[sana]`-arvoksi `maarat.get(sana, 0) + 1`.'
+      - 'Palauta `maarat`.'
     check: test
-    tests:
-      - 'sanamaarat("Kissa ja koira ja kissa") == {"kissa": 2, "ja": 2, "koira": 1}'
+    examples:
+      - { code: 'sanamaarat("Kissa ja koira ja kissa")', result: '{"kissa": 2, "ja": 2, "koira": 1}' }
     solution: |
       def sanamaarat(lause):
           maarat = {}

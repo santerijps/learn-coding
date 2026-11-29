@@ -66,8 +66,8 @@ cards:
     check: test
     setup: |
       const nimi = "Ada";
-    tests:
-      - 'tervehdys === "Hei Ada!"'
+    examples:
+      - { code: 'tervehdys', result: '"Hei Ada!"' }
     solution: |
       const tervehdys = `Hei ${nimi}!`;
   - id: js-string-length
@@ -75,8 +75,8 @@ cards:
     check: test
     setup: |
       const sana = "ohjelmointi";
-    tests:
-      - 'pituus === 11'
+    examples:
+      - { code: 'pituus', result: '11' }
     solution: |
       const pituus = sana.length;
   - id: js-uppercase
@@ -84,8 +84,8 @@ cards:
     check: test
     setup: |
       const huuto = "apua";
-    tests:
-      - 'isona === "APUA"'
+    examples:
+      - { code: 'isona', result: '"APUA"' }
     solution: |
       const isona = huuto.toUpperCase();
   - id: js-includes-string
@@ -93,8 +93,8 @@ cards:
     check: test
     setup: |
       const lause = "Rakastan koodia";
-    tests:
-      - 'loytyi === true'
+    examples:
+      - { code: 'loytyi', result: 'true' }
     solution: |
       const loytyi = lause.includes("koodi");
   - id: js-slice-start
@@ -102,8 +102,8 @@ cards:
     check: test
     setup: |
       const teksti = "JavaScript";
-    tests:
-      - 'alku === "Jav"'
+    examples:
+      - { code: 'alku', result: '"Jav"' }
     solution: |
       const alku = teksti.slice(0, 3);
   - id: js-trim
@@ -111,8 +111,8 @@ cards:
     check: test
     setup: |
       const syote = "  hei  ";
-    tests:
-      - 'siisti === "hei"'
+    examples:
+      - { code: 'siisti', result: '"hei"' }
     solution: |
       const siisti = syote.trim();
   - id: js-lowercase
@@ -120,8 +120,8 @@ cards:
     check: test
     setup: |
       const sahkoposti = "Ada@Example.COM";
-    tests:
-      - 'pienena === "ada@example.com"'
+    examples:
+      - { code: 'pienena', result: '"ada@example.com"' }
     solution: |
       const pienena = sahkoposti.toLowerCase();
   - id: js-starts-with
@@ -129,8 +129,8 @@ cards:
     check: test
     setup: |
       const url = "https://esimerkki.fi";
-    tests:
-      - 'onSuojattu === true'
+    examples:
+      - { code: 'onSuojattu', result: 'true' }
     solution: |
       const onSuojattu = url.startsWith("https");
   - id: js-first-char
@@ -138,8 +138,8 @@ cards:
     check: test
     setup: |
       const nimi = "Grace";
-    tests:
-      - 'alkukirjain === "G"'
+    examples:
+      - { code: 'alkukirjain', result: '"G"' }
     solution: |
       const alkukirjain = nimi[0];
   - id: js-template-expression
@@ -148,36 +148,47 @@ cards:
     setup: |
       const kpl = 3;
       const hinta = 4;
-    tests:
-      - 'kuvaus === "Hinta: 12 €"'
+    examples:
+      - { code: 'kuvaus', result: '"Hinta: 12 €"' }
     solution: |
       const kuvaus = `Hinta: ${kpl * hinta} €`;
   - id: js-str-initials
-    prompt: 'Luo vakio `nimikirjaimet`, jossa on `etunimi`- ja `sukunimi`-merkkijonojen alkukirjaimet isoina ja niiden perässä pisteet: nimille `"ada"` ja `"lovelace"` se on `"A.L."`.'
+    prompt: 'Luo vakio `nimikirjaimet`, jossa on `etunimi`- ja `sukunimi`-merkkijonojen alkukirjaimet isoina, kummankin perässä piste.'
+    steps:
+      - 'Ota kummankin nimen ensimmäinen kirjain: `etunimi[0]` ja `sukunimi[0]`.'
+      - 'Laita ne template literaliin, kummankin perään piste: `` `${…}.${…}.` ``.'
+      - 'Muuta koko merkkijono isoiksi kirjaimiksi metodilla `.toUpperCase()`.'
     check: test
     setup: |
       const etunimi = "ada";
       const sukunimi = "lovelace";
-    tests:
-      - 'nimikirjaimet === "A.L."'
+    examples:
+      - { code: 'nimikirjaimet', result: '"A.L."' }
     solution: |
       const nimikirjaimet = `${etunimi[0]}.${sukunimi[0]}.`.toUpperCase();
   - id: js-str-letter-count
-    prompt: 'Luo merkkijonosta `sana` vakio `kuvaus`, esimerkiksi `"banaani: 7 kirjainta"`. Käytä template literalia ja sanan pituutta.'
+    prompt: 'Luo vakio `kuvaus`, joka kertoo, montako kirjainta merkkijonossa `sana` on, esimerkiksi `"banaani: 7 kirjainta"`.'
+    steps:
+      - 'Käytä template literalia.'
+      - 'Laita alkuun `sana`, sitten `: `, sitten `sana.length` ja lopuksi ` kirjainta`.'
     check: test
     setup: |
       const sana = "banaani";
-    tests:
-      - 'kuvaus === "banaani: 7 kirjainta"'
+    examples:
+      - { code: 'kuvaus', result: '"banaani: 7 kirjainta"' }
     solution: |
       const kuvaus = `${sana}: ${sana.length} kirjainta`;
   - id: js-str-clean-long
     prompt: 'Luo vakio `siisti`, jossa välilyönnit on poistettu `syote`-merkkijonon alusta ja lopusta, ja vakio `onPitka`, joka on tosi, kun `siisti`-merkkijonossa on yli 10 merkkiä.'
+    steps:
+      - 'Luo vakio `siisti`, jonka arvo on `syote.trim()`.'
+      - 'Luo vakio `onPitka`, joka on tosi, kun `siisti.length` on suurempi kuin `10`.'
     check: test
     setup: |
       const syote = "  hei maailma  ";
-    tests:
-      - 'siisti === "hei maailma" && onPitka === true'
+    examples:
+      - { code: 'siisti', result: '"hei maailma"' }
+      - { code: 'onPitka', result: 'true' }
     solution: |
       const siisti = syote.trim();
       const onPitka = siisti.length > 10;
