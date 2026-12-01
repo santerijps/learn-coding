@@ -1,0 +1,174 @@
+id: logic-truth-tellers
+title: Truth-tellers and liars
+summary: Classic island puzzles, solved by assuming something and checking for a contradiction.
+theory: |
+  On an imaginary island live two kinds of people:
+
+  - **Truth-tellers** always tell the truth.
+  - **Liars** always lie: everything they say is false.
+
+  You can't tell them apart by looking, only by what they say.
+
+  ### The method: assume and check
+
+  1. Assume the speaker is a truth-teller. Then what they say is true. Does that lead to a contradiction?
+  2. Assume the speaker is a liar. Then what they say is false. Does that lead to a contradiction?
+  3. An assumption that leads to a contradiction is wrong. If only one is left, that's the answer. If both work, the puzzle can't be decided.
+
+  ### Example
+
+  A says: “We are both liars.”
+
+  - If A were a truth-teller, the sentence would be true and A would be a liar. Contradiction!
+  - So A is a liar, and the sentence is false: they are **not** both liars. A is a liar, so B must be a truth-teller.
+
+  ### Things worth knowing
+
+  - Nobody on the island can say “I am a liar”. A truth-teller would be lying and a liar would be telling the truth.
+  - “I am a truth-teller” can be said by both, so it tells you nothing.
+  - Asked “are you a liar?”, everyone answers “no”.
+
+  This is exactly how you test a guess when debugging: assume it, follow what it implies, and see whether it contradicts what you observe.
+exercises:
+  - type: choice
+    question: "A says: “I am a truth-teller.” What is A?"
+    options: ["A truth-teller", "A liar", "It can't be decided"]
+    answer: 2
+    explanation: A truth-teller would say it truthfully, and a liar would say it as a lie. Both assumptions work.
+  - type: choice
+    question: "A says: “We are both liars.” What are A and B?"
+    options: ["Both are liars", "A is a liar, B is a truth-teller", "A is a truth-teller, B is a liar", "Both are truth-tellers"]
+    answer: 1
+    explanation: A truth-teller can't call themselves a liar, so A lies. Then “both are liars” is false, so B tells the truth.
+  - type: choice
+    question: Can anyone on the island say “I am a liar”?
+    options: ["Only a truth-teller", "Only a liar", "Nobody", "Anyone"]
+    answer: 2
+    explanation: From a truth-teller it would be a lie, and from a liar it would be true. Neither is possible.
+cards:
+  - id: logic-knights-math
+    check: choice
+    given: "A says: “2 + 2 = 5.”"
+    prompt: "What is A?"
+    options: ["A truth-teller", "A liar", "It can't be decided"]
+    answer: 1
+    explanation: The sentence is false, and only a liar says false things.
+  - id: logic-knights-or-true
+    check: choice
+    given: "A says: “I am a liar, or 2 + 2 = 4.”"
+    prompt: "What is A?"
+    options: ["A truth-teller", "A liar", "It can't be decided"]
+    answer: 0
+    explanation: 2 + 2 = 4 is true, so the whole OR sentence is true. Only a truth-teller says true things.
+  - id: logic-knights-accuse-each-other
+    check: choice
+    given: |
+      A says: “B is a liar.”
+
+      B says: “A is a liar.”
+    prompt: "What are they?"
+    options: ["Both truth-tellers", "Both liars", "One of each, but we can't tell which", "A is a truth-teller, B is a liar"]
+    answer: 2
+    explanation: "If A tells the truth, B lies, and B's accusation is a lie, which fits. If A lies, B tells the truth, which fits too. Both lying is impossible: their accusations would then be true."
+  - id: logic-knights-at-least-one
+    check: choice
+    given: "A says: “At least one of us is a liar.”"
+    prompt: "What are A and B?"
+    options: ["Both liars", "A truth-teller, B liar", "A liar, B truth-teller", "Both truth-tellers"]
+    answer: 1
+    explanation: If A were a liar, the sentence would be true, which a liar can't say. So A tells the truth, and the liar must be B.
+  - id: logic-knights-even-question
+    check: choice
+    given: "A truth-teller is asked: “Is 7 an even number?”"
+    prompt: "What do they answer?"
+    options: ["“Yes”", "“No”", "Nothing"]
+    answer: 1
+    explanation: 7 is odd, and a truth-teller answers truthfully.
+  - id: logic-knights-are-you-liar
+    check: choice
+    given: "A liar is asked: “Are you a liar?”"
+    prompt: "What do they answer?"
+    options: ["“Yes”", "“No”", "Nothing"]
+    answer: 1
+    explanation: The true answer is “yes”, so the liar says “no”. A truth-teller would say “no” too.
+  - id: logic-knights-same-kind
+    check: choice
+    given: "A says: “B and I are the same kind.”"
+    prompt: "What do we know for sure?"
+    options: ["A is a truth-teller", "A is a liar", "B is a truth-teller", "B is a liar"]
+    answer: 2
+    explanation: If A tells the truth, B is the same, a truth-teller. If A lies, they are different kinds, so B is a truth-teller. Either way B tells the truth, but A can't be decided.
+  - id: logic-knights-always-lie
+    check: choice
+    given: "Someone says: “I always lie.”"
+    prompt: "Who on the island could say this?"
+    options: ["A truth-teller", "A liar", "Nobody"]
+    answer: 2
+    explanation: It's the same as “I am a liar”. Neither kind can say it.
+  - id: logic-knights-treasure
+    check: choice
+    given: |
+      A says: “I am a truth-teller, and the treasure is in the cave.”
+
+      We know for sure that A is a liar.
+    prompt: "Is the treasure in the cave?"
+    options: ["Yes", "No", "It can't be decided"]
+    answer: 2
+    explanation: A's sentence is false, which only means at least one part is false. The first part already is, so the treasure part can be either way.
+  - id: logic-knights-both-liars-check
+    check: choice
+    given: |
+      A says: “B is a truth-teller.”
+
+      B says: “A and I are different kinds.”
+    prompt: "What are A and B?"
+    options: ["Both truth-tellers", "Both liars", "A truth-teller, B liar", "A liar, B truth-teller"]
+    answer: 1
+    explanation: If A told the truth, B would too, and then they'd have to be different kinds. Contradiction. So A lies, B is a liar, and B's claim (“different kinds”) is false, which fits.
+bonus:
+  - id: logic-knights-exactly-one
+    check: choice
+    given: "A says: “Exactly one of us is a truth-teller.”"
+    prompt: "What is B?"
+    options: ["A truth-teller", "A liar", "It can't be decided"]
+    answer: 1
+    explanation: If A tells the truth, A is the one truth-teller and B lies. If A lies, they aren't exactly one truth-teller, so both are liars. B lies either way.
+  - id: logic-knights-both-claim
+    check: choice
+    given: |
+      A says: “We are both truth-tellers.”
+
+      B says: “A is a liar.”
+    prompt: "What are A and B?"
+    options: ["Both truth-tellers", "Both liars", "A truth-teller, B liar", "A liar, B truth-teller"]
+    answer: 3
+    explanation: If A told the truth, B would be a truth-teller calling A a liar. Contradiction. So A lies, B's sentence is true, and B tells the truth.
+  - id: logic-knights-vouch
+    check: choice
+    given: |
+      A says: “B is a truth-teller.”
+
+      B says: “A is a truth-teller.”
+    prompt: "What are they?"
+    options: ["Both truth-tellers", "Both liars", "The same kind, but we can't tell which", "One of each"]
+    answer: 2
+    explanation: Two truth-tellers fits, and two liars fits too. One of each doesn't, since the truth-teller would be vouching for a liar.
+  - id: logic-knights-liar-math
+    check: choice
+    given: "A liar is asked: “Is 3 bigger than 2?”"
+    prompt: "What do they answer?"
+    options: ["“Yes”", "“No”", "Nothing"]
+    answer: 1
+    explanation: The true answer is “yes”, so the liar says “no”.
+  - id: logic-knights-three
+    check: choice
+    given: |
+      A says: “B is a liar.”
+
+      B says: “C is a liar.”
+
+      C says: “A and B are both liars.”
+    prompt: "Who tells the truth?"
+    options: ["Only A", "Only B", "Only C", "A and C"]
+    answer: 1
+    explanation: If C told the truth, A would be a liar, so B would be a truth-teller, but C says B lies. Contradiction. So C lies, B's sentence is true (B tells the truth), and A's sentence is false (A lies).

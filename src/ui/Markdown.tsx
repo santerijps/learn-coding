@@ -4,7 +4,7 @@ import { codeLanguage, type CodeLanguage } from './highlight'
 
 /**
  * A deliberately small markdown renderer for lesson content: `code`, **bold**, paragraphs,
- * `###` headings, `-` lists and fenced code blocks. Everything renders as React text, so content
+ * `###` headings, `-` lists, `|` tables (first row is the header) and fenced code blocks. Everything renders as React text, so content
  * can never inject HTML.
  */
 export function Inline({ text }: { text: string }) {
@@ -58,11 +58,46 @@ export function Markdown({ source, codeFallback = 'plain' }: { source: string; c
           ))}
         </ul>,
       )
+    } else if (/^\|/.test(line)) {
+      const rows: string[][] = []
+      while (i < lines.length && /^\|/.test(lines[i]!)) {
+        const row = lines[i++]!.trim()
+        // The |---|---| line under the header only marks it as a table.
+        if (/^\|[\s:|-]+\|$/.test(row)) continue
+        rows.push(row.replace(/^\||\|$/g, '').split('|').map((cell) => cell.trim()))
+      }
+      const [head = [], ...body] = rows
+      blocks.push(
+        <div key={blocks.length} className="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                {head.map((cell, j) => (
+                  <th key={j} scope="col">
+                    <Inline text={cell} />
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {body.map((row, r) => (
+                <tr key={r}>
+                  {row.map((cell, j) => (
+                    <td key={j}>
+                      <Inline text={cell} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>,
+      )
     } else if (line.trim() === '') {
       i++
     } else {
       const para: string[] = []
-      while (i < lines.length && lines[i]!.trim() !== '' && !/^(```|#{2,4} |- )/.test(lines[i]!)) para.push(lines[i++]!.trim())
+      while (i < lines.length && lines[i]!.trim() !== '' && !/^(```|#{2,4} |- |\|)/.test(lines[i]!)) para.push(lines[i++]!.trim())
       blocks.push(
         <p key={blocks.length}>
           <Inline text={para.join(' ')} />

@@ -78,6 +78,11 @@ export const fi = {
   hint: 'Vihje',
   giveUp: 'En muista',
   checking: 'Tarkistetaan…',
+  choiceGroupLabel: 'Vastausvaihtoehdot',
+  choiceKeysHint: 'Valitse vastaus. Näppäimet 1–9 valitsevat vaihtoehdon.',
+  choiceGiveUp: 'En tiedä',
+  choiceWrong: 'Ei aivan. Oikea vastaus on merkitty vihreällä.',
+  choiceShowAnswer: 'Oikea vastaus on merkitty vihreällä.',
   wrongRetype: 'Ei aivan. Kirjoita mallivastaus kerran, niin se jää mieleen.',
   retypePlaceholder: 'Kirjoita mallivastaus…',
   retypeWrong: 'Ei vielä. Vertaa mallivastaukseen ja yritä uudelleen.',
@@ -139,6 +144,7 @@ export const fi = {
   challengeTimeLeft: (s: number) => `${s} s`,
   challengeMissed: 'Nämä menivät väärin',
   challengeSkip: 'Ohita',
+  challengeWrongChoice: 'Väärin. Oikea vastaus on merkitty vihreällä.',
   challengeWrong: 'Väärin. Vertaa mallivastaukseen ja jatka.',
 
   // Cheat sheet

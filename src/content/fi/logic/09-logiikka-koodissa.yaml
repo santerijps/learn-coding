@@ -1,0 +1,200 @@
+id: logic-in-code
+title: Logiikka koodissa
+summary: Oikopolkuevaluointi, haarojen järjestys ja ehdot, jotka sanovat sen, mitä tarkoitat.
+theory: |
+  Kaikki tämän kurssin asiat näkyvät koodissa. Muutama asia on erityistä sille, miten ohjelmat laskevat logiikkaa.
+
+  ### Oikopolkuevaluointi
+
+  `a && b` lopettaa heti, kun `a` on epätosi: vastaus on epätosi, oli `b` mitä tahansa, joten `b`:tä ei lasketa lainkaan. `a || b` lopettaa heti, kun `a` on tosi. Siksi tämä on turvallista:
+
+  ```js
+  if (user && user.name === "Ada") { … }
+  ```
+
+  Jos `user` on `null`, tarkistus pysähtyy ennen kuin `user.name` luetaan, mikä aiheuttaisi virheen.
+
+  ### JA ennen TAI:ta
+
+  Kuten × ennen +:aa, `&&` lasketaan ennen `||`:ta (ja Pythonissa `and` ennen `or`:ia). `a || b && c` tarkoittaa `a || (b && c)`. Epävarmassa tilanteessa lisää sulkeet.
+
+  ### Vain ensimmäinen tosi haara suoritetaan
+
+  ```js
+  if (score >= 50) grade = "pass";
+  else if (score >= 90) grade = "excellent"; // ei koskaan!
+  ```
+
+  Jokainen vähintään 90 pisteen tulos on myös vähintään 50, joten ensimmäinen haara voittaa aina. Laita tiukempi ehto ensin.
+
+  ### Sano se suoraan
+
+  - `if (isReady == true)` on sama kuin `if (isReady)`.
+  - `if (a > b) { return true; } else { return false; }` on sama kuin `return a > b;`
+
+  ### Välit ja totuustaulut
+
+  ”x on välillä 1–10” on `x >= 1 && x <= 10`. Operaattorilla `||` se olisi tosi jokaiselle luvulle.
+
+  Ehdolla, jossa on n totuusarvomuuttujaa, on 2 × 2 × … = 2ⁿ yhdistelmää. Kahdella muuttujalla totuustaulussa on 4 riviä, kolmella 8. Niiden läpikäynti on hyvä tapa testata hankalaa ehtoa.
+exercises:
+  - type: choice
+    question: "Kutsutaanko lausekkeessa `false && crash()` funktiota `crash()`?"
+    options: ["Kyllä", "Ei", "Vain joskus"]
+    answer: 1
+    explanation: "`false && …` on epätosi, tuli perään mitä tahansa, joten JavaScript ei laske oikeaa puolta."
+  - type: choice
+    question: "Kutsutaanko lausekkeessa `true || crash()` funktiota `crash()`?"
+    options: ["Kyllä", "Ei", "Vain joskus"]
+    answer: 1
+    explanation: "`true || …` on tosi, tuli perään mitä tahansa, joten oikea puoli ohitetaan."
+  - type: choice
+    question: "Mikä on lausekkeen `true || false && false` arvo?"
+    options: ["`true`", "`false`"]
+    answer: 0
+    explanation: "`&&` lasketaan ensin: `false && false` on `false`, ja `true || false` on `true`."
+cards:
+  - id: logic-code-range-print
+    check: choice
+    prompt: "Mitä tämä koodi tulostaa?"
+    code: |
+      const x = 7;
+      if (x > 5 && x < 10) {
+        console.log("A");
+      } else {
+        console.log("B");
+      }
+    codeLanguage: js
+    options: ["A", "B", "A ja B", "Ei mitään"]
+    answer: 0
+    explanation: "7 > 5 ja 7 < 10 ovat molemmat tosia, joten ensimmäinen haara suoritetaan."
+  - id: logic-code-first-branch
+    check: choice
+    prompt: "Mitä tämä koodi tulostaa?"
+    code: |
+      const n = 15;
+      if (n % 3 === 0) {
+        console.log("Fizz");
+      } else if (n % 5 === 0) {
+        console.log("Buzz");
+      } else {
+        console.log(n);
+      }
+    codeLanguage: js
+    options: ["Fizz", "Buzz", "Fizz ja Buzz", "15"]
+    answer: 0
+    explanation: 15 on jaollinen sekä kolmella että viidellä, mutta vain ensimmäinen tosi haara suoritetaan.
+  - id: logic-code-equals-true
+    check: choice
+    prompt: "Mikä ehto tarkoittaa samaa kuin `if (isReady == true)`?"
+    options: ["`if (!isReady)`", "`if (isReady)`", "`if (isReady = true)`", "`if (true)`"]
+    answer: 1
+    explanation: "`isReady` on jo tosi tai epätosi, joten sen vertaaminen arvoon `true` ei lisää mitään. `isReady = true` sijoittaisi eikä vertaisi."
+  - id: logic-code-return-condition
+    check: choice
+    prompt: "Mikä rivi tekee saman kuin tämä koodi?"
+    code: |
+      if (a > b) {
+        return true;
+      } else {
+        return false;
+      }
+    codeLanguage: js
+    options: ["`return a;`", "`return a > b;`", "`return a < b;`", "`return true;`"]
+    answer: 1
+    explanation: "`a > b` on jo `true` tai `false`, joten sen voi palauttaa suoraan."
+  - id: logic-code-not-and
+    check: choice
+    prompt: "`x` on 2. Mikä on tämän lausekkeen arvo?"
+    code: "!(x > 3) && x > 1"
+    codeLanguage: js
+    options: ["`true`", "`false`"]
+    answer: 0
+    explanation: "`x > 3` on epätosi, joten `!(x > 3)` on tosi. Myös `x > 1` on tosi, ja tosi && tosi on tosi."
+  - id: logic-code-range-inclusive
+    check: choice
+    prompt: "Mikä ehto on tosi täsmälleen luvuille 1–10, päät mukaan lukien?"
+    options: ["`n >= 1 || n <= 10`", "`n > 1 && n < 10`", "`n >= 1 && n <= 10`", "`n >= 1 && n < 10`"]
+    answer: 2
+    explanation: "Molempien rajojen pitää päteä, joten tarvitaan JA, ja molemmat päät kuuluvat mukaan, joten `>=` ja `<=`. `||`-versio on tosi jokaiselle luvulle."
+  - id: logic-code-edit-permission
+    check: choice
+    given: "Käyttäjä saa muokata julkaisua, jos hän on ylläpitäjä, tai jos hän kirjoitti julkaisun eikä se ole lukittu."
+    prompt: "Mikä ehto sanoo tämän?"
+    options: ["`(isAdmin || isAuthor) && !locked`", "`isAdmin || (isAuthor && !locked)`", "`isAdmin && isAuthor && !locked`", "`isAdmin || isAuthor || !locked`"]
+    answer: 1
+    explanation: Ylläpitäjä saa aina muokata, joten `isAdmin` on yksinään. Lukitus koskee vain kirjoittajaa. Ensimmäinen vaihtoehto estäisi ylläpitäjiä muokkaamasta lukittuja julkaisuja.
+  - id: logic-code-guard-null
+    check: choice
+    prompt: "Miksi tämä ehto on kirjoitettu muotoon `user && user.name`?"
+    code: "if (user && user.name) { … }"
+    codeLanguage: js
+    options: ["Jotta nimi tarkistetaan kahdesti", "Jotta vältetään virhe, kun `user` on `null`", "Jotta koodi on nopeampi", "Se on sama kuin `if (user.name)`"]
+    answer: 1
+    explanation: "Jos `user` on `null`, `&&` pysähtyy ennen kohtaa `user.name`, joka aiheuttaisi virheen."
+  - id: logic-code-branch-order
+    check: choice
+    prompt: "`score` on 95. Mikä `grade` on tämän koodin jälkeen?"
+    code: |
+      if (score >= 50) {
+        grade = "pass";
+      } else if (score >= 90) {
+        grade = "excellent";
+      }
+    codeLanguage: js
+    options: ["`\"pass\"`", "`\"excellent\"`", "Molemmat", "Ei mitään"]
+    answer: 0
+    explanation: 95 >= 50 on tosi, joten ensimmäinen haara suoritetaan eikä toista tarkisteta koskaan. Tarkistuksen `>= 90` pitäisi tulla ensin.
+  - id: logic-code-xor
+    check: choice
+    prompt: "Milloin tämä ehto on tosi?"
+    code: "(a || b) && !(a && b)"
+    codeLanguage: js
+    options: ["Kun molemmat ovat tosia", "Kun tasan toinen on tosi", "Kun kumpikaan ei ole tosi", "Aina"]
+    answer: 1
+    explanation: Ensimmäinen osa vaatii ainakin yhden, toinen sulkee pois molemmat. Jäljelle jää tasan yksi.
+  - id: logic-code-truth-table-rows
+    check: choice
+    prompt: "Ehdossa on kolme totuusarvomuuttujaa. Montako yhdistelmää sen totuustaulussa on?"
+    options: ["3", "6", "8", "9"]
+    answer: 2
+    explanation: Jokainen muuttuja kaksinkertaistaa yhdistelmät, 2 × 2 × 2 = 8.
+bonus:
+  - id: logic-code-or-value
+    check: choice
+    prompt: "Mikä on tämän JavaScript-lausekkeen arvo?"
+    code: 'false || "hello"'
+    codeLanguage: js
+    options: ["`true`", "`\"hello\"`", "`false`", "Virhe"]
+    answer: 1
+    explanation: "JavaScriptissä `||` palauttaa ensimmäisen totuudellisen (truthy) arvon, jonka se löytää, ei vain arvoa `true` tai `false`. Tässä se on `\"hello\"`."
+  - id: logic-code-python-or
+    check: choice
+    prompt: "Mitä tämä Python-koodi tulostaa?"
+    code: |
+      x = 0
+      print(x > 0 or x == 0)
+    codeLanguage: python
+    options: ["`True`", "`False`", "`0`"]
+    answer: 0
+    explanation: "`x > 0` on `False`, mutta `x == 0` on `True`, joten `or` on `True`."
+  - id: logic-code-always-false
+    check: choice
+    prompt: "Mikä ehto on epätosi, oli `x` mikä luku tahansa?"
+    options: ["`x > 5 || x < 3`", "`x > 5 && x < 3`", "`x > 3 && x < 5`", "`x == 5 || x != 5`"]
+    answer: 1
+    explanation: Mikään luku ei ole sekä suurempi kuin 5 että pienempi kuin 3.
+  - id: logic-code-always-true
+    check: choice
+    prompt: "Mikä ehto on tosi, oli `x` mikä luku tahansa?"
+    options: ["`x > 5 && x < 3`", "`x == 5 && x != 5`", "`x >= 0`", "`x == 5 || x != 5`"]
+    answer: 3
+    explanation: Jokainen luku joko on 5 tai ei ole. `x >= 0` ei päde negatiivisille luvuille.
+  - id: logic-code-empty-check
+    check: choice
+    prompt: "Mitä tämä ehto tarkistaa?"
+    code: "if (!list.length) { … }"
+    codeLanguage: js
+    options: ["Että listassa on alkioita", "Että lista on tyhjä", "Että listassa on yksi alkio", "Että lista on olemassa"]
+    answer: 1
+    explanation: "Tyhjän listan pituus on 0, joka on epätotuudellinen (falsy), joten `!0` on `true`."

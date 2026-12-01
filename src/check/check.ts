@@ -63,6 +63,8 @@ async function runTests(card: Extract<DeckCard, { check: 'test' }>, tests: strin
 
 export async function checkAnswer(card: DeckCard, answer: string, messages: CheckMessages): Promise<CheckResult> {
   if (!answer.trim()) return { correct: false }
+  // A choice card's answer is the text of the picked option.
+  if (card.check === 'choice') return { correct: answer === card.solution }
   if (card.check === 'match') return { correct: matches(answer, [card.solution, ...card.accepted], card.language) }
   const tests = cardTests(card, card.language)
   const reply = await runTests(card, tests, answer, messages)

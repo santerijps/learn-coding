@@ -1,0 +1,162 @@
+id: logic-patterns
+title: Patterns and sequences
+summary: Finding the rule behind a sequence, the same skill that writing loops needs.
+theory: |
+  A sequence is a list that follows a rule. Finding the rule means asking how each item comes from the ones before it, or from its position.
+
+  ### Common rules
+
+  - **Add the same amount**: 3, 7, 11, 15 (add 4)
+  - **Multiply by the same amount**: 2, 6, 18, 54 (multiply by 3)
+  - **Growing steps**: 1, 2, 4, 7, 11 (add 1, 2, 3, 4…)
+  - **Squares**: 1, 4, 9, 16 (1×1, 2×2, 3×3, 4×4)
+  - **Add the two previous ones**: 1, 1, 2, 3, 5, 8
+  - **Alternating**: 1, −1, 1, −1
+  - **Letters or days** work too: A, C, E, G skips one letter each time.
+
+  ### A method
+
+  1. Write the differences between neighbours. If they're equal, you've found it.
+  2. If not, look at the differences of the differences, or try ratios (divide neighbours).
+  3. Check that the rule fits **every** item, not just the first two.
+
+  ### Loops are sequences
+
+  A loop produces a sequence of values. Reading a loop means finding its rule:
+
+  ```js
+  for (let i = 0; i < 10; i += 3) {
+    console.log(i); // 0, 3, 6, 9
+  }
+  ```
+
+  The loop starts from 0, adds 3 each time, and stops when the condition `i < 10` turns false.
+exercises:
+  - type: choice
+    question: "2, 4, 8, 16, … What comes next?"
+    options: ["18", "24", "32", "20"]
+    answer: 2
+    explanation: Each number is double the one before it.
+  - type: choice
+    question: "3, 7, 11, 15, … What comes next?"
+    options: ["19", "18", "20", "21"]
+    answer: 0
+    explanation: The sequence adds 4 each time.
+  - type: choice
+    question: "1, 1, 2, 3, 5, 8, … What comes next?"
+    options: ["11", "12", "13", "16"]
+    answer: 2
+    explanation: Each number is the sum of the two before it, and 5 + 8 = 13.
+cards:
+  - id: logic-seq-add-five
+    check: choice
+    prompt: "5, 10, 15, 20, … What comes next?"
+    options: ["22", "25", "30", "40"]
+    answer: 1
+    explanation: Add 5 each time.
+  - id: logic-seq-minus-ten
+    check: choice
+    prompt: "100, 90, 80, 70, … What comes next?"
+    options: ["60", "65", "50", "69"]
+    answer: 0
+    explanation: Subtract 10 each time.
+  - id: logic-seq-squares
+    check: choice
+    prompt: "1, 4, 9, 16, … What comes next?"
+    options: ["20", "23", "25", "32"]
+    answer: 2
+    explanation: These are squares, 1×1, 2×2, 3×3, 4×4, so next is 5×5 = 25.
+  - id: logic-seq-triangle
+    check: choice
+    prompt: "1, 3, 6, 10, 15, … What comes next?"
+    options: ["20", "21", "25", "18"]
+    answer: 1
+    explanation: The steps grow by one each time (+2, +3, +4, +5), so next is +6.
+  - id: logic-seq-times-three
+    check: choice
+    prompt: "2, 6, 18, 54, … What comes next?"
+    options: ["108", "72", "162", "158"]
+    answer: 2
+    explanation: Multiply by 3 each time, and 54 × 3 = 162.
+  - id: logic-seq-letters
+    check: choice
+    prompt: "A, C, E, G, … What comes next?"
+    options: ["H", "I", "J", "K"]
+    answer: 1
+    explanation: Every other letter is skipped.
+  - id: logic-seq-growing-steps
+    check: choice
+    prompt: "1, 2, 4, 7, 11, … What comes next?"
+    options: ["15", "16", "17", "14"]
+    answer: 1
+    explanation: The steps are +1, +2, +3, +4, so next is +5.
+  - id: logic-seq-halve
+    check: choice
+    prompt: "64, 32, 16, 8, … What comes next?"
+    options: ["0", "2", "4", "6"]
+    answer: 2
+    explanation: Each number is half of the one before it.
+  - id: logic-seq-alternate
+    check: choice
+    prompt: "1, −1, 1, −1, … What comes next?"
+    options: ["1", "−1", "0", "2"]
+    answer: 0
+    explanation: The sign flips each time.
+  - id: logic-seq-days
+    check: choice
+    prompt: "Monday, Wednesday, Friday, Sunday, … What comes next?"
+    options: ["Monday", "Tuesday", "Wednesday", "Saturday"]
+    answer: 1
+    explanation: Every other day is skipped, and the week wraps around from Sunday to Monday.
+  - id: logic-seq-loop-js
+    check: choice
+    prompt: "What does this loop print?"
+    code: |
+      for (let i = 0; i < 10; i += 3) {
+        console.log(i);
+      }
+    codeLanguage: js
+    options: ["0 3 6 9", "0 3 6", "3 6 9", "0 3 6 9 12"]
+    answer: 0
+    explanation: "It starts from 0 and adds 3. 9 < 10 is still true, so 9 is printed. 12 < 10 is false, so the loop stops."
+  - id: logic-seq-primes
+    check: choice
+    prompt: "2, 3, 5, 7, 11, … What comes next?"
+    options: ["12", "13", "14", "15"]
+    answer: 1
+    explanation: These are the prime numbers, divisible only by 1 and themselves.
+bonus:
+  - id: logic-seq-negative
+    check: choice
+    prompt: "10, 7, 4, 1, … What comes next?"
+    options: ["0", "−1", "−2", "−3"]
+    answer: 2
+    explanation: Subtract 3 each time, even past zero.
+  - id: logic-seq-factorial
+    check: choice
+    prompt: "1, 2, 6, 24, … What comes next?"
+    options: ["48", "96", "120", "100"]
+    answer: 2
+    explanation: Multiply by 2, then 3, then 4, so next is 24 × 5 = 120.
+  - id: logic-seq-double-minus
+    check: choice
+    prompt: "3, 5, 9, 17, 33, … What comes next?"
+    options: ["49", "64", "65", "66"]
+    answer: 2
+    explanation: Each number is double the previous one minus 1. The steps also double (+2, +4, +8, +16).
+  - id: logic-seq-letters-back
+    check: choice
+    prompt: "Z, Y, X, W, … What comes next?"
+    options: ["U", "V", "T", "A"]
+    answer: 1
+    explanation: The alphabet backwards.
+  - id: logic-seq-loop-python
+    check: choice
+    prompt: "Which numbers does this Python loop print?"
+    code: |
+      for i in range(1, 10, 2):
+          print(i)
+    codeLanguage: python
+    options: ["1 3 5 7 9", "1 3 5 7", "2 4 6 8", "1 2 3 4 5 6 7 8 9"]
+    answer: 0
+    explanation: "`range(1, 10, 2)` starts from 1, adds 2 each time, and stops before 10."

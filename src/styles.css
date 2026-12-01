@@ -667,6 +667,47 @@ main {
   cursor: pointer;
 }
 
+.choice {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+
+.choice-key {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.given-text {
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--accent);
+  background: var(--surface-2);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  margin-bottom: 1rem;
+}
+
+.given-text > :first-child {
+  margin-top: 0;
+}
+
+.given-text > :last-child {
+  margin-bottom: 0;
+}
+
+.model-choice {
+  margin: 0;
+  font-weight: 600;
+  color: var(--accent);
+}
+
 .choice:hover:not(:disabled) {
   border-color: var(--accent);
 }
@@ -1082,6 +1123,15 @@ p.feedback-wrong {
 
 .sheet-item dt {
   font-weight: 600;
+}
+
+.sheet-given {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.sheet-given p {
+  margin: 0.2rem 0;
 }
 
 .sheet-item dd {
@@ -1536,6 +1586,11 @@ main.main-wide {
   color: #fff;
 }
 
+.l-track-logic .l-track-mark {
+  background: #7c5cd6;
+  color: #fff;
+}
+
 .l-track-cta {
   margin-top: auto;
   padding-top: 0.9rem;
@@ -1641,4 +1696,27 @@ main.main-wide {
   .l-track {
     transition: none;
   }
+}
+
+/* Tables in lesson text, e.g. truth tables */
+
+.prose .table-scroll {
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+.prose table {
+  border-collapse: collapse;
+  min-width: 14rem;
+}
+
+.prose th,
+.prose td {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.prose th {
+  background: var(--surface-2);
 }

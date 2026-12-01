@@ -60,7 +60,34 @@ const testCard = z
     message: 'a test card needs examples, output or tests',
   })
 
-export const cardSchema = z.discriminatedUnion('check', [matchCard, testCard])
+/**
+ * A multiple-choice card: the learner picks one of `options` (shown in random order). For reasoning
+ * practice where the answer isn't code to type, e.g. the logic track. `solution` is filled in from the
+ * correct option, so the cheat sheet and the other places that list model answers work unchanged.
+ */
+const choiceCard = z
+  .strictObject({
+    id,
+    prompt: z.string().min(1),
+    hint: z.string().optional(),
+    steps: cardBase.steps,
+    /** The facts the question is about, e.g. the clues of a puzzle. Block markdown, shown above the prompt. */
+    given: z.string().optional(),
+    /** Code shown under the prompt, e.g. a condition to evaluate. */
+    code: z.string().optional(),
+    /** How `code` is highlighted. Defaults to the track's language. */
+    codeLanguage: z.enum(['js', 'python', 'shell']).optional(),
+    options: z.array(z.string().min(1)).min(2),
+    /** Index of the correct option. */
+    answer: z.number().int().min(0),
+    /** Why the answer is right, shown after every answer. Block markdown. */
+    explanation: z.string().min(1),
+    check: z.literal('choice'),
+  })
+  .refine((c) => c.answer < c.options.length, { message: 'answer must be an index into options' })
+  .transform((c) => ({ ...c, solution: c.options[c.answer]! }))
+
+export const cardSchema = z.discriminatedUnion('check', [matchCard, testCard, choiceCard])
 
 // ---------- Exercises that check understanding of a lesson ----------
 
@@ -114,10 +141,13 @@ export const lessonSchema = z.strictObject({
   bonus: z.array(cardSchema).default([]),
 })
 
-export type TrackId = 'js' | 'py' | 'git'
-export const TRACK_IDS: TrackId[] = ['js', 'py', 'git']
-/** `js` and `python` answers are normalized as code (and test cards run in that language), `shell` answers as terminal commands. */
-export type AnswerLanguage = 'js' | 'python' | 'shell'
+export type TrackId = 'js' | 'py' | 'git' | 'logic'
+export const TRACK_IDS: TrackId[] = ['js', 'py', 'git', 'logic']
+/**
+ * `js` and `python` answers are normalized as code (and test cards run in that language), `shell`
+ * answers as terminal commands. `plain` is for a track without a programming language, like logic.
+ */
+export type AnswerLanguage = 'js' | 'python' | 'shell' | 'plain'
 
 export type Card = z.infer<typeof cardSchema>
 export type Example = z.infer<typeof example>
@@ -133,4 +163,8 @@ export type Track = {
 }
 
 /** A card plus where it comes from, as the practice engine uses it. */
-export type DeckCard = Card & { lessonId: string; lessonTitle: string; track: TrackId; language: AnswerLanguage }
+export type DeckCard = Card extends infer C
+  ? C extends unknown
+    ? Omit<C, 'language'> & { lessonId: string; lessonTitle: string; track: TrackId; language: AnswerLanguage }
+    : never
+  : never

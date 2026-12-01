@@ -1,0 +1,155 @@
+id: logic-negation
+title: Negation and De Morgan's laws
+summary: How to say the opposite of a combined statement without getting it backwards.
+theory: |
+  Saying the exact opposite of a statement is called **negation**. For a simple statement it's easy: the opposite of “it's raining” is “it's not raining”. Combined statements are where people slip.
+
+  ### De Morgan's laws
+
+  - **not (A and B)** is the same as **(not A) or (not B)**
+  - **not (A or B)** is the same as **(not A) and (not B)**
+
+  When you push the “not” inside, AND turns into OR and OR turns into AND.
+
+  Example: “It's not both raining and cold” means “it's not raining, **or** it's not cold”. One of them failing is enough. It does **not** mean “not raining and not cold”.
+
+  Example: “It's not true that the light is on or the TV is on” means “the light is off **and** the TV is off”. If either one were on, the OR would be true.
+
+  ### In code
+
+  ```js
+  !(a && b)  // same as  !a || !b
+  !(a || b)  // same as  !a && !b
+  ```
+
+  ### Negating comparisons
+
+  The opposite of `x > 5` is `x <= 5`, not `x < 5`: the case `x == 5` belongs to the opposite side.
+
+  | Statement | Opposite |
+  |---|---|
+  | `x > 5` | `x <= 5` |
+  | `x >= 5` | `x < 5` |
+  | `x == 5` | `x != 5` |
+
+  ### Double negation
+
+  “not not A” is just A. “It's not true that I'm not hungry” means “I'm hungry”.
+exercises:
+  - type: choice
+    question: Which sentence means the same as “it's not both raining and cold”?
+    options: ["It's not raining and it's not cold.", "It's not raining, or it's not cold.", "It's raining or it's cold.", "It's raining and it's not cold."]
+    answer: 1
+    explanation: By De Morgan's law, not (A and B) is (not A) or (not B). It's enough that one of the two is missing.
+  - type: choice
+    question: "Which condition means the same as `!(x > 5)`?"
+    options: ["`x < 5`", "`x >= 5`", "`x <= 5`", "`x != 5`"]
+    answer: 2
+    explanation: "If x is not greater than 5, it's 5 or less. `x < 5` would leave out the case x = 5."
+  - type: choice
+    question: What is the opposite of “the light is on or the TV is on”?
+    options: ["The light is off or the TV is off.", "The light is off and the TV is off.", "The light is on and the TV is on.", "Exactly one of them is off."]
+    answer: 1
+    explanation: not (A or B) is (not A) and (not B). For the OR to be false, both parts must be false.
+cards:
+  - id: logic-demorgan-and
+    check: choice
+    prompt: "Which expression means the same as `!(a && b)`?"
+    options: ["`!a && !b`", "`!a || !b`", "`a || b`", "`!a && b`"]
+    answer: 1
+    explanation: Push the `!` inside and AND turns into OR.
+  - id: logic-demorgan-or
+    check: choice
+    prompt: "Which expression means the same as `!(a || b)`?"
+    options: ["`!a || !b`", "`!a && !b`", "`a && b`", "`!a || b`"]
+    answer: 1
+    explanation: Push the `!` inside and OR turns into AND.
+  - id: logic-double-not
+    check: choice
+    prompt: "What is the value of this expression?"
+    code: "!!true"
+    codeLanguage: js
+    options: ["`true`", "`false`"]
+    answer: 0
+    explanation: Two negations cancel out. `!true` is `false`, and `!false` is `true`.
+  - id: logic-negate-gte
+    check: choice
+    prompt: "What is the opposite of `x >= 10`?"
+    options: ["`x <= 10`", "`x < 10`", "`x > 10`", "`x != 10`"]
+    answer: 1
+    explanation: "`x >= 10` includes 10, so its opposite must leave 10 out: `x < 10`."
+  - id: logic-negate-equal
+    check: choice
+    prompt: "What is the opposite of `age == 18`?"
+    options: ["`age < 18`", "`age > 18`", "`age != 18`", "`age <= 18`"]
+    answer: 2
+    explanation: The opposite of “is 18” is “is anything other than 18”, which covers both younger and older.
+  - id: logic-negate-cat-dog
+    check: choice
+    given: "“I have a cat and a dog.”"
+    prompt: "What is the opposite of this sentence?"
+    options: ["“I have neither a cat nor a dog.”", "“I don't have a cat, or I don't have a dog.”", "“I have a cat but not a dog.”", "“I have a dog but not a cat.”"]
+    answer: 1
+    explanation: not (A and B) is (not A) or (not B). Someone with only a cat also makes the original sentence false.
+  - id: logic-negate-red-blue
+    check: choice
+    given: "“The bag is red or blue.”"
+    prompt: "What is the opposite of this sentence?"
+    options: ["“The bag is not red or not blue.”", "“The bag is neither red nor blue.”", "“The bag is red and blue.”", "“The bag is green.”"]
+    answer: 1
+    explanation: not (A or B) is (not A) and (not B). “Neither red nor blue” says exactly that.
+  - id: logic-negate-age-banned
+    check: choice
+    prompt: "Which condition means the same as `!(age < 18 || banned)`?"
+    options: ["`age >= 18 || !banned`", "`age >= 18 && !banned`", "`age > 18 && !banned`", "`age < 18 && banned`"]
+    answer: 1
+    explanation: "The OR turns into AND, `!(age < 18)` is `age >= 18`, and `!banned` stays as it is."
+  - id: logic-negation-file-open
+    check: choice
+    given: |
+      “It's not true that the file is open **and** has unsaved changes.”
+
+      The file is open.
+    prompt: "What follows?"
+    options: ["The file has unsaved changes.", "The file has no unsaved changes.", "Nothing can be said about the changes."]
+    answer: 1
+    explanation: The sentence means “the file is not open, or it has no unsaved changes”. The file is open, so the second part must be true.
+  - id: logic-negation-test-build
+    check: choice
+    given: "“It's not true that the test passed **or** the build finished.”"
+    prompt: "What do we know?"
+    options: ["At least one of them failed.", "The test didn't pass, and the build didn't finish.", "Exactly one of them failed.", "The test passed but the build didn't finish."]
+    answer: 1
+    explanation: not (A or B) is (not A) and (not B), so both of them failed.
+bonus:
+  - id: logic-negate-range
+    check: choice
+    prompt: "What is the opposite of `x > 0 && x < 10`?"
+    options: ["`x < 0 || x > 10`", "`x <= 0 || x >= 10`", "`x <= 0 && x >= 10`", "`x >= 0 || x <= 10`"]
+    answer: 1
+    explanation: AND turns into OR, `x > 0` turns into `x <= 0` and `x < 10` into `x >= 10`.
+  - id: logic-python-demorgan
+    check: choice
+    prompt: "Which Python expression means the same as `not (a and b)`?"
+    options: ["`not a and not b`", "`not a or not b`", "`a or b`", "`not a or b`"]
+    answer: 1
+    explanation: De Morgan's law works the same in every language. AND turns into OR.
+  - id: logic-not-not-hungry
+    check: choice
+    given: "“It's not true that I'm not hungry.”"
+    prompt: "What does this mean?"
+    options: ["I'm hungry.", "I'm not hungry.", "It can't be decided."]
+    answer: 0
+    explanation: Two negations cancel out.
+  - id: logic-negate-score
+    check: choice
+    prompt: "What is the opposite of `score < 50`?"
+    options: ["`score > 50`", "`score >= 50`", "`score <= 50`", "`score != 50`"]
+    answer: 1
+    explanation: "`score < 50` leaves out 50, so the opposite includes it: `score >= 50`."
+  - id: logic-negate-either-value
+    check: choice
+    prompt: "Which condition means the same as `!(x == 3 || x == 4)`?"
+    options: ["`x != 3 || x != 4`", "`x != 3 && x != 4`", "`x == 3 && x == 4`", "`x < 3 || x > 4`"]
+    answer: 1
+    explanation: "OR turns into AND. Note that `x != 3 || x != 4` is always true, since x can't be both 3 and 4."

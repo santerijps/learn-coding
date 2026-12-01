@@ -1,0 +1,187 @@
+id: logic-and-or-not
+title: JA, TAI ja EI
+summary: Väitteiden yhdistäminen ja totuustaulut jokaisen ehdon takana.
+theory: |
+  Väitteitä voi yhdistää isommiksi väitteiksi kolmella sanalla: **ja**, **tai** ja **ei**.
+
+  ### JA
+
+  ”A ja B” on tosi vain, kun **molemmat** A ja B ovat tosia.
+
+  | A | B | A ja B |
+  |---|---|---|
+  | tosi | tosi | **tosi** |
+  | tosi | epätosi | epätosi |
+  | epätosi | tosi | epätosi |
+  | epätosi | epätosi | epätosi |
+
+  ### TAI
+
+  ”A tai B” on tosi, kun **ainakin toinen** on tosi. Myös molemmat saavat olla tosia.
+
+  | A | B | A tai B |
+  |---|---|---|
+  | tosi | tosi | **tosi** |
+  | tosi | epätosi | **tosi** |
+  | epätosi | tosi | **tosi** |
+  | epätosi | epätosi | epätosi |
+
+  Arkikielessä ”tai” tarkoittaa joskus ”jompikumpi mutta ei molemmat” (”keitto tai salaatti?”). Logiikassa ja koodissa ”tai” sallii aina molemmat.
+
+  ### EI
+
+  ”ei A” kääntää totuusarvon: tosi muuttuu epätodeksi ja epätosi todeksi.
+
+  ### Koodissa
+
+  - JavaScript: `a && b`, `a || b`, `!a`
+  - Python: `a and b`, `a or b`, `not a`
+
+  ### Päättely takaperin
+
+  Taulut toimivat myös toiseen suuntaan. Jos ”A ja B” on tosi, molemmat ovat tosia. Jos ”A tai B” on epätosi, molemmat ovat epätosia. Jos ”A tai B” on tosi ja A on epätosi, B:n täytyy olla tosi.
+exercises:
+  - type: choice
+    question: ”On aurinkoista ja on lämmintä.” On aurinkoista mutta kylmää. Onko väite tosi?
+    options: ["Kyllä", "Ei", "Sitä ei voi päätellä"]
+    answer: 1
+    explanation: JA vaatii, että molemmat osat ovat tosia. ”On lämmintä” on epätosi, joten koko väite on epätosi.
+  - type: choice
+    question: ”A tai B” on epätosi. Mitä tiedämme?
+    options: ["A on tosi", "B on tosi", "Sekä A että B ovat epätosia", "Tasan toinen on epätosi"]
+    answer: 2
+    explanation: TAI on tosi, kun ainakin toinen osa on tosi. Se voi olla epätosi vain, jos molemmat osat ovat epätosia.
+  - type: choice
+    question: A on tosi. Mikä on ”ei A”?
+    options: ["Tosi", "Epätosi", "Riippuu B:stä"]
+    answer: 1
+    explanation: EI kääntää totuusarvon, joten ”ei A” on epätosi.
+cards:
+  - id: logic-or-guest-list
+    check: choice
+    given: |
+      Juhliin pääsee, jos on lippu **tai** on vieraslistalla.
+
+      Maijalla ei ole lippua, mutta hän on vieraslistalla.
+    prompt: "Pääseekö Maija sisään?"
+    options: ["Kyllä", "Ei", "Sitä ei voi päätellä"]
+    answer: 0
+    explanation: TAI tarvitsee vain yhden toden osan. ”Maija on vieraslistalla” on tosi, joten hän pääsee sisään.
+  - id: logic-and-login
+    check: choice
+    given: |
+      Kirjautumiseen tarvitaan oikea käyttäjänimi **ja** oikea salasana.
+
+      Käyttäjänimi on oikein, mutta salasana väärin.
+    prompt: "Onnistuuko kirjautuminen?"
+    options: ["Kyllä", "Ei", "Sitä ei voi päätellä"]
+    answer: 1
+    explanation: JA tarvitsee molemmat osat. Salasanaosa on epätosi, joten koko ehto on epätosi.
+  - id: logic-and-value
+    check: choice
+    prompt: "Mikä on tämän lausekkeen arvo?"
+    code: "true && false"
+    codeLanguage: js
+    options: ["`true`", "`false`"]
+    answer: 1
+    explanation: "`&&` on JA: se on tosi vain, kun molemmat puolet ovat tosia."
+  - id: logic-or-value
+    check: choice
+    prompt: "Mikä on tämän lausekkeen arvo?"
+    code: "true || false"
+    codeLanguage: js
+    options: ["`true`", "`false`"]
+    answer: 0
+    explanation: "`||` on TAI: yksi tosi puoli riittää."
+  - id: logic-not-or-value
+    check: choice
+    prompt: "Mikä on tämän lausekkeen arvo?"
+    code: "!(false || false)"
+    codeLanguage: js
+    options: ["`true`", "`false`"]
+    answer: 0
+    explanation: "`false || false` on `false`, ja `!` kääntää sen arvoksi `true`."
+  - id: logic-or-both-true
+    check: choice
+    given: |
+      Alennuksen saavat opiskelijat **tai** yli 65-vuotiaat.
+
+      Lauri on 70-vuotias ja opiskelija.
+    prompt: "Saako Lauri alennuksen?"
+    options: ["Kyllä", "Ei, koska hän täyttää molemmat ehdot", "Sitä ei voi päätellä"]
+    answer: 0
+    explanation: Logiikassa TAI sallii sen, että molemmat osat ovat tosia. Lauri täyttää molemmat ehdot, joten hän saa alennuksen varmasti.
+  - id: logic-and-true-backwards
+    check: choice
+    given: "”A ja B” on tosi."
+    prompt: "Mitä tiedämme A:sta?"
+    options: ["A on tosi", "A on epätosi", "Sitä ei voi päätellä"]
+    answer: 0
+    explanation: JA on tosi vain, kun molemmat osat ovat tosia, joten A:n täytyy olla tosi (ja myös B:n).
+  - id: logic-or-one-false
+    check: choice
+    given: "”A tai B” on tosi, ja A on epätosi."
+    prompt: "Mikä B on?"
+    options: ["Tosi", "Epätosi", "Sitä ei voi päätellä"]
+    answer: 0
+    explanation: Toden TAI-väitteen osista ainakin yksi on tosi. A on epätosi, joten B:n täytyy olla se tosi.
+  - id: logic-and-one-true
+    check: choice
+    given: "”A ja B” on epätosi, ja A on tosi."
+    prompt: "Mikä B on?"
+    options: ["Tosi", "Epätosi", "Sitä ei voi päätellä"]
+    answer: 1
+    explanation: Jos myös B olisi tosi, ”A ja B” olisi tosi. Se on epätosi, joten B:n täytyy olla epätosi.
+  - id: logic-or-one-true
+    check: choice
+    given: "”A tai B” on tosi, ja A on tosi."
+    prompt: "Mikä B on?"
+    options: ["Tosi", "Epätosi", "Sitä ei voi päätellä"]
+    answer: 2
+    explanation: Tosi A tekee TAI-väitteestä jo toden, joten B voi olla tosi tai epätosi.
+  - id: logic-and-table-count
+    check: choice
+    prompt: "A ja B voivat kumpikin olla tosia tai epätosia, mikä tekee neljä yhdistelmää. Monessako niistä ”A ja B” on tosi?"
+    options: ["0", "1", "2", "3"]
+    answer: 1
+    explanation: Vain silloin, kun molemmat ovat tosia. Muissa kolmessa yhdistelmässä on epätosi osa.
+bonus:
+  - id: logic-and-one-false
+    check: choice
+    given: "”A ja B” on epätosi, ja A on epätosi."
+    prompt: "Mikä B on?"
+    options: ["Tosi", "Epätosi", "Sitä ei voi päätellä"]
+    answer: 2
+    explanation: Epätosi A tekee JA-väitteestä jo epätoden, joten B voi olla kumpi tahansa.
+  - id: logic-or-table-count
+    check: choice
+    prompt: "A:n ja B:n neljästä yhdistelmästä monessako ”A tai B” on tosi?"
+    options: ["1", "2", "3", "4"]
+    answer: 2
+    explanation: Kaikissa paitsi siinä, jossa molemmat ovat epätosia.
+  - id: logic-and-not-value
+    check: choice
+    prompt: "Mikä on tämän lausekkeen arvo?"
+    code: "true && !false"
+    codeLanguage: js
+    options: ["`true`", "`false`"]
+    answer: 0
+    explanation: "`!false` on `true`, ja `true && true` on `true`."
+  - id: logic-python-not-and
+    check: choice
+    prompt: "Mikä on tämän Python-lausekkeen arvo?"
+    code: "not (True and False)"
+    codeLanguage: python
+    options: ["`True`", "`False`"]
+    answer: 0
+    explanation: "`True and False` on `False`, ja `not` kääntää sen arvoksi `True`."
+  - id: logic-and-not-holiday
+    check: choice
+    given: |
+      Kauppa on auki, kun on arkipäivä **ja** **ei** ole pyhäpäivä.
+
+      Tänään on keskiviikko, ja on pyhäpäivä.
+    prompt: "Onko kauppa auki?"
+    options: ["Kyllä", "Ei", "Sitä ei voi päätellä"]
+    answer: 1
+    explanation: ”Ei ole pyhäpäivä” on tänään epätosi, joten JA on epätosi ja kauppa on kiinni.

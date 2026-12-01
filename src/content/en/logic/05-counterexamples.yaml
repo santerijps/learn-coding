@@ -1,0 +1,151 @@
+id: logic-counterexamples
+title: Counterexamples and edge cases
+summary: One example can break a rule, and the strange inputs are where bugs hide.
+theory: |
+  A claim about **all** cases, like “every even number is divisible by 4”, can't be proven by examples. 4, 8 and 12 all fit, but that doesn't prove anything about the rest.
+
+  It takes only **one counterexample** to show the claim is false: 6 is even but not divisible by 4.
+
+  ### Thinking like a tester
+
+  When code “works for my example”, it has only been shown to work for that example. Bugs hide in the inputs nobody tried. Good places to look:
+
+  - **Zero** and **negative numbers**
+  - **Empty** things: an empty list `[]`, an empty string `""`
+  - A list with **one** item
+  - **Boundaries**: if the rule is “under 12”, try 11 and 12. This is where `<` and `<=` get mixed up.
+  - Numbers between 0 and 1, like 0.5: multiplying by them makes things smaller
+
+  ### Checking a counterexample
+
+  A counterexample must meet the claim's condition and still break its conclusion. For “every even number is divisible by 4”, the number 7 isn't a counterexample: it isn't even, so the claim says nothing about it.
+
+  ### Sometimes the claim is true
+
+  If you can't find a counterexample, the claim might simply be true. Then it takes an argument, not more examples, to be sure.
+exercises:
+  - type: choice
+    question: "Claim: “every even number is divisible by 4”. Which number is a counterexample?"
+    options: ["8", "7", "6", "12"]
+    answer: 2
+    explanation: 6 is even but not divisible by 4. 7 isn't even, so the claim says nothing about it.
+  - type: choice
+    question: "Claim: “n × n is always bigger than n”. Which number is a counterexample?"
+    options: ["2", "3", "10", "1"]
+    answer: 3
+    explanation: 1 × 1 = 1, which is not bigger than 1.
+  - type: choice
+    question: A claim works for five examples you tried. Is it proven for all cases?
+    options: ["Yes", "No", "Yes, if the examples were different enough"]
+    answer: 1
+    explanation: Examples can only show a claim is false. Any number of fitting examples doesn't prove it for every case.
+cards:
+  - id: logic-counter-prime
+    check: choice
+    given: "Claim: “every prime number is odd”."
+    prompt: "Which number is a counterexample?"
+    options: ["3", "5", "2", "9"]
+    answer: 2
+    explanation: 2 is a prime (divisible only by 1 and itself) and it's even. 9 is odd but not a prime.
+  - id: logic-counter-add
+    check: choice
+    given: "Claim: “adding two numbers always gives something bigger than both of them”."
+    prompt: "Which sum is a counterexample?"
+    options: ["3 + 4", "10 + 1", "5 + 0", "2 + 2"]
+    answer: 2
+    explanation: 5 + 0 = 5, which isn't bigger than 5. Zero and negative numbers are classic edge cases.
+  - id: logic-edge-largest
+    check: choice
+    given: "A function returns the largest number in a list. It works for `[3, 1, 2]`."
+    prompt: "Which list is the most important one to test next?"
+    options: ["`[4, 5, 6]`", "`[7, 8, 9]`", "`[]`", "`[10, 20, 30]`"]
+    answer: 2
+    explanation: The others are just more normal lists. An empty list has no largest number at all, so what should the function do?
+  - id: logic-edge-boundary-age
+    check: choice
+    given: "Rule: tickets are free for children under 12."
+    prompt: "Which pair of ages tests the boundary best?"
+    options: ["5 and 30", "11 and 12", "1 and 100", "6 and 7"]
+    answer: 1
+    explanation: 11 should be free and 12 shouldn't. A bug like `<=` instead of `<` shows up only right at the boundary.
+  - id: logic-edge-pass-mark
+    check: choice
+    code: |
+      if (score > 50) {
+        result = "pass";
+      }
+    codeLanguage: js
+    prompt: "A score of 50 or more should pass. Which score reveals the bug?"
+    options: ["40", "50", "60", "100"]
+    answer: 1
+    explanation: "50 should pass, but `50 > 50` is false. The condition should be `score >= 50`."
+  - id: logic-counter-divide
+    check: choice
+    given: "Claim: “dividing always makes a number smaller”."
+    prompt: "Which division is a counterexample?"
+    options: ["10 / 2", "9 / 3", "10 / 0.5", "8 / 4"]
+    answer: 2
+    explanation: 10 / 0.5 = 20. Dividing by a number between 0 and 1 makes the result bigger.
+  - id: logic-counter-month
+    check: choice
+    given: "Claim: “every month has at least 30 days”."
+    prompt: "Which month is a counterexample?"
+    options: ["January", "February", "April", "December"]
+    answer: 1
+    explanation: February has 28 or 29 days.
+  - id: logic-edge-reverse
+    check: choice
+    given: "A function reverses a string. It works for “abc”."
+    prompt: "Which input is an edge case worth testing?"
+    options: ["“xyz”", "“hello”", "“” (an empty string)", "“dog”"]
+    answer: 2
+    explanation: The others are ordinary strings like “abc”. The empty string is the edge case.
+  - id: logic-counter-square
+    check: choice
+    given: "Claim: “if a > b, then a × a > b × b”."
+    prompt: "Which pair is a counterexample?"
+    options: ["a = 3, b = 2", "a = 5, b = 1", "a = 1, b = −2", "a = 10, b = 9"]
+    answer: 2
+    explanation: 1 > −2, but 1 × 1 = 1 is less than (−2) × (−2) = 4. Negative numbers break many “obvious” rules.
+  - id: logic-counter-how-many
+    check: choice
+    prompt: "How many counterexamples does it take to show that a claim about “all” cases is false?"
+    options: ["One", "At least two", "At least half of all cases", "It can't be shown with examples"]
+    answer: 0
+    explanation: One case that breaks the rule is enough.
+bonus:
+  - id: logic-counter-none
+    check: choice
+    given: "Claim: “every whole number that ends in 5 is divisible by 5”."
+    prompt: "Which number is a counterexample?"
+    options: ["15", "25", "105", "None: the claim is true"]
+    answer: 3
+    explanation: Every whole number ending in 5 or 0 is divisible by 5. Not every claim has a counterexample.
+  - id: logic-counter-average
+    check: choice
+    given: "Claim: “the average of two numbers is always one of the two numbers”."
+    prompt: "Which pair is a counterexample?"
+    options: ["3 and 3", "2 and 4", "0 and 0", "7 and 7"]
+    answer: 1
+    explanation: The average of 2 and 4 is 3, which is neither of them. The other pairs only work because both numbers are the same.
+  - id: logic-edge-average-empty
+    check: choice
+    given: "A function computes the average of a list by dividing the sum by the number of items."
+    prompt: "Which input breaks it?"
+    options: ["`[1, 2, 3]`", "`[5]`", "`[]`", "`[-1, 1]`"]
+    answer: 2
+    explanation: An empty list has 0 items, and dividing by 0 gives no sensible average.
+  - id: logic-counter-vowel
+    check: choice
+    given: "Claim: “every English word has at least one of the vowels a, e, i, o, u”."
+    prompt: "Which word is a counterexample?"
+    options: ["“strength”", "“rhythm”", "“street”", "“shrimp”"]
+    answer: 1
+    explanation: “rhythm” has none of a, e, i, o or u. The others have an e or an i.
+  - id: logic-counter-square-small
+    check: choice
+    given: "Claim: “squaring a number never makes it smaller”."
+    prompt: "Which number is a counterexample?"
+    options: ["2", "3", "0.5", "10"]
+    answer: 2
+    explanation: 0.5 × 0.5 = 0.25, which is smaller than 0.5.

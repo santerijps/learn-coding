@@ -75,6 +75,11 @@ export const en: Messages = {
   hint: 'Hint',
   giveUp: "I don't remember",
   checking: 'Checking…',
+  choiceGroupLabel: 'Answer options',
+  choiceKeysHint: 'Pick an answer. Keys 1–9 pick an option.',
+  choiceGiveUp: "I don't know",
+  choiceWrong: 'Not quite. The right answer is marked in green.',
+  choiceShowAnswer: 'The right answer is marked in green.',
   wrongRetype: 'Not quite. Type out the model answer once so it sticks.',
   retypePlaceholder: 'Type the model answer…',
   retypeWrong: 'Not yet. Compare with the model answer and try again.',
@@ -136,6 +141,7 @@ export const en: Messages = {
   challengeTimeLeft: (s) => `${s} s`,
   challengeMissed: 'These went wrong',
   challengeSkip: 'Skip',
+  challengeWrongChoice: 'Wrong. The right answer is marked in green.',
   challengeWrong: 'Wrong. Compare with the model answer and continue.',
 
   // Cheat sheet

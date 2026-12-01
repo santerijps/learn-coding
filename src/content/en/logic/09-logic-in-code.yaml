@@ -1,0 +1,200 @@
+id: logic-in-code
+title: Logic in code
+summary: Short-circuiting, the order of branches, and writing conditions that say what you mean.
+theory: |
+  Everything in this course shows up in code. A few things are special to how programs evaluate logic.
+
+  ### Short-circuiting
+
+  `a && b` stops as soon as `a` is false: the answer is false whatever `b` is, so `b` isn't evaluated at all. `a || b` stops as soon as `a` is true. That's why this is safe:
+
+  ```js
+  if (user && user.name === "Ada") { … }
+  ```
+
+  If `user` is `null`, the check stops before reading `user.name`, which would be an error.
+
+  ### AND before OR
+
+  Like × before +, `&&` is evaluated before `||` (and `and` before `or` in Python). `a || b && c` means `a || (b && c)`. When in doubt, add parentheses.
+
+  ### Only the first true branch runs
+
+  ```js
+  if (score >= 50) grade = "pass";
+  else if (score >= 90) grade = "excellent"; // never reached!
+  ```
+
+  Every score of 90 or more is also at least 50, so the first branch always wins. Put the narrower condition first.
+
+  ### Say it directly
+
+  - `if (isReady == true)` is the same as `if (isReady)`.
+  - `if (a > b) { return true; } else { return false; }` is the same as `return a > b;`
+
+  ### Ranges and truth tables
+
+  “x is between 1 and 10” is `x >= 1 && x <= 10`. With `||` it would be true for every number.
+
+  A condition with n boolean inputs has 2 × 2 × … = 2ⁿ combinations. With 2 inputs there are 4 rows in the truth table, with 3 there are 8. Going through them is a good way to test a tricky condition.
+exercises:
+  - type: choice
+    question: "In `false && crash()`, is `crash()` called?"
+    options: ["Yes", "No", "Only sometimes"]
+    answer: 1
+    explanation: "`false && …` is false whatever comes after, so JavaScript doesn't evaluate the right side."
+  - type: choice
+    question: "In `true || crash()`, is `crash()` called?"
+    options: ["Yes", "No", "Only sometimes"]
+    answer: 1
+    explanation: "`true || …` is true whatever comes after, so the right side is skipped."
+  - type: choice
+    question: "What is the value of `true || false && false`?"
+    options: ["`true`", "`false`"]
+    answer: 0
+    explanation: "`&&` goes first: `false && false` is `false`, and `true || false` is `true`."
+cards:
+  - id: logic-code-range-print
+    check: choice
+    prompt: "What does this code print?"
+    code: |
+      const x = 7;
+      if (x > 5 && x < 10) {
+        console.log("A");
+      } else {
+        console.log("B");
+      }
+    codeLanguage: js
+    options: ["A", "B", "A and B", "Nothing"]
+    answer: 0
+    explanation: "7 > 5 and 7 < 10 are both true, so the first branch runs."
+  - id: logic-code-first-branch
+    check: choice
+    prompt: "What does this code print?"
+    code: |
+      const n = 15;
+      if (n % 3 === 0) {
+        console.log("Fizz");
+      } else if (n % 5 === 0) {
+        console.log("Buzz");
+      } else {
+        console.log(n);
+      }
+    codeLanguage: js
+    options: ["Fizz", "Buzz", "Fizz and Buzz", "15"]
+    answer: 0
+    explanation: 15 is divisible by both 3 and 5, but only the first true branch runs.
+  - id: logic-code-equals-true
+    check: choice
+    prompt: "Which condition means the same as `if (isReady == true)`?"
+    options: ["`if (!isReady)`", "`if (isReady)`", "`if (isReady = true)`", "`if (true)`"]
+    answer: 1
+    explanation: "`isReady` is already true or false, so comparing it with `true` adds nothing. `isReady = true` would assign instead of compare."
+  - id: logic-code-return-condition
+    check: choice
+    prompt: "Which line does the same as this code?"
+    code: |
+      if (a > b) {
+        return true;
+      } else {
+        return false;
+      }
+    codeLanguage: js
+    options: ["`return a;`", "`return a > b;`", "`return a < b;`", "`return true;`"]
+    answer: 1
+    explanation: "`a > b` is already `true` or `false`, so it can be returned directly."
+  - id: logic-code-not-and
+    check: choice
+    prompt: "`x` is 2. What is the value of this expression?"
+    code: "!(x > 3) && x > 1"
+    codeLanguage: js
+    options: ["`true`", "`false`"]
+    answer: 0
+    explanation: "`x > 3` is false, so `!(x > 3)` is true. `x > 1` is true too, and true && true is true."
+  - id: logic-code-range-inclusive
+    check: choice
+    prompt: "Which condition is true exactly for the numbers 1 to 10, including both ends?"
+    options: ["`n >= 1 || n <= 10`", "`n > 1 && n < 10`", "`n >= 1 && n <= 10`", "`n >= 1 && n < 10`"]
+    answer: 2
+    explanation: "Both limits must hold, so it's AND, and both ends are included, so it's `>=` and `<=`. The `||` version is true for every number."
+  - id: logic-code-edit-permission
+    check: choice
+    given: "A user can edit a post if they're an admin, or if they wrote the post and it isn't locked."
+    prompt: "Which condition says this?"
+    options: ["`(isAdmin || isAuthor) && !locked`", "`isAdmin || (isAuthor && !locked)`", "`isAdmin && isAuthor && !locked`", "`isAdmin || isAuthor || !locked`"]
+    answer: 1
+    explanation: An admin can always edit, so `isAdmin` stands alone. The lock only matters for the author. The first option would stop admins from editing locked posts.
+  - id: logic-code-guard-null
+    check: choice
+    prompt: "Why is this condition written as `user && user.name`?"
+    code: "if (user && user.name) { … }"
+    codeLanguage: js
+    options: ["To check the name twice", "To avoid an error when `user` is `null`", "To make the code faster", "It's the same as `if (user.name)`"]
+    answer: 1
+    explanation: "If `user` is `null`, `&&` stops before `user.name`, which would throw an error."
+  - id: logic-code-branch-order
+    check: choice
+    prompt: "`score` is 95. What is `grade` after this code?"
+    code: |
+      if (score >= 50) {
+        grade = "pass";
+      } else if (score >= 90) {
+        grade = "excellent";
+      }
+    codeLanguage: js
+    options: ["`\"pass\"`", "`\"excellent\"`", "Both", "Nothing"]
+    answer: 0
+    explanation: 95 >= 50 is true, so the first branch runs and the second is never checked. The `>= 90` check should come first.
+  - id: logic-code-xor
+    check: choice
+    prompt: "When is this condition true?"
+    code: "(a || b) && !(a && b)"
+    codeLanguage: js
+    options: ["When both are true", "When exactly one of them is true", "When neither is true", "Always"]
+    answer: 1
+    explanation: The first part needs at least one, the second rules out both. That leaves exactly one.
+  - id: logic-code-truth-table-rows
+    check: choice
+    prompt: "A condition uses three boolean variables. How many combinations does its truth table have?"
+    options: ["3", "6", "8", "9"]
+    answer: 2
+    explanation: Each variable doubles the combinations, 2 × 2 × 2 = 8.
+bonus:
+  - id: logic-code-or-value
+    check: choice
+    prompt: "What is the value of this JavaScript expression?"
+    code: 'false || "hello"'
+    codeLanguage: js
+    options: ["`true`", "`\"hello\"`", "`false`", "An error"]
+    answer: 1
+    explanation: "In JavaScript, `||` returns the first truthy value it finds, not just `true` or `false`. Here that's `\"hello\"`."
+  - id: logic-code-python-or
+    check: choice
+    prompt: "What does this Python code print?"
+    code: |
+      x = 0
+      print(x > 0 or x == 0)
+    codeLanguage: python
+    options: ["`True`", "`False`", "`0`"]
+    answer: 0
+    explanation: "`x > 0` is `False`, but `x == 0` is `True`, so the `or` is `True`."
+  - id: logic-code-always-false
+    check: choice
+    prompt: "Which condition is false whatever number `x` is?"
+    options: ["`x > 5 || x < 3`", "`x > 5 && x < 3`", "`x > 3 && x < 5`", "`x == 5 || x != 5`"]
+    answer: 1
+    explanation: No number is both greater than 5 and less than 3.
+  - id: logic-code-always-true
+    check: choice
+    prompt: "Which condition is true whatever number `x` is?"
+    options: ["`x > 5 && x < 3`", "`x == 5 && x != 5`", "`x >= 0`", "`x == 5 || x != 5`"]
+    answer: 3
+    explanation: Every number either is 5 or isn't. `x >= 0` fails for negative numbers.
+  - id: logic-code-empty-check
+    check: choice
+    prompt: "What does this condition check?"
+    code: "if (!list.length) { … }"
+    codeLanguage: js
+    options: ["That the list has items", "That the list is empty", "That the list has one item", "That the list exists"]
+    answer: 1
+    explanation: "An empty list has length 0, which is falsy, so `!0` is `true`."

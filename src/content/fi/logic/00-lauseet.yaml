@@ -1,0 +1,165 @@
+id: logic-statements
+title: Väitteet ja totuusarvot
+summary: Mistä logiikassa on kyse ja mitkä lauseet voivat olla tosia tai epätosia.
+theory: |
+  Logiikka tutkii, mikä seuraa mistäkin: jos tiedät joitakin asioita, mitä muuta tiedät varmasti? Ohjelmat tekevät tätä koko ajan. Jokainen `if` kysyy kysymyksen, joka on joko tosi tai epätosi.
+
+  ### Väitteet
+
+  **Väite** on lause, joka on joko tosi tai epätosi:
+
+  - ”Helsinki on Suomen pääkaupunki.” on tosi väite.
+  - ”Viikossa on kahdeksan päivää.” on epätosi väite.
+
+  Kaikki lauseet eivät ole väitteitä. Kysymykset (”Paljonko kello on?”), käskyt (”Sulje ovi.”) ja huudahdukset (”Hurraa!”) eivät ole tosia eivätkä epätosia.
+
+  ### Totuusarvot
+
+  Tosi ja epätosi ovat **totuusarvoja**. Koodissa ne ovat kaksi **totuusarvotyypin** (boolean) arvoa: JavaScriptissä `true` ja `false`, Pythonissa `True` ja `False`. Vertailu on väite, jonka tietokone voi tarkistaa:
+
+  ```js
+  5 > 3    // true
+  2 === 7  // false
+  ```
+
+  ### Väitteet, joissa on muuttuja
+
+  ”x on suurempi kuin 10” ei ole tosi eikä epätosi ennen kuin tiedetään, mikä `x` on. Kun `x` on 12, väite on tosi, ja kun `x` on 4, se on epätosi. Ehtolauseen ehto on juuri tällainen väite: ohjelma tarkistaa sen muuttujien sen hetkisillä arvoilla.
+
+  ### Ei sama kuin sijoitus
+
+  Useimmissa kielissä `x = 5` on käsky (”laita x:ään 5”), kun taas `x == 5` (JavaScriptissä `x === 5`) on väite, joka on tosi tai epätosi.
+exercises:
+  - type: choice
+    question: Mikä näistä on väite?
+    options: ["Sulje ovi.", "Sataako?", "Helsinki on Suomen pääkaupunki.", "Hurraa!"]
+    answer: 2
+    explanation: Väite on tosi tai epätosi. Käsky, kysymys ja huudahdus eivät ole kumpaakaan, mutta ”Helsinki on Suomen pääkaupunki” on tosi.
+  - type: choice
+    question: Lause ”7 on parillinen luku” on…
+    options: ["tosi väite", "epätosi väite", "ei väite", "sekä tosi että epätosi"]
+    answer: 1
+    explanation: Se on väite, koska se on joko tosi tai epätosi, ja se on epätosi, koska 7 on pariton.
+  - type: choice
+    question: Onko ”x on suurempi kuin 10” tosi vai epätosi?
+    options: ["Aina tosi", "Aina epätosi", "Riippuu x:n arvosta", "Se ei ole koskaan väite"]
+    answer: 2
+    explanation: Muuttujan sisältävä väite saa totuusarvonsa muuttujan arvosta. Koodin ehdot toimivat juuri näin.
+cards:
+  - id: logic-statement-question
+    check: choice
+    given: "”Paljonko kello on?”"
+    prompt: "Onko tämä lause väite?"
+    options: ["Kyllä, tosi väite", "Kyllä, epätosi väite", "Ei, se on kysymys"]
+    answer: 2
+    explanation: Kysymys pyytää tietoa mutta ei väitä mitään, joten se ei voi olla tosi tai epätosi.
+  - id: logic-statement-command
+    check: choice
+    given: "”Tallenna tiedosto ennen sulkemista.”"
+    prompt: "Onko tämä lause väite?"
+    options: ["Kyllä, tosi väite", "Kyllä, epätosi väite", "Ei, se on käsky"]
+    answer: 2
+    explanation: Käsky kehottaa tekemään jotain. Se ei ole tosi eikä epätosi, joten se ei ole väite.
+  - id: logic-statement-false
+    check: choice
+    given: "”Joka vuodessa on 13 kuukautta.”"
+    prompt: "Mikä tämä lause on?"
+    options: ["Tosi väite", "Epätosi väite", "Ei väite"]
+    answer: 1
+    explanation: Se väittää jotain tarkistettavaa, joten se on väite. Vuodessa on 12 kuukautta, joten se on epätosi.
+  - id: logic-statement-self-count
+    check: choice
+    given: "”Tässä lauseessa on viisi sanaa.”"
+    prompt: "Mikä tämä lause on?"
+    options: ["Tosi väite", "Epätosi väite", "Ei väite"]
+    answer: 0
+    hint: Laske sanat.
+    explanation: "Tässä · lauseessa · on · viisi · sanaa: viisi sanaa, joten väite on tosi."
+  - id: logic-open-condition
+    check: choice
+    given: "x on 3."
+    prompt: "Onko väite ”x on suurempi kuin 5” tosi vai epätosi?"
+    options: ["Tosi", "Epätosi", "Sitä ei voi päätellä"]
+    answer: 1
+    explanation: Kun x = 3, väite kuuluu ”3 on suurempi kuin 5”, mikä on epätosi. Kun muuttujan arvo tiedetään, väitteellä on totuusarvo.
+  - id: logic-comparison-value
+    check: choice
+    prompt: "Mikä on tämän vertailun arvo?"
+    code: "10 >= 10"
+    codeLanguage: js
+    options: ["`true`", "`false`", "`10`", "Virhe"]
+    answer: 0
+    explanation: "`>=` tarkoittaa ”suurempi tai yhtä suuri”. 10 on yhtä suuri kuin 10, joten vertailu on `true`."
+  - id: logic-boolean-count
+    check: choice
+    prompt: "Kuinka monta eri arvoa totuusarvolla (boolean) voi olla?"
+    options: ["1", "2", "3", "Kuinka monta tahansa"]
+    answer: 1
+    explanation: Totuusarvo on joko tosi tai epätosi, ei mitään muuta.
+  - id: logic-checkable-statement
+    check: choice
+    prompt: "Mikä näistä on väite, jonka totuuden voi tarkistaa?"
+    options: ["”Pizza on paras ruoka.”", "”Tässä listassa on neljä kohtaa.”", "”Mukavaa päivää!”", "”Miksi taivas on sininen?”"]
+    answer: 1
+    explanation: Kohdat voi laskea ja näin tarkistaa väitteen. Makuasiaa ei voi tarkistaa kaikille samalla tavalla, ja toivotus ja kysymys eivät ole väitteitä.
+  - id: logic-assign-vs-compare
+    check: choice
+    prompt: "Mikä `x = 5` on useimmissa ohjelmointikielissä?"
+    options: ["Väite, joka on tosi tai epätosi", "Käsky, joka laittaa x:ään arvon 5", "Tarkistus, onko x viisi", "Aina epätosi"]
+    answer: 1
+    explanation: "Yksi `=` sijoittaa arvon. Yhtäsuuruuden tarkistus on `==` (JavaScriptissä `===`), ja se antaa toden tai epätoden."
+  - id: logic-opposite-value
+    check: choice
+    given: "”Ovi on auki” on tosi."
+    prompt: "Mikä on ”ovi ei ole auki”?"
+    options: ["Tosi", "Epätosi", "Sitä ei voi päätellä"]
+    answer: 1
+    explanation: Sana ”ei” kääntää totuusarvon. Jos ovi on auki, ”ovi ei ole auki” on epätosi.
+  - id: logic-same-statement
+    check: choice
+    given: |
+      A: ”5 on pienempi kuin 8.”
+
+      B: ”8 on suurempi kuin 5.”
+    prompt: "Mikä pitää paikkansa?"
+    options: ["Vain A on tosi", "Vain B on tosi", "Ne sanovat saman asian, ja molemmat ovat tosia", "Molemmat ovat epätosia"]
+    answer: 2
+    explanation: "`5 < 8` ja `8 > 5` ovat sama asia kahdella tavalla kirjoitettuna, ja se on tosi."
+bonus:
+  - id: logic-zero-positive
+    check: choice
+    given: "”Luku 0 on positiivinen.”"
+    prompt: "Mikä tämä lause on?"
+    options: ["Tosi väite", "Epätosi väite", "Ei väite"]
+    answer: 1
+    explanation: Nolla ei ole positiivinen eikä negatiivinen, joten väite on epätosi.
+  - id: logic-multiply-compare
+    check: choice
+    prompt: "Mikä on tämän vertailun arvo?"
+    code: "3 * 4 == 12"
+    codeLanguage: js
+    options: ["`true`", "`false`", "`12`", "Virhe"]
+    answer: 0
+    explanation: "`3 * 4` on 12, ja 12 on yhtä kuin 12, joten vertailu on `true`."
+  - id: logic-statement-directions
+    check: choice
+    given: "”Käänny vasemmalle seuraavasta kadusta.”"
+    prompt: "Onko tämä lause väite?"
+    options: ["Kyllä, tosi väite", "Kyllä, epätosi väite", "Ei, se on ohje"]
+    answer: 2
+    explanation: Ohje ei ole tosi eikä epätosi, joten se ei ole väite.
+  - id: logic-open-even
+    check: choice
+    given: "x on 7."
+    prompt: "Onko väite ”x on parillinen” tosi vai epätosi?"
+    options: ["Tosi", "Epätosi", "Sitä ei voi päätellä"]
+    answer: 1
+    explanation: 7 on pariton, joten kun x = 7, väite on epätosi.
+  - id: logic-case-compare
+    check: choice
+    prompt: "Mikä on tämän vertailun arvo?"
+    code: '"omena" == "Omena"'
+    codeLanguage: js
+    options: ["`true`", "`false`", "Virhe"]
+    answer: 1
+    explanation: "Tekstien vertailu on tarkka: pieni `o` ja iso `O` ovat eri merkkejä, joten merkkijonot eivät ole samat."

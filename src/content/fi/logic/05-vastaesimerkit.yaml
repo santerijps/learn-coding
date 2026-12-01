@@ -1,0 +1,151 @@
+id: logic-counterexamples
+title: Vastaesimerkit ja reunatapaukset
+summary: Yksi esimerkki voi kaataa säännön, ja oudot syötteet ovat bugien piilopaikkoja.
+theory: |
+  Väitettä **kaikista** tapauksista, kuten ”jokainen parillinen luku on jaollinen neljällä”, ei voi todistaa esimerkeillä. 4, 8 ja 12 sopivat kaikki, mutta se ei todista mitään muista luvuista.
+
+  Väitteen kumoamiseen riittää **yksi vastaesimerkki**: 6 on parillinen mutta ei jaollinen neljällä.
+
+  ### Ajattele kuin testaaja
+
+  Kun koodi ”toimii minun esimerkilläni”, on osoitettu vain, että se toimii sillä esimerkillä. Bugit piileskelevät syötteissä, joita kukaan ei kokeillut. Hyviä paikkoja etsiä:
+
+  - **Nolla** ja **negatiiviset luvut**
+  - **Tyhjät** asiat: tyhjä lista `[]`, tyhjä merkkijono `""`
+  - Lista, jossa on **yksi** alkio
+  - **Rajat**: jos sääntö on ”alle 12”, kokeile 11 ja 12. Juuri tässä `<` ja `<=` menevät sekaisin.
+  - Luvut nollan ja yhden välillä, kuten 0,5: niillä kertominen pienentää
+
+  ### Vastaesimerkin tarkistaminen
+
+  Vastaesimerkin pitää täyttää väitteen ehto ja silti rikkoa sen johtopäätös. Väitteelle ”jokainen parillinen luku on jaollinen neljällä” luku 7 ei ole vastaesimerkki: se ei ole parillinen, joten väite ei sano siitä mitään.
+
+  ### Joskus väite on tosi
+
+  Jos vastaesimerkkiä ei löydy, väite voi yksinkertaisesti olla tosi. Silloin varmuuteen tarvitaan perustelu, ei lisää esimerkkejä.
+exercises:
+  - type: choice
+    question: Väite ”jokainen parillinen luku on jaollinen neljällä”. Mikä luku on vastaesimerkki?
+    options: ["8", "7", "6", "12"]
+    answer: 2
+    explanation: 6 on parillinen mutta ei jaollinen neljällä. 7 ei ole parillinen, joten väite ei sano siitä mitään.
+  - type: choice
+    question: Väite ”n × n on aina suurempi kuin n”. Mikä luku on vastaesimerkki?
+    options: ["2", "3", "10", "1"]
+    answer: 3
+    explanation: 1 × 1 = 1, mikä ei ole suurempi kuin 1.
+  - type: choice
+    question: Väite toimii viidellä kokeilemallasi esimerkillä. Onko se todistettu kaikille tapauksille?
+    options: ["Kyllä", "Ei", "Kyllä, jos esimerkit olivat tarpeeksi erilaisia"]
+    answer: 1
+    explanation: Esimerkit voivat vain osoittaa väitteen epätodeksi. Mikään määrä sopivia esimerkkejä ei todista sitä jokaiselle tapaukselle.
+cards:
+  - id: logic-counter-prime
+    check: choice
+    given: "Väite: ”jokainen alkuluku on pariton”."
+    prompt: "Mikä luku on vastaesimerkki?"
+    options: ["3", "5", "2", "9"]
+    answer: 2
+    explanation: 2 on alkuluku (jaollinen vain ykkösellä ja itsellään) ja parillinen. 9 on pariton mutta ei alkuluku.
+  - id: logic-counter-add
+    check: choice
+    given: "Väite: ”kahden luvun summa on aina suurempi kuin kumpikin luvuista”."
+    prompt: "Mikä summa on vastaesimerkki?"
+    options: ["3 + 4", "10 + 1", "5 + 0", "2 + 2"]
+    answer: 2
+    explanation: 5 + 0 = 5, mikä ei ole suurempi kuin 5. Nolla ja negatiiviset luvut ovat klassisia reunatapauksia.
+  - id: logic-edge-largest
+    check: choice
+    given: "Funktio palauttaa listan suurimman luvun. Se toimii listalla `[3, 1, 2]`."
+    prompt: "Mikä lista on tärkein testata seuraavaksi?"
+    options: ["`[4, 5, 6]`", "`[7, 8, 9]`", "`[]`", "`[10, 20, 30]`"]
+    answer: 2
+    explanation: Muut ovat vain lisää tavallisia listoja. Tyhjällä listalla ei ole suurinta lukua lainkaan, joten mitä funktion pitäisi tehdä?
+  - id: logic-edge-boundary-age
+    check: choice
+    given: "Sääntö: alle 12-vuotiaat lapset pääsevät ilmaiseksi."
+    prompt: "Mikä ikäpari testaa rajan parhaiten?"
+    options: ["5 ja 30", "11 ja 12", "1 ja 100", "6 ja 7"]
+    answer: 1
+    explanation: 11-vuotiaan pitäisi päästä ilmaiseksi ja 12-vuotiaan ei. Bugi kuten `<=` merkin `<` paikalla näkyy vain aivan rajalla.
+  - id: logic-edge-pass-mark
+    check: choice
+    code: |
+      if (score > 50) {
+        result = "pass";
+      }
+    codeLanguage: js
+    prompt: "Vähintään 50 pisteen pitäisi riittää läpäisyyn. Mikä pistemäärä paljastaa bugin?"
+    options: ["40", "50", "60", "100"]
+    answer: 1
+    explanation: "50:n pitäisi riittää, mutta `50 > 50` on epätosi. Ehdon pitäisi olla `score >= 50`."
+  - id: logic-counter-divide
+    check: choice
+    given: "Väite: ”jakaminen pienentää aina lukua”."
+    prompt: "Mikä jakolasku on vastaesimerkki?"
+    options: ["10 / 2", "9 / 3", "10 / 0,5", "8 / 4"]
+    answer: 2
+    explanation: 10 / 0,5 = 20. Nollan ja yhden välillä olevalla luvulla jakaminen suurentaa tulosta.
+  - id: logic-counter-month
+    check: choice
+    given: "Väite: ”jokaisessa kuukaudessa on vähintään 30 päivää”."
+    prompt: "Mikä kuukausi on vastaesimerkki?"
+    options: ["Tammikuu", "Helmikuu", "Huhtikuu", "Joulukuu"]
+    answer: 1
+    explanation: Helmikuussa on 28 tai 29 päivää.
+  - id: logic-edge-reverse
+    check: choice
+    given: "Funktio kääntää merkkijonon takaperin. Se toimii merkkijonolla ”abc”."
+    prompt: "Mikä syöte on testaamisen arvoinen reunatapaus?"
+    options: ["”xyz”", "”hei”", "”” (tyhjä merkkijono)", "”koira”"]
+    answer: 2
+    explanation: Muut ovat tavallisia merkkijonoja kuten ”abc”. Tyhjä merkkijono on reunatapaus.
+  - id: logic-counter-square
+    check: choice
+    given: "Väite: ”jos a > b, niin a × a > b × b”."
+    prompt: "Mikä pari on vastaesimerkki?"
+    options: ["a = 3, b = 2", "a = 5, b = 1", "a = 1, b = −2", "a = 10, b = 9"]
+    answer: 2
+    explanation: 1 > −2, mutta 1 × 1 = 1 on pienempi kuin (−2) × (−2) = 4. Negatiiviset luvut kaatavat monta ”itsestäänselvää” sääntöä.
+  - id: logic-counter-how-many
+    check: choice
+    prompt: "Montako vastaesimerkkiä tarvitaan osoittamaan, että väite ”kaikista” tapauksista on epätosi?"
+    options: ["Yksi", "Ainakin kaksi", "Ainakin puolet kaikista tapauksista", "Sitä ei voi osoittaa esimerkeillä"]
+    answer: 0
+    explanation: Yksi sääntöä rikkova tapaus riittää.
+bonus:
+  - id: logic-counter-none
+    check: choice
+    given: "Väite: ”jokainen kokonaisluku, joka päättyy numeroon 5, on jaollinen viidellä”."
+    prompt: "Mikä luku on vastaesimerkki?"
+    options: ["15", "25", "105", "Ei mikään: väite on tosi"]
+    answer: 3
+    explanation: Jokainen viitoseen tai nollaan päättyvä kokonaisluku on jaollinen viidellä. Kaikilla väitteillä ei ole vastaesimerkkiä.
+  - id: logic-counter-average
+    check: choice
+    given: "Väite: ”kahden luvun keskiarvo on aina toinen luvuista”."
+    prompt: "Mikä pari on vastaesimerkki?"
+    options: ["3 ja 3", "2 ja 4", "0 ja 0", "7 ja 7"]
+    answer: 1
+    explanation: Lukujen 2 ja 4 keskiarvo on 3, joka ei ole kumpikaan niistä. Muut parit toimivat vain, koska luvut ovat samat.
+  - id: logic-edge-average-empty
+    check: choice
+    given: "Funktio laskee listan keskiarvon jakamalla summan alkioiden määrällä."
+    prompt: "Mikä syöte rikkoo sen?"
+    options: ["`[1, 2, 3]`", "`[5]`", "`[]`", "`[-1, 1]`"]
+    answer: 2
+    explanation: Tyhjässä listassa on 0 alkiota, eikä nollalla jakaminen anna järkevää keskiarvoa.
+  - id: logic-counter-vowel
+    check: choice
+    given: "Väite: ”jokainen suomen kielen sana päättyy vokaaliin”."
+    prompt: "Mikä sana on vastaesimerkki?"
+    options: ["”talo”", "”kala”", "”kissat”", "”hyvä”"]
+    answer: 2
+    explanation: ”kissat” päättyy t-kirjaimeen. Muut päättyvät vokaaliin (myös ä on vokaali).
+  - id: logic-counter-square-small
+    check: choice
+    given: "Väite: ”luvun korottaminen toiseen ei koskaan pienennä sitä”."
+    prompt: "Mikä luku on vastaesimerkki?"
+    options: ["2", "3", "0,5", "10"]
+    answer: 2
+    explanation: 0,5 × 0,5 = 0,25, mikä on pienempi kuin 0,5.

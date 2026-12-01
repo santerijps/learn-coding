@@ -1,0 +1,155 @@
+id: logic-negation
+title: Negaatio ja De Morganin lait
+summary: Miten yhdistetyn väitteen vastakohdan sanoo kääntämättä sitä väärin päin.
+theory: |
+  Väitteen tarkan vastakohdan sanomista kutsutaan **negaatioksi**. Yksinkertaiselle väitteelle se on helppoa: väitteen ”sataa” vastakohta on ”ei sada”. Yhdistetyissä väitteissä tulee helposti virheitä.
+
+  ### De Morganin lait
+
+  - **ei (A ja B)** on sama kuin **(ei A) tai (ei B)**
+  - **ei (A tai B)** on sama kuin **(ei A) ja (ei B)**
+
+  Kun ”ei” viedään sulkeiden sisään, JA muuttuu TAI:ksi ja TAI muuttuu JA:ksi.
+
+  Esimerkki: ”Ei ole sekä sateista että kylmää” tarkoittaa ”ei sada **tai** ei ole kylmää”. Riittää, että toinen puuttuu. Se **ei** tarkoita ”ei sada eikä ole kylmää”.
+
+  Esimerkki: ”Ei pidä paikkaansa, että valo on päällä tai televisio on päällä” tarkoittaa ”valo on pois päältä **ja** televisio on pois päältä”. Jos kumpikin olisi päällä, TAI olisi tosi.
+
+  ### Koodissa
+
+  ```js
+  !(a && b)  // sama kuin  !a || !b
+  !(a || b)  // sama kuin  !a && !b
+  ```
+
+  ### Vertailujen negaatio
+
+  Väitteen `x > 5` vastakohta on `x <= 5`, ei `x < 5`: tapaus `x == 5` kuuluu vastakohdan puolelle.
+
+  | Väite | Vastakohta |
+  |---|---|
+  | `x > 5` | `x <= 5` |
+  | `x >= 5` | `x < 5` |
+  | `x == 5` | `x != 5` |
+
+  ### Kaksoisnegaatio
+
+  ”ei ei A” on vain A. ”Ei ole totta, etten olisi nälkäinen” tarkoittaa ”olen nälkäinen”.
+exercises:
+  - type: choice
+    question: Mikä lause tarkoittaa samaa kuin ”ei ole sekä sateista että kylmää”?
+    options: ["Ei sada eikä ole kylmää.", "Ei sada, tai ei ole kylmää.", "Sataa tai on kylmää.", "Sataa, mutta ei ole kylmää."]
+    answer: 1
+    explanation: De Morganin lain mukaan ei (A ja B) on (ei A) tai (ei B). Riittää, että toinen puuttuu.
+  - type: choice
+    question: "Mikä ehto tarkoittaa samaa kuin `!(x > 5)`?"
+    options: ["`x < 5`", "`x >= 5`", "`x <= 5`", "`x != 5`"]
+    answer: 2
+    explanation: "Jos x ei ole suurempi kuin 5, se on 5 tai pienempi. `x < 5` jättäisi pois tapauksen x = 5."
+  - type: choice
+    question: Mikä on lauseen ”valo on päällä tai televisio on päällä” vastakohta?
+    options: ["Valo on pois päältä tai televisio on pois päältä.", "Valo on pois päältä ja televisio on pois päältä.", "Valo on päällä ja televisio on päällä.", "Tasan toinen on pois päältä."]
+    answer: 1
+    explanation: ei (A tai B) on (ei A) ja (ei B). Jotta TAI olisi epätosi, molempien osien on oltava epätosia.
+cards:
+  - id: logic-demorgan-and
+    check: choice
+    prompt: "Mikä lauseke tarkoittaa samaa kuin `!(a && b)`?"
+    options: ["`!a && !b`", "`!a || !b`", "`a || b`", "`!a && b`"]
+    answer: 1
+    explanation: Kun `!` viedään sisään, JA muuttuu TAI:ksi.
+  - id: logic-demorgan-or
+    check: choice
+    prompt: "Mikä lauseke tarkoittaa samaa kuin `!(a || b)`?"
+    options: ["`!a || !b`", "`!a && !b`", "`a && b`", "`!a || b`"]
+    answer: 1
+    explanation: Kun `!` viedään sisään, TAI muuttuu JA:ksi.
+  - id: logic-double-not
+    check: choice
+    prompt: "Mikä on tämän lausekkeen arvo?"
+    code: "!!true"
+    codeLanguage: js
+    options: ["`true`", "`false`"]
+    answer: 0
+    explanation: Kaksi negaatiota kumoaa toisensa. `!true` on `false`, ja `!false` on `true`.
+  - id: logic-negate-gte
+    check: choice
+    prompt: "Mikä on ehdon `x >= 10` vastakohta?"
+    options: ["`x <= 10`", "`x < 10`", "`x > 10`", "`x != 10`"]
+    answer: 1
+    explanation: "`x >= 10` sisältää luvun 10, joten vastakohdan pitää jättää se pois: `x < 10`."
+  - id: logic-negate-equal
+    check: choice
+    prompt: "Mikä on ehdon `age == 18` vastakohta?"
+    options: ["`age < 18`", "`age > 18`", "`age != 18`", "`age <= 18`"]
+    answer: 2
+    explanation: Väitteen ”on 18” vastakohta on ”on jotain muuta kuin 18”, mikä kattaa sekä nuoremmat että vanhemmat.
+  - id: logic-negate-cat-dog
+    check: choice
+    given: "”Minulla on kissa ja koira.”"
+    prompt: "Mikä on tämän lauseen vastakohta?"
+    options: ["”Minulla ei ole kissaa eikä koiraa.”", "”Minulla ei ole kissaa, tai minulla ei ole koiraa.”", "”Minulla on kissa mutta ei koiraa.”", "”Minulla on koira mutta ei kissaa.”"]
+    answer: 1
+    explanation: ei (A ja B) on (ei A) tai (ei B). Myös jos jollakulla on pelkkä kissa, alkuperäinen lause on epätosi.
+  - id: logic-negate-red-blue
+    check: choice
+    given: "”Laukku on punainen tai sininen.”"
+    prompt: "Mikä on tämän lauseen vastakohta?"
+    options: ["”Laukku ei ole punainen tai ei ole sininen.”", "”Laukku ei ole punainen eikä sininen.”", "”Laukku on punainen ja sininen.”", "”Laukku on vihreä.”"]
+    answer: 1
+    explanation: ei (A tai B) on (ei A) ja (ei B). ”Ei punainen eikä sininen” sanoo juuri sen.
+  - id: logic-negate-age-banned
+    check: choice
+    prompt: "Mikä ehto tarkoittaa samaa kuin `!(age < 18 || banned)`?"
+    options: ["`age >= 18 || !banned`", "`age >= 18 && !banned`", "`age > 18 && !banned`", "`age < 18 && banned`"]
+    answer: 1
+    explanation: "TAI muuttuu JA:ksi, `!(age < 18)` on `age >= 18`, ja `!banned` pysyy sellaisenaan."
+  - id: logic-negation-file-open
+    check: choice
+    given: |
+      ”Ei pidä paikkaansa, että tiedosto on auki **ja** siinä on tallentamattomia muutoksia.”
+
+      Tiedosto on auki.
+    prompt: "Mitä tästä seuraa?"
+    options: ["Tiedostossa on tallentamattomia muutoksia.", "Tiedostossa ei ole tallentamattomia muutoksia.", "Muutoksista ei voi sanoa mitään."]
+    answer: 1
+    explanation: Lause tarkoittaa ”tiedosto ei ole auki, tai siinä ei ole tallentamattomia muutoksia”. Tiedosto on auki, joten jälkimmäisen osan täytyy olla tosi.
+  - id: logic-negation-test-build
+    check: choice
+    given: "”Ei pidä paikkaansa, että testi meni läpi **tai** käännös valmistui.”"
+    prompt: "Mitä tiedämme?"
+    options: ["Ainakin toinen epäonnistui.", "Testi ei mennyt läpi, eikä käännös valmistunut.", "Tasan toinen epäonnistui.", "Testi meni läpi, mutta käännös ei valmistunut."]
+    answer: 1
+    explanation: ei (A tai B) on (ei A) ja (ei B), joten molemmat epäonnistuivat.
+bonus:
+  - id: logic-negate-range
+    check: choice
+    prompt: "Mikä on ehdon `x > 0 && x < 10` vastakohta?"
+    options: ["`x < 0 || x > 10`", "`x <= 0 || x >= 10`", "`x <= 0 && x >= 10`", "`x >= 0 || x <= 10`"]
+    answer: 1
+    explanation: JA muuttuu TAI:ksi, `x > 0` muuttuu muotoon `x <= 0` ja `x < 10` muotoon `x >= 10`.
+  - id: logic-python-demorgan
+    check: choice
+    prompt: "Mikä Python-lauseke tarkoittaa samaa kuin `not (a and b)`?"
+    options: ["`not a and not b`", "`not a or not b`", "`a or b`", "`not a or b`"]
+    answer: 1
+    explanation: De Morganin laki toimii samoin joka kielessä. JA muuttuu TAI:ksi.
+  - id: logic-not-not-hungry
+    check: choice
+    given: "”Ei ole totta, etten olisi nälkäinen.”"
+    prompt: "Mitä tämä tarkoittaa?"
+    options: ["Olen nälkäinen.", "En ole nälkäinen.", "Sitä ei voi päätellä."]
+    answer: 0
+    explanation: Kaksi negaatiota kumoaa toisensa.
+  - id: logic-negate-score
+    check: choice
+    prompt: "Mikä on ehdon `score < 50` vastakohta?"
+    options: ["`score > 50`", "`score >= 50`", "`score <= 50`", "`score != 50`"]
+    answer: 1
+    explanation: "`score < 50` jättää luvun 50 pois, joten vastakohta sisältää sen: `score >= 50`."
+  - id: logic-negate-either-value
+    check: choice
+    prompt: "Mikä ehto tarkoittaa samaa kuin `!(x == 3 || x == 4)`?"
+    options: ["`x != 3 || x != 4`", "`x != 3 && x != 4`", "`x == 3 && x == 4`", "`x < 3 || x > 4`"]
+    answer: 1
+    explanation: "TAI muuttuu JA:ksi. Huomaa, että `x != 3 || x != 4` on aina tosi, koska x ei voi olla sekä 3 että 4."

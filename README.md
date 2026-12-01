@@ -11,8 +11,9 @@ Content, in **Finnish and English**:
 - **JavaScript**: 18 lessons, from installing Node.js to modules
 - **Python**: 12 lessons, from installing Python to classes
 - **Git**: 9 lessons, from installing Git to stash
+- **Logic**: 10 lessons of logical thinking for programmers, from true and false to if–then traps, De Morgan's laws, all/some/none, counterexamples, deduction and truth-teller puzzles, sequences and logic in code. Its cards are multiple choice (`check: choice`), since the point is reasoning rather than typing code
 
-Each track starts with a lesson 0 on installing the tools on Windows and Mac, running programs, and how the tools compare with the alternatives. Every lesson has at least 10 cards. In the JavaScript and Python lessons, the last few cards combine the new topic with earlier ones (a function lesson ends with functions that use variables, conditions and strings; a classes lesson with classes that hold lists and loop over them). The UI language defaults to the browser's (Finnish for Finnish browsers, English otherwise) and can be switched from the top bar at any time.
+Each programming track starts with a lesson 0 on installing the tools on Windows and Mac, running programs, and how the tools compare with the alternatives. Every lesson has at least 10 cards. In the JavaScript and Python lessons, the last few cards combine the new topic with earlier ones (a function lesson ends with functions that use variables, conditions and strings; a classes lesson with classes that hold lists and loop over them). The UI language defaults to the browser's (Finnish for Finnish browsers, English otherwise) and can be switched from the top bar at any time.
 
 ## Running it
 
@@ -31,6 +32,7 @@ Pushing to `main` runs the tests and deploys `dist/` to GitHub Pages (`.github/w
 
 - **Static site, no backend.** Progress lives in the learner's browser (localStorage). Routes are hash-based (`#/lesson/...`) so GitHub Pages needs no server config.
 - **Answer checking** (`src/check/`):
+  - `choice` cards (the logic track) show their options in a new random order each time (`src/practice/ChoiceOptions.tsx`; keys 1–9 pick one). The explanation is shown after every answer, and there is no retype step. For the "Easy" speed threshold, the time to read the puzzle counts instead of the code length.
   - `match` cards compare against the model answer and listed variants after normalization (whitespace, quote style, optional semicolons; for shell, a pasted `$ ` prompt).
   - JavaScript `test` cards run the learner's code in a throwaway Web Worker with a 2-second limit, then evaluate test expressions. Tests can read `__logs` (console output) and `__raw` (raw `console.log` arguments).
   - Python `test` cards run in [Pyodide](https://pyodide.org) (CPython in WebAssembly) in a Web Worker. The runtime (~14 MB) is copied from the `pyodide` npm package into `dist/pyodide/`, served from the same site and only downloaded when someone practices Python. Tests are Python expressions and can read `__logs` (printed lines) and call `__raises(f, ErrorType, message)`.
@@ -75,6 +77,24 @@ cards:                       # rapid-fire cards (at least 10)
 bonus:                       # bonus exercises (at least 5 in JavaScript and Python lessons), same format as cards
   - id: js-bonus-...
 ```
+
+A multiple-choice card (used by the logic track) has no `solution`; it's filled in from the correct option:
+
+```yaml
+  - id: logic-if-consequence-true
+    check: choice
+    given: |                 # optional: the facts of the puzzle (block markdown), shown in a box above the question
+      If you pass the exam, you get a certificate.
+
+      Ben got a certificate.
+    prompt: Did Ben pass the exam?
+    code: ...                # optional: code the question is about, with codeLanguage: js | python | shell
+    options: ["Yes", "No", "It can't be decided"]   # shown in random order
+    answer: 2                # index of the correct option
+    explanation: The rule doesn't say the exam is the only way to get a certificate.
+```
+
+Lesson theory can also use simple `|` tables, e.g. truth tables.
 
 A `test` card is checked against everything it lists, and needs at least one of them:
 

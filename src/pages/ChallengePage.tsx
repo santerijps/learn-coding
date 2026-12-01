@@ -12,19 +12,14 @@ import { m } from '../i18n'
 import { Editor } from '../ui/Editor'
 import { CodeBlock } from '../ui/CodeBlock'
 import { AnswerDiff } from '../ui/AnswerDiff'
-import { Inline } from '../ui/Markdown'
 import { CardBrief } from '../practice/CardBrief'
+import { CardQuestion, ChoiceOptions, ModelAnswer } from '../practice/ChoiceOptions'
+import { Markdown } from '../ui/Markdown'
+import { codeLanguage } from '../ui/highlight'
+import { shuffle } from '../session/shuffle'
 
 export const CHALLENGE_SECONDS = 60
 
-export function shuffle<T>(items: T[], random = Math.random): T[] {
-  const a = [...items]
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1))
-    ;[a[i], a[j]] = [a[j]!, a[i]!]
-  }
-  return a
-}
 
 type Phase = 'intro' | 'running' | 'done'
 
@@ -115,16 +110,16 @@ export function ChallengePage({ trackId }: { trackId: TrackId }) {
     shownAt.current = performance.now()
   }
 
-  const submit = async (skip = false) => {
+  const submit = async (skip = false, given = answer) => {
     if (!card || checking || wrong || phase !== 'running') return
-    if (!skip && !answer.trim()) return
+    if (!skip && !given.trim()) return
     setChecking(true)
-    const res = skip ? { correct: false } : await checkAnswer(card, answer, checkMessages())
+    const res = skip ? { correct: false } : await checkAnswer(card, given, checkMessages())
     setChecking(false)
     if (Date.now() >= deadline) return
     logAttempt({
       cardId: card.id,
-      answer,
+      answer: given,
       correct: res.correct,
       ms: Math.round(performance.now() - shownAt.current),
       usedHint: false,
@@ -213,10 +208,10 @@ export function ChallengePage({ trackId }: { trackId: TrackId }) {
               {missed.map((c) => (
                 <div key={c.id} className="sheet-item">
                   <dt>
-                    <Inline text={c.prompt} />
+                    <CardQuestion card={c} language={c.language} />
                   </dt>
                   <dd>
-                    <CodeBlock code={c.solution} language={c.language} />
+                    <ModelAnswer card={c} language={c.language} />
                   </dd>
                 </div>
               ))}
@@ -244,7 +239,35 @@ export function ChallengePage({ trackId }: { trackId: TrackId }) {
       <div className="drill">
         <p className="eyebrow">{card.lessonTitle}</p>
         <CardBrief card={card} />
-        {wrong ? (
+        {card.check === 'choice' ? (
+          <>
+            <ChoiceOptions
+              key={index}
+              card={card}
+              picked={wrong ? answer : undefined}
+              disabled={checking}
+              onPick={(option) => {
+                setAnswer(option)
+                void submit(false, option)
+              }}
+            />
+            {wrong ? (
+              <div className="feedback feedback-wrong" role="status">
+                <p className="feedback-title">{m.challengeWrongChoice}</p>
+                <Markdown source={card.explanation} codeFallback={card.codeLanguage ?? codeLanguage(card.language)} />
+                <button className="btn btn-primary" onClick={next} autoFocus>
+                  {m.continue}
+                </button>
+              </div>
+            ) : (
+              <div className="actions">
+                <button className="btn btn-ghost" onClick={() => void submit(true)} disabled={checking}>
+                  {m.challengeSkip}
+                </button>
+              </div>
+            )}
+          </>
+        ) : wrong ? (
           <div className="feedback feedback-wrong" role="status">
             <p className="feedback-title">{m.challengeWrong}</p>
             {answer.trim() ? (

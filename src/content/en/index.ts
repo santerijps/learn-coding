@@ -42,6 +42,16 @@ import git06 from './git/06-remotes.yaml'
 import git07 from './git/07-undoing.yaml'
 import git08 from './git/08-stash-and-ignore.yaml'
 
+import logic00 from './logic/00-statements.yaml'
+import logic01 from './logic/01-and-or-not.yaml'
+import logic02 from './logic/02-negation.yaml'
+import logic03 from './logic/03-if-then.yaml'
+import logic04 from './logic/04-all-some-none.yaml'
+import logic05 from './logic/05-counterexamples.yaml'
+import logic06 from './logic/06-deduction.yaml'
+import logic07 from './logic/07-truth-tellers.yaml'
+import logic08 from './logic/08-patterns.yaml'
+import logic09 from './logic/09-logic-in-code.yaml'
 /** English course content. Lessons are listed explicitly so their order is the course order. */
 export const tracks: TrackSource[] = [
   {
@@ -64,5 +74,12 @@ export const tracks: TrackSource[] = [
     description: 'Everyday version control: commits, branches, remotes and fixing mistakes.',
     language: 'shell',
     lessons: [git00, git01, git02, git03, git04, git05, git06, git07, git08],
+  },
+  {
+    id: 'logic',
+    title: 'Logic',
+    description: 'Logical thinking for programmers: true and false, if–then, all and some, and puzzles that train your reasoning.',
+    language: 'plain',
+    lessons: [logic00, logic01, logic02, logic03, logic04, logic05, logic06, logic07, logic08, logic09],
   },
 ]

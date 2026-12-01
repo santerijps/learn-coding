@@ -1,0 +1,227 @@
+id: logic-deduction
+title: Päättelytehtävät
+summary: Asioiden järjestäminen ja vaihtoehtojen karsiminen, kunnes jäljellä on vain yksi.
+theory: |
+  Monissa tehtävissä annetaan muutama vihje ja kysytään, mitä niistä seuraa. Kaksi työkalua ratkaisee useimmat.
+
+  ### Järjestyksen ketjuttaminen
+
+  Jos Anna on pidempi kuin Benjamin ja Benjamin on pidempi kuin Carita, Anna on pidempi kuin Carita. Kirjoita järjestys muistiin sitä mukaa:
+
+  ```
+  Anna > Benjamin > Carita
+  ```
+
+  Varo vihjeitä, jotka eivät liity toisiinsa: jos Kim ja Max ovat kumpikin lyhyempiä kuin Lea, tiedämme Lean olevan pisin, mutta emme sitä, kumpi Kimistä ja Maxista on lyhyempi.
+
+  ### Poissulkeminen
+
+  Jos vaihtoehdoista tasan yksi on oikea, karsi ne, jotka eivät voi olla. Jäljelle jäävä on vastaus.
+
+  Pieni taulukko auttaa, kun ihmisiä ja asioita yhdistetään toisiinsa:
+
+  | | Kissa | Koira | Kala |
+  |---|---|---|---|
+  | Aino | ✓ | ✗ | ✗ |
+  | Benjamin | ✗ | ✓ | ✗ |
+  | Cleo | ✗ | ✗ | ✓ |
+
+  Jokaisella rivillä ja sarakkeella on tasan yksi ✓, joten ✓ sulkee pois muut saman rivin ja sarakkeen kohdat.
+
+  ### Näin virheitä etsitään
+
+  ”Bugi on jossakin näistä neljästä funktiosta. Se ei ole A:ssa, lokin mukaan se ei ole C:ssä, …” Virheiden etsiminen on usein päättelytehtävä: karsi pois, mikä ei voi olla syy, kunnes jäljellä on yksi epäilty.
+exercises:
+  - type: choice
+    question: Anna on pidempi kuin Benjamin. Benjamin on pidempi kuin Carita. Kuka on lyhyin?
+    options: ["Anna", "Benjamin", "Carita", "Sitä ei voi päätellä"]
+    answer: 2
+    explanation: "Järjestys on Anna > Benjamin > Carita, joten Carita on lyhyin."
+  - type: choice
+    question: Palkinto on yhdessä kolmesta laatikosta. Se ei ole laatikossa 1 eikä laatikossa 3. Missä se on?
+    options: ["Laatikossa 1", "Laatikossa 2", "Laatikossa 3", "Sitä ei voi päätellä"]
+    answer: 1
+    explanation: Laatikko 2 on ainoa, jota ei ole suljettu pois.
+  - type: choice
+    question: Ella, Fredrik ja Gustav ovat kukin töissä yhtenä päivänä, maanantaina, tiistaina tai keskiviikkona. Fredrik on töissä maanantaina. Ella ei ole töissä keskiviikkona. Kuka on töissä keskiviikkona?
+    options: ["Ella", "Fredrik", "Gustav", "Sitä ei voi päätellä"]
+    answer: 2
+    explanation: Maanantai on Fredrikin. Ella ei voi ottaa keskiviikkoa, joten hän ottaa tiistain, ja keskiviikko jää Gustaville.
+cards:
+  - id: logic-order-oldest
+    check: choice
+    given: |
+      Tomi on vanhempi kuin Sara.
+
+      Sara on vanhempi kuin Leo.
+
+      Leo on vanhempi kuin Mia.
+    prompt: "Kuka on vanhin?"
+    options: ["Tomi", "Sara", "Leo", "Mia"]
+    answer: 0
+    explanation: "Tomi > Sara > Leo > Mia."
+  - id: logic-order-race-last
+    check: choice
+    given: |
+      Liisa tuli maaliin ennen Markkua.
+
+      Markku tuli maaliin ennen Noraa.
+
+      Olli tuli maaliin Noran jälkeen.
+    prompt: "Kuka tuli maaliin viimeisenä?"
+    options: ["Liisa", "Markku", "Nora", "Olli"]
+    answer: 3
+    explanation: "Järjestys on Liisa, Markku, Nora, Olli."
+  - id: logic-order-lightest
+    check: choice
+    given: |
+      A on painavampi kuin B.
+
+      C on painavampi kuin A.
+    prompt: "Mikä on kevyin?"
+    options: ["A", "B", "C", "Sitä ei voi päätellä"]
+    answer: 1
+    explanation: "C > A > B, joten B on kevyin."
+  - id: logic-match-pets
+    check: choice
+    given: |
+      Ainolla, Benjaminilla ja Cleolla on kissa, koira ja kala, kullakin yksi lemmikki.
+
+      Ainolla ei ole koiraa eikä kalaa.
+
+      Benjaminilla ei ole kalaa.
+    prompt: "Kenellä on kala?"
+    options: ["Ainolla", "Benjaminilla", "Cleolla", "Sitä ei voi päätellä"]
+    answer: 2
+    explanation: Ainolla täytyy olla kissa. Benjaminilla ei voi olla kalaa, joten hänellä on koira, ja kala jää Cleolle.
+  - id: logic-eliminate-drawer
+    check: choice
+    given: |
+      Avain on yhdessä neljästä laatikosta, jotka on numeroitu 1–4.
+
+      Se ei ole laatikossa 1 eikä laatikossa 4.
+
+      Se ei ole parillisessa laatikossa.
+    prompt: "Missä laatikossa se on?"
+    options: ["1", "2", "3", "4"]
+    answer: 2
+    explanation: Ensimmäinen vihje sulkee pois laatikot 1 ja 4, toinen laatikon 2. Jäljelle jää 3.
+  - id: logic-houses-right
+    check: choice
+    given: |
+      Punainen, vihreä ja sininen talo ovat rivissä.
+
+      Punainen talo on jossain vihreän vasemmalla puolella.
+
+      Sininen talo on keskellä.
+    prompt: "Mikä talo on oikeassa päässä?"
+    options: ["Punainen", "Vihreä", "Sininen", "Sitä ei voi päätellä"]
+    answer: 1
+    explanation: Sininen on keskellä, ja punaisen on oltava vihreän vasemmalla, joten järjestys on punainen, sininen, vihreä.
+  - id: logic-eliminate-bug
+    check: choice
+    given: |
+      Bugi on tasan yhdessä funktioista A, B, C ja D.
+
+      Se ei ole A:ssa eikä C:ssä.
+
+      Jos se olisi D:ssä, testi 7 epäonnistuisi. Testi 7 menee läpi.
+    prompt: "Missä bugi on?"
+    options: ["A", "B", "C", "D"]
+    answer: 1
+    explanation: A ja C on suljettu pois suoraan. Testi 7 menee läpi, joten bugi ei ole D:ssäkään (muista jos–niin-sääntö). Jäljelle jää B.
+  - id: logic-eliminate-cake
+    check: choice
+    given: |
+      Tasan yksi Emmasta, Frankista ja Gretasta söi kakun.
+
+      Emma oli koko päivän töissä, kaukana kakusta.
+
+      Frank on allerginen kakulle eikä koskaan syö sitä.
+    prompt: "Kuka söi kakun?"
+    options: ["Emma", "Frank", "Greta", "Sitä ei voi päätellä"]
+    answer: 2
+    explanation: Emma ja Frank on suljettu pois, joten se oli Greta.
+  - id: logic-order-connected
+    check: choice
+    given: |
+      Kim on lyhyempi kuin Lea.
+
+      Max on pidempi kuin Lea.
+    prompt: "Onko Kim lyhyempi kuin Max?"
+    options: ["Kyllä", "Ei", "Sitä ei voi päätellä"]
+    answer: 0
+    explanation: "Kim < Lea < Max, joten Kim on lyhyempi kuin Max."
+  - id: logic-order-unconnected
+    check: choice
+    given: |
+      Kim on lyhyempi kuin Lea.
+
+      Max on lyhyempi kuin Lea.
+    prompt: "Kuka on lyhyin?"
+    options: ["Kim", "Max", "Lea", "Sitä ei voi päätellä"]
+    answer: 3
+    explanation: Molemmat ovat lyhyempiä kuin Lea, mutta mikään ei vertaa Kimiä ja Maxia keskenään.
+  - id: logic-order-race-winner
+    check: choice
+    given: |
+      Kilpailussa P voitti Q:n, R voitti P:n ja Q voitti S:n.
+
+      T tuli viimeisenä.
+    prompt: "Kuka voitti kilpailun?"
+    options: ["P", "Q", "R", "S"]
+    answer: 2
+    explanation: "R > P > Q > S > T."
+bonus:
+  - id: logic-eliminate-weekday
+    check: choice
+    given: |
+      Kokous on yhtenä arkipäivänä maanantain ja perjantain välillä.
+
+      Se ei ole maanantaina, se on keskiviikon jälkeen, eikä se ole perjantaina.
+    prompt: "Minä päivänä kokous on?"
+    options: ["Tiistaina", "Keskiviikkona", "Torstaina", "Perjantaina"]
+    answer: 2
+    explanation: Keskiviikon jälkeen jäävät torstai ja perjantai, ja perjantai on suljettu pois.
+  - id: logic-coins-equal
+    check: choice
+    given: |
+      Yksi kolmesta kolikosta on väärennös, ja väärennös on kevyempi.
+
+      Vaa'assa kolikot 1 ja 2 painavat saman verran.
+    prompt: "Mikä kolikko on väärennös?"
+    options: ["Kolikko 1", "Kolikko 2", "Kolikko 3", "Sitä ei voi päätellä"]
+    answer: 2
+    explanation: Jos kolikko 1 tai 2 olisi väärennös, vaaka kallistuisi. Ne ovat yhtä painavia, joten molemmat ovat aitoja.
+  - id: logic-coins-tip
+    check: choice
+    given: |
+      Yksi kolmesta kolikosta on väärennös, ja väärennös on kevyempi.
+
+      Vaa'assa kolikko 1 on kevyempi kuin kolikko 2.
+    prompt: "Mikä kolikko on väärennös?"
+    options: ["Kolikko 1", "Kolikko 2", "Kolikko 3", "Sitä ei voi päätellä"]
+    answer: 0
+    explanation: Vain väärennös on muita kevyempi, ja kolikko 1 on vaa'assa se kevyempi.
+  - id: logic-match-jobs
+    check: choice
+    given: |
+      Paula, Kuisma ja Riikka ovat lääkäri, opettaja ja lentäjä, kullakin yksi ammatti.
+
+      Paula ei ole lentäjä.
+
+      Kuisma on opettaja.
+    prompt: "Mikä Riikan ammatti on?"
+    options: ["Lääkäri", "Opettaja", "Lentäjä", "Sitä ei voi päätellä"]
+    answer: 2
+    explanation: Kuisma opettaa, joten Paula ja Riikka jakavat lääkärin ja lentäjän ammatit. Paula ei ole lentäjä, joten Riikka on.
+  - id: logic-order-count
+    check: choice
+    given: |
+      A > B, B > C ja C > D.
+
+      Väitteet: ”A > C”, ”B > D” ja ”D > A”.
+    prompt: "Moniko väitteistä on tosi?"
+    options: ["0", "1", "2", "3"]
+    answer: 2
+    explanation: "Järjestys on A > B > C > D. A > C ja B > D ovat tosia, mutta D on pienin, joten D > A on epätosi."
