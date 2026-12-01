@@ -3,7 +3,7 @@ import type { LandingMessages } from './fi'
 /** English strings for the landing page (#/welcome). */
 export const landingEn: LandingMessages = {
   pageTitle: 'Code School: learn to code by writing it from memory',
-  eyebrow: 'JavaScript · Python · Git',
+  eyebrow: 'JavaScript · Python · Git · Logic',
   heroTitle: 'Stop rereading tutorials.',
   heroTitleAccent: 'Write the code from memory.',
   heroLead:
@@ -91,7 +91,7 @@ export const landingEn: LandingMessages = {
   ],
 
   tracksTitle: 'Pick your first track',
-  tracksLead: 'Each track starts from zero, with a lesson 0 on installing the tools on Windows and Mac.',
+  tracksLead: 'Each track starts from zero. The programming tracks begin with a lesson 0 on installing the tools on Windows and Mac, and the logic track needs no tools at all.',
   trackStats: (lessons, cards) => `${lessons} lessons · ${cards} exercises`,
   trackCta: (title) => `Start ${title}`,
 

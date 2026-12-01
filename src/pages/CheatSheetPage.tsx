@@ -3,8 +3,7 @@ import { course } from '../content'
 import type { TrackId } from '../content/schema'
 import { href } from '../app/router'
 import { m } from '../i18n'
-import { CodeBlock } from '../ui/CodeBlock'
-import { Inline } from '../ui/Markdown'
+import { CardQuestion, ModelAnswer } from '../practice/ChoiceOptions'
 import { codeLanguage } from '../ui/highlight'
 
 /** Every card's prompt and model answer, grouped by lesson: a "How do I…?" reference. */
@@ -18,7 +17,9 @@ export function CheatSheetPage({ trackId }: { trackId: TrackId }) {
     .map((lesson) => ({
       lesson,
       cards: lesson.cards.filter(
-        (c) => !q || [lesson.title, c.prompt, c.solution].some((s) => s.toLowerCase().includes(q)),
+        (c) =>
+          !q ||
+          [lesson.title, c.prompt, c.solution, c.check === 'choice' ? (c.given ?? '') : ''].some((s) => s.toLowerCase().includes(q)),
       ),
     }))
     .filter((s) => s.cards.length)
@@ -46,10 +47,10 @@ export function CheatSheetPage({ trackId }: { trackId: TrackId }) {
             {cards.map((c) => (
               <div key={c.id} className="sheet-item">
                 <dt>
-                  <Inline text={c.prompt} />
+                  <CardQuestion card={c} language={lang} />
                 </dt>
                 <dd>
-                  <CodeBlock code={c.solution} language={'language' in c && c.language ? codeLanguage(c.language) : lang} />
+                  <ModelAnswer card={c} language={'language' in c && c.language ? codeLanguage(c.language) : lang} />
                 </dd>
               </div>
             ))}

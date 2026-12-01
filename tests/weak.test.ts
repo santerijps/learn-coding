@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { cardStats, rankWeakest, weakestRound } from '../src/session/weak'
 import { emptyProgress, type AttemptLog } from '../src/storage/progress'
 import { newCard } from '../src/srs/scheduler'
-import { shuffle } from '../src/pages/ChallengePage'
+import { shuffle } from '../src/session/shuffle'
 import type { DeckCard } from '../src/content/schema'
 
 const card = (id: string): DeckCard =>

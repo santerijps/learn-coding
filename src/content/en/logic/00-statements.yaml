@@ -1,0 +1,165 @@
+id: logic-statements
+title: Statements and truth values
+summary: What logic is about, and which sentences can be true or false.
+theory: |
+  Logic is about what follows from what: if you know some facts, what else do you know for sure? Programs do this all the time. Every `if` asks a question that is either true or false.
+
+  ### Statements
+
+  A **statement** is a sentence that is either true or false:
+
+  - “Helsinki is the capital of Finland.” is a true statement.
+  - “A week has eight days.” is a false statement.
+
+  Not every sentence is a statement. Questions (“What time is it?”), commands (“Close the door.”) and exclamations (“Hooray!”) are neither true nor false.
+
+  ### Truth values
+
+  True and false are called **truth values**. In code they are the two **boolean** values: `true` and `false` in JavaScript, `True` and `False` in Python. A comparison is a statement the computer can check:
+
+  ```js
+  5 > 3    // true
+  2 === 7  // false
+  ```
+
+  ### Statements with a variable
+
+  “x is greater than 10” isn't true or false until you know what `x` is. When `x` is 12 it's true, when `x` is 4 it's false. A condition in an `if` is exactly this kind of statement: the program checks it with the values the variables have at that moment.
+
+  ### Not the same as assigning
+
+  In most languages `x = 5` is an instruction (“put 5 into x”), while `x == 5` (or `x === 5` in JavaScript) is a statement that is true or false.
+exercises:
+  - type: choice
+    question: Which of these is a statement?
+    options: ["Close the door.", "Is it raining?", "Helsinki is the capital of Finland.", "Hooray!"]
+    answer: 2
+    explanation: A statement is true or false. A command, a question and an exclamation are neither, but “Helsinki is the capital of Finland” is true.
+  - type: choice
+    question: The sentence “7 is an even number” is…
+    options: ["a true statement", "a false statement", "not a statement", "both true and false"]
+    answer: 1
+    explanation: It's a statement, since it is either true or false, and it is false because 7 is odd.
+  - type: choice
+    question: Is “x is greater than 10” true or false?
+    options: ["Always true", "Always false", "It depends on the value of x", "It's never a statement"]
+    answer: 2
+    explanation: A statement with a variable gets its truth value from the value of the variable. Conditions in code work exactly like this.
+cards:
+  - id: logic-statement-question
+    check: choice
+    given: "“What time is it?”"
+    prompt: "Is this sentence a statement?"
+    options: ["Yes, a true one", "Yes, a false one", "No, it's a question"]
+    answer: 2
+    explanation: A question asks for information but doesn't claim anything, so it can't be true or false.
+  - id: logic-statement-command
+    check: choice
+    given: "“Save the file before closing.”"
+    prompt: "Is this sentence a statement?"
+    options: ["Yes, a true one", "Yes, a false one", "No, it's a command"]
+    answer: 2
+    explanation: A command tells someone to do something. It isn't true or false, so it isn't a statement.
+  - id: logic-statement-false
+    check: choice
+    given: "“Every year has 13 months.”"
+    prompt: "What is this sentence?"
+    options: ["A true statement", "A false statement", "Not a statement"]
+    answer: 1
+    explanation: It claims something that can be checked, so it's a statement. A year has 12 months, so it's false.
+  - id: logic-statement-self-count
+    check: choice
+    given: "“This sentence has five words.”"
+    prompt: "What is this sentence?"
+    options: ["A true statement", "A false statement", "Not a statement"]
+    answer: 0
+    hint: Count the words.
+    explanation: "This · sentence · has · five · words: five words, so the statement is true."
+  - id: logic-open-condition
+    check: choice
+    given: "x is 3."
+    prompt: "Is the statement “x is greater than 5” true or false?"
+    options: ["True", "False", "It can't be decided"]
+    answer: 1
+    explanation: With x = 3 the statement reads “3 is greater than 5”, which is false. Once the value of the variable is known, the statement has a truth value.
+  - id: logic-comparison-value
+    check: choice
+    prompt: "What is the value of this comparison?"
+    code: "10 >= 10"
+    codeLanguage: js
+    options: ["`true`", "`false`", "`10`", "An error"]
+    answer: 0
+    explanation: "`>=` means “greater than or equal to”. 10 is equal to 10, so the comparison is `true`."
+  - id: logic-boolean-count
+    check: choice
+    prompt: "How many different values can a boolean have?"
+    options: ["1", "2", "3", "As many as you like"]
+    answer: 1
+    explanation: A boolean is either true or false, nothing else.
+  - id: logic-checkable-statement
+    check: choice
+    prompt: "Which of these is a statement whose truth can be checked?"
+    options: ["“Pizza is the best food.”", "“This list has four items.”", "“Have a nice day!”", "“Why is the sky blue?”"]
+    answer: 1
+    explanation: You can count the items to check it. A matter of taste isn't something everyone could check, and a wish and a question aren't statements.
+  - id: logic-assign-vs-compare
+    check: choice
+    prompt: "In most programming languages, what is `x = 5`?"
+    options: ["A statement that is true or false", "An instruction that puts 5 into x", "A check whether x is 5", "Always false"]
+    answer: 1
+    explanation: "A single `=` assigns a value. Checking for equality uses `==` (or `===` in JavaScript), and that is what gives true or false."
+  - id: logic-opposite-value
+    check: choice
+    given: "“The door is open” is true."
+    prompt: "What is “the door is not open”?"
+    options: ["True", "False", "It can't be decided"]
+    answer: 1
+    explanation: Adding “not” flips the truth value. If the door is open, “the door is not open” is false.
+  - id: logic-same-statement
+    check: choice
+    given: |
+      A: “5 is less than 8.”
+
+      B: “8 is greater than 5.”
+    prompt: "Which is right?"
+    options: ["Only A is true", "Only B is true", "Both say the same thing and both are true", "Both are false"]
+    answer: 2
+    explanation: "`5 < 8` and `8 > 5` are the same fact written two ways, and it is true."
+bonus:
+  - id: logic-zero-positive
+    check: choice
+    given: "“The number 0 is positive.”"
+    prompt: "What is this sentence?"
+    options: ["A true statement", "A false statement", "Not a statement"]
+    answer: 1
+    explanation: Zero is neither positive nor negative, so the statement is false.
+  - id: logic-multiply-compare
+    check: choice
+    prompt: "What is the value of this comparison?"
+    code: "3 * 4 == 12"
+    codeLanguage: js
+    options: ["`true`", "`false`", "`12`", "An error"]
+    answer: 0
+    explanation: "`3 * 4` is 12, and 12 equals 12, so the comparison is `true`."
+  - id: logic-statement-directions
+    check: choice
+    given: "“Turn left at the next street.”"
+    prompt: "Is this sentence a statement?"
+    options: ["Yes, a true one", "Yes, a false one", "No, it's an instruction"]
+    answer: 2
+    explanation: An instruction isn't true or false, so it isn't a statement.
+  - id: logic-open-even
+    check: choice
+    given: "x is 7."
+    prompt: "Is the statement “x is even” true or false?"
+    options: ["True", "False", "It can't be decided"]
+    answer: 1
+    explanation: 7 is odd, so with x = 7 the statement is false.
+  - id: logic-case-compare
+    check: choice
+    prompt: "What is the value of this comparison?"
+    code: '"apple" == "Apple"'
+    codeLanguage: js
+    options: ["`true`", "`false`", "An error"]
+    answer: 1
+    explanation: "Text comparison is exact: a lowercase `a` and an uppercase `A` are different characters, so the strings aren't equal."

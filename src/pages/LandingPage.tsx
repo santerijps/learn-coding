@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { course } from '../content'
-import type { DeckCard } from '../content/schema'
+import type { DeckCard, TrackId } from '../content/schema'
 import { href } from '../app/router'
 import { checkAnswer } from '../check/check'
 import { preloadPython } from '../check/python'
@@ -17,6 +17,9 @@ import { Inline } from '../ui/Markdown'
 const HERO_CARD = 'js-function-is-even'
 /** One easy sample card per track for the "try it now" section. */
 const DEMO_CARDS = ['js-function-boolean', 'py-def-bool', 'git-switch-create']
+
+/** The short label on each track's tile. */
+const TRACK_MARKS: Record<TrackId, string> = { js: 'JS', py: 'Py', git: 'git', logic: '∧∨' }
 
 const prefersReducedMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -157,7 +160,7 @@ export function LandingPage() {
             return (
               <a key={track.id} className={`l-track l-track-${track.id}`} href={href({ name: 'track', track: track.id })}>
                 <span className="l-track-mark" aria-hidden="true">
-                  {track.id === 'js' ? 'JS' : track.id === 'py' ? 'Py' : 'git'}
+                  {TRACK_MARKS[track.id]}
                 </span>
                 <h3>{track.title}</h3>
                 <p>{track.description}</p>

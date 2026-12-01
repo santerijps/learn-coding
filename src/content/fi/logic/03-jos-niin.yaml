@@ -1,0 +1,208 @@
+id: logic-if-then
+title: Jos–niin ja sen ansat
+summary: Mitä säännöstä ”jos A, niin B” saa päätellä, ja kaksi klassista virhettä.
+theory: |
+  Monet säännöt ovat muotoa **”jos A, niin B”**: ”jos sataa, katu kastuu”, ”jos salasana on väärä, kirjautuminen epäonnistuu”. A on **ehto** ja B on **seuraus**.
+
+  ### Mitä voi päätellä
+
+  Otetaan sääntö ”jos sataa, katu kastuu”.
+
+  - **Sataa** → katu on märkä. Ehto on tosi, joten seuraus pätee.
+  - **Katu on kuiva** → ei satanut. Jos olisi satanut, katu olisi märkä.
+
+  ### Kaksi ansaa
+
+  - **Katu on märkä** → ei voi tietää, satoiko! Joku on voinut pestä kadun. Sääntö kertoo vain, mitä tapahtuu, kun sataa.
+  - **Ei sada** → ei voi tietää, onko katu märkä, samasta syystä.
+
+  Nämä kaksi virhettä ovat hyvin yleisiä myös virheitä etsiessä: ”jos tässä funktiossa on bugi, testi epäonnistuu” ei tarkoita, että epäonnistunut testi todistaisi bugin olevan juuri tässä funktiossa.
+
+  ### Milloin sääntö rikkoutuu?
+
+  ”Jos on lauantai, käyn juoksemassa” rikkoutuu vain, kun **on** lauantai enkä **käy** juoksemassa. Muista päivistä sääntö ei sano mitään.
+
+  ### Säännön kääntäminen
+
+  - **Käänteinen** sääntö ”jos B, niin A” on eri väite. ”Jos se on neliö, se on suorakulmio” on tosi, mutta ”jos se on suorakulmio, se on neliö” ei ole.
+  - **Kontrapositio** ”jos ei B, niin ei A” tarkoittaa aina samaa kuin alkuperäinen: ”jos se ei ole suorakulmio, se ei ole neliö”.
+
+  ### Ketjut
+
+  ”Jos A, niin B” ja ”jos B, niin C” yhdessä antavat ”jos A, niin C”.
+
+  ### Vain jos
+
+  ”Voit äänestää **vain jos** olet 18-vuotias” tarkoittaa, että ikä on välttämätön mutta ei välttämättä riittävä. Se on sama kuin ”jos voit äänestää, olet vähintään 18”.
+exercises:
+  - type: choice
+    question: Jos sataa, katu kastuu. Katu on märkä. Satoiko?
+    options: ["Kyllä", "Ei", "Sitä ei voi päätellä"]
+    answer: 2
+    explanation: Jokin muu on voinut kastella kadun. Sääntö kertoo vain, mitä tapahtuu, kun sataa.
+  - type: choice
+    question: Jos sataa, katu kastuu. Katu on kuiva. Satoiko?
+    options: ["Kyllä", "Ei", "Sitä ei voi päätellä"]
+    answer: 1
+    explanation: Jos olisi satanut, katu olisi märkä. Se on kuiva, joten ei satanut.
+  - type: choice
+    question: Mikä lause tarkoittaa samaa kuin ”jos se on koira, se on eläin”?
+    options: ["Jos se on eläin, se on koira.", "Jos se ei ole koira, se ei ole eläin.", "Jos se ei ole eläin, se ei ole koira.", "Se on koira vain, jos se ei ole eläin."]
+    answer: 2
+    explanation: Tämä on kontrapositio ”jos ei B, niin ei A”, joka tarkoittaa aina samaa kuin alkuperäinen. Ensimmäinen vaihtoehto on käänteinen sääntö, joka ei pidä paikkaansa.
+cards:
+  - id: logic-if-condition-true
+    check: choice
+    given: |
+      Jos läpäiset kokeen, saat todistuksen.
+
+      Anna läpäisi kokeen.
+    prompt: "Mitä tästä seuraa?"
+    options: ["Anna saa todistuksen.", "Anna ei saa todistusta.", "Mitään ei voi sanoa."]
+    answer: 0
+    explanation: Ehto on tosi, joten seuraus pätee.
+  - id: logic-if-consequence-true
+    check: choice
+    given: |
+      Jos läpäiset kokeen, saat todistuksen.
+
+      Benjamin sai todistuksen.
+    prompt: "Läpäisikö Benjamin kokeen?"
+    options: ["Kyllä", "Ei", "Sitä ei voi päätellä"]
+    answer: 2
+    explanation: Sääntö ei sano, että koe olisi ainoa tapa saada todistus. Benjamin on voinut saada sen muuta kautta.
+  - id: logic-if-consequence-false
+    check: choice
+    given: |
+      Jos läpäiset kokeen, saat todistuksen.
+
+      Carita ei saanut todistusta.
+    prompt: "Läpäisikö Carita kokeen?"
+    options: ["Kyllä", "Ei", "Sitä ei voi päätellä"]
+    answer: 1
+    explanation: Jos hän olisi läpäissyt, hän olisi saanut todistuksen. Hän ei saanut, joten hän ei läpäissyt.
+  - id: logic-if-condition-false
+    check: choice
+    given: |
+      Jos läpäiset kokeen, saat todistuksen.
+
+      Daniel ei läpäissyt koetta.
+    prompt: "Saiko Daniel todistuksen?"
+    options: ["Kyllä", "Ei", "Sitä ei voi päätellä"]
+    answer: 2
+    explanation: Sääntö ei sano mitään niistä, jotka eivät läpäisseet. Daniel voi saada todistuksen muuta kautta.
+  - id: logic-if-login-failed
+    check: choice
+    given: |
+      Jos salasana on väärä, kirjautuminen epäonnistuu.
+
+      Kirjautuminen epäonnistui.
+    prompt: "Oliko salasana väärä?"
+    options: ["Kyllä", "Ei", "Sitä ei voi päätellä"]
+    answer: 2
+    explanation: Käyttäjänimi voi olla väärä tai palvelin alhaalla. Epäonnistunut kirjautuminen ei osoita vain yhteen syyhyn.
+  - id: logic-if-converse
+    check: choice
+    given: "”Jos kuvio on neliö, se on suorakulmio” on tosi."
+    prompt: "Onko myös ”jos kuvio on suorakulmio, se on neliö” tosi?"
+    options: ["Kyllä, aina", "Ei aina", "Se ei ole koskaan tosi"]
+    answer: 1
+    explanation: Säännön kääntäminen antaa eri väitteen. Pitkä ja kapea suorakulmio ei ole neliö.
+  - id: logic-if-contrapositive
+    check: choice
+    given: "”Jos x > 10, niin x > 5.”"
+    prompt: "Mikä lause tarkoittaa samaa?"
+    options: ["Jos x > 5, niin x > 10.", "Jos x ≤ 10, niin x ≤ 5.", "Jos x ≤ 5, niin x ≤ 10.", "Jos x > 10, niin x ≤ 5."]
+    answer: 2
+    explanation: "Kontrapositio ”jos ei B, niin ei A” tarkoittaa aina samaa. Ei B on x ≤ 5 ja ei A on x ≤ 10."
+  - id: logic-if-broken
+    check: choice
+    given: "”Jos on lauantai, käyn juoksemassa.”"
+    prompt: "Milloin tämä sääntö rikkoutuu?"
+    options: ["On sunnuntai, ja käyn juoksemassa.", "On lauantai, enkä käy juoksemassa.", "On maanantai, enkä käy juoksemassa.", "On lauantai, ja käyn juoksemassa."]
+    answer: 1
+    explanation: Sääntö lupaa jotain vain lauantaista. Se rikkoutuu, kun ehto on tosi mutta seuraus ei.
+  - id: logic-if-fan-before
+    check: choice
+    code: |
+      if (temperature > 30) {
+        fan = "on";
+      }
+    codeLanguage: js
+    prompt: "Kun koodi on ajettu, `fan` on `\"on\"`. Mitä tiedät muuttujasta `temperature`?"
+    options: ["Se on yli 30.", "Se on 30 tai alle.", "Ei mitään: tuuletin on voinut olla jo päällä."]
+    answer: 2
+    explanation: Koodi kertoo vain, mitä tapahtuu, kun lämpötila on yli 30. Tuuletin on voitu laittaa päälle aiemmin.
+  - id: logic-if-fan-hot
+    check: choice
+    code: |
+      if (temperature > 30) {
+        fan = "on";
+      }
+    codeLanguage: js
+    prompt: "`temperature` on 35. Mikä `fan` on koodin ajon jälkeen?"
+    options: ["`\"on\"`", "`\"off\"`", "Sitä ei voi päätellä"]
+    answer: 0
+    explanation: 35 > 30, joten ehto on tosi ja koodi laittaa tuulettimen päälle.
+  - id: logic-if-chain
+    check: choice
+    given: |
+      Jos sataa, otan sateenvarjon.
+
+      Jos otan sateenvarjon, en mene pyörällä.
+
+      Sataa.
+    prompt: "Mitä tästä seuraa?"
+    options: ["Menen pyörällä.", "En mene pyörällä.", "Pyörästä ei voi sanoa mitään."]
+    answer: 1
+    explanation: Sade → sateenvarjo → ei pyörää. Sääntöjä voi ketjuttaa.
+bonus:
+  - id: logic-only-if-vote
+    check: choice
+    given: |
+      Voit äänestää vain jos olet vähintään 18-vuotias.
+
+      Mia on 20-vuotias.
+    prompt: "Voiko Mia äänestää?"
+    options: ["Kyllä", "Ei", "Sitä ei voi päätellä"]
+    answer: 2
+    explanation: ”Vain jos” sanoo, että ikä vaaditaan, ei että se riittää. Mia ei ehkä ole esimerkiksi kansalainen.
+  - id: logic-if-converse-counter
+    check: choice
+    given: "”Jos luku päättyy nollaan, se on jaollinen viidellä.”"
+    prompt: "Mikä luku osoittaa, että käänteinen sääntö ”jos luku on jaollinen viidellä, se päättyy nollaan” on epätosi?"
+    options: ["10", "15", "20", "12"]
+    answer: 1
+    explanation: 15 on jaollinen viidellä mutta päättyy viitoseen. 12 ei ole jaollinen viidellä lainkaan, joten se ei kerro käänteisestä säännöstä mitään.
+  - id: logic-if-traffic-light
+    check: choice
+    given: |
+      Jos valo on punainen, autot pysähtyvät.
+
+      Autot eivät pysähdy.
+    prompt: "Mitä tästä seuraa valosta?"
+    options: ["Se on punainen.", "Se ei ole punainen.", "Mitään ei voi sanoa."]
+    answer: 1
+    explanation: Jos valo olisi punainen, autot pysähtyisivät. Ne eivät pysähdy, joten valo ei ole punainen.
+  - id: logic-if-chain-back
+    check: choice
+    given: |
+      Jos A, niin B.
+
+      Jos B, niin C.
+
+      C on epätosi.
+    prompt: "Mikä A on?"
+    options: ["Tosi", "Epätosi", "Sitä ei voi päätellä"]
+    answer: 1
+    explanation: C on epätosi, joten B on epätosi (muuten C olisi tosi). B on epätosi, joten myös A on epätosi.
+  - id: logic-if-snow-school
+    check: choice
+    given: |
+      Jos sataa lunta, koulu on kiinni.
+
+      Koulu on auki.
+    prompt: "Satoiko lunta?"
+    options: ["Kyllä", "Ei", "Sitä ei voi päätellä"]
+    answer: 1
+    explanation: Jos olisi satanut lunta, koulu olisi kiinni. Se on auki, joten lunta ei satanut.

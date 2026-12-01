@@ -1,8 +1,8 @@
 import type { DeckCard, Example } from '../content/schema'
 import { m } from '../i18n'
 import { CodeBlock } from '../ui/CodeBlock'
-import { highlightLines, type CodeLanguage } from '../ui/highlight'
-import { Inline } from '../ui/Markdown'
+import { codeLanguage, highlightLines, type CodeLanguage } from '../ui/highlight'
+import { Inline, Markdown } from '../ui/Markdown'
 
 /**
  * What a card asks for: the prompt, the logic step by step, the code the learner is given, test
@@ -12,6 +12,11 @@ export function CardBrief({ card }: { card: DeckCard }) {
   const test = card.check === 'test' ? card : undefined
   return (
     <>
+      {card.check === 'choice' && card.given ? (
+        <div className="given-text">
+          <Markdown source={card.given} />
+        </div>
+      ) : null}
       <h2 className="drill-prompt">
         <Inline text={card.prompt} />
       </h2>
@@ -20,6 +25,9 @@ export function CardBrief({ card }: { card: DeckCard }) {
           <p className="label">{m.stepsLabel}</p>
           <Steps steps={card.steps} />
         </div>
+      ) : null}
+      {card.check === 'choice' && card.code ? (
+        <CodeBlock code={card.code} language={card.codeLanguage ?? codeLanguage(card.language)} />
       ) : null}
       {test?.setup.trim() ? (
         <div className="given">

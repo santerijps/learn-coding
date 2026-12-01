@@ -97,6 +97,11 @@ for (const locale of locales) {
               const r = await run(locale, deckCard, 'empty')
               expect(r.ok && r.results.every(Boolean)).toBe(false)
             })
+          } else if (card.check === 'choice') {
+            test(`${card.id}: options are distinct and the answer is one of them`, () => {
+              expect(new Set(card.options).size).toBe(card.options.length)
+              expect(card.options[card.answer]).toBe(card.solution)
+            })
           } else {
             test(`${card.id}: accepted answers are distinct`, () => {
               const language = card.language ?? track.language

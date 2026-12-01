@@ -1,0 +1,227 @@
+id: logic-deduction
+title: Deduction puzzles
+summary: Putting things in order and ruling out options until only one is left.
+theory: |
+  Many puzzles give a few clues and ask what follows. Two tools solve most of them.
+
+  ### Chaining an order
+
+  If Anna is taller than Ben, and Ben is taller than Cara, then Anna is taller than Cara. Write the order down as you go:
+
+  ```
+  Anna > Ben > Cara
+  ```
+
+  Watch out for clues that don't connect: if Kim and Max are both shorter than Lea, we know Lea is the tallest, but not which of Kim and Max is shorter.
+
+  ### Process of elimination
+
+  If exactly one of several options is right, rule out the ones that can't be. Whatever is left is the answer.
+
+  A small table helps when people and things are matched up:
+
+  | | Cat | Dog | Fish |
+  |---|---|---|---|
+  | Aino | ✓ | ✗ | ✗ |
+  | Ben | ✗ | ✓ | ✗ |
+  | Cleo | ✗ | ✗ | ✓ |
+
+  Every row and every column has exactly one ✓, so a ✓ rules out the rest of its row and column.
+
+  ### It's how debugging works
+
+  “The bug is in one of these four functions. It's not in A, the log shows it's not in C, …” Debugging is often a deduction puzzle: rule out what can't be the cause until one suspect is left.
+exercises:
+  - type: choice
+    question: Anna is taller than Ben. Ben is taller than Cara. Who is the shortest?
+    options: ["Anna", "Ben", "Cara", "It can't be decided"]
+    answer: 2
+    explanation: "The order is Anna > Ben > Cara, so Cara is the shortest."
+  - type: choice
+    question: A prize is in one of three boxes. It's not in box 1, and it's not in box 3. Where is it?
+    options: ["Box 1", "Box 2", "Box 3", "It can't be decided"]
+    answer: 1
+    explanation: Box 2 is the only one that hasn't been ruled out.
+  - type: choice
+    question: "Ella, Finn and Gus each work one day: Monday, Tuesday or Wednesday. Finn works on Monday. Ella doesn't work on Wednesday. Who works on Wednesday?"
+    options: ["Ella", "Finn", "Gus", "It can't be decided"]
+    answer: 2
+    explanation: Monday is Finn's. Ella can't take Wednesday, so she takes Tuesday, which leaves Wednesday to Gus.
+cards:
+  - id: logic-order-oldest
+    check: choice
+    given: |
+      Tom is older than Sara.
+
+      Sara is older than Leo.
+
+      Leo is older than Mia.
+    prompt: "Who is the oldest?"
+    options: ["Tom", "Sara", "Leo", "Mia"]
+    answer: 0
+    explanation: "Tom > Sara > Leo > Mia."
+  - id: logic-order-race-last
+    check: choice
+    given: |
+      Lisa finished before Mark.
+
+      Mark finished before Nora.
+
+      Olli finished after Nora.
+    prompt: "Who finished last?"
+    options: ["Lisa", "Mark", "Nora", "Olli"]
+    answer: 3
+    explanation: "The order is Lisa, Mark, Nora, Olli."
+  - id: logic-order-lightest
+    check: choice
+    given: |
+      A is heavier than B.
+
+      C is heavier than A.
+    prompt: "Which is the lightest?"
+    options: ["A", "B", "C", "It can't be decided"]
+    answer: 1
+    explanation: "C > A > B, so B is the lightest."
+  - id: logic-match-pets
+    check: choice
+    given: |
+      Aino, Ben and Cleo have a cat, a dog and a fish, one pet each.
+
+      Aino doesn't have the dog or the fish.
+
+      Ben doesn't have the fish.
+    prompt: "Who has the fish?"
+    options: ["Aino", "Ben", "Cleo", "It can't be decided"]
+    answer: 2
+    explanation: Aino must have the cat. Ben can't have the fish, so he has the dog, which leaves the fish to Cleo.
+  - id: logic-eliminate-drawer
+    check: choice
+    given: |
+      A key is in one of four drawers, numbered 1–4.
+
+      It's not in drawer 1 or drawer 4.
+
+      It's not in an even-numbered drawer.
+    prompt: "Which drawer is it in?"
+    options: ["1", "2", "3", "4"]
+    answer: 2
+    explanation: 1 and 4 are ruled out by the first clue, and 2 by the second. Only 3 is left.
+  - id: logic-houses-right
+    check: choice
+    given: |
+      A red, a green and a blue house stand in a row.
+
+      The red house is somewhere to the left of the green one.
+
+      The blue house is in the middle.
+    prompt: "Which house is at the right end?"
+    options: ["Red", "Green", "Blue", "It can't be decided"]
+    answer: 1
+    explanation: Blue is in the middle, and red must be left of green, so the order is red, blue, green.
+  - id: logic-eliminate-bug
+    check: choice
+    given: |
+      A bug is in exactly one of the functions A, B, C and D.
+
+      It's not in A, and it's not in C.
+
+      If it were in D, test 7 would fail. Test 7 passes.
+    prompt: "Where is the bug?"
+    options: ["A", "B", "C", "D"]
+    answer: 1
+    explanation: A and C are ruled out directly. Test 7 passes, so it isn't in D either (remember the if–then rule). B is left.
+  - id: logic-eliminate-cake
+    check: choice
+    given: |
+      Exactly one of Emma, Frank and Grace ate the cake.
+
+      Emma was at work all day, away from the cake.
+
+      Frank is allergic to cake and never eats it.
+    prompt: "Who ate the cake?"
+    options: ["Emma", "Frank", "Grace", "It can't be decided"]
+    answer: 2
+    explanation: Emma and Frank are ruled out, so it was Grace.
+  - id: logic-order-connected
+    check: choice
+    given: |
+      Kim is shorter than Lea.
+
+      Max is taller than Lea.
+    prompt: "Is Kim shorter than Max?"
+    options: ["Yes", "No", "It can't be decided"]
+    answer: 0
+    explanation: "Kim < Lea < Max, so Kim is shorter than Max."
+  - id: logic-order-unconnected
+    check: choice
+    given: |
+      Kim is shorter than Lea.
+
+      Max is shorter than Lea.
+    prompt: "Who is the shortest?"
+    options: ["Kim", "Max", "Lea", "It can't be decided"]
+    answer: 3
+    explanation: Both are shorter than Lea, but nothing compares Kim and Max to each other.
+  - id: logic-order-race-winner
+    check: choice
+    given: |
+      In a race, P beat Q, R beat P, and Q beat S.
+
+      T came last.
+    prompt: "Who won?"
+    options: ["P", "Q", "R", "S"]
+    answer: 2
+    explanation: "R > P > Q > S > T."
+bonus:
+  - id: logic-eliminate-weekday
+    check: choice
+    given: |
+      A meeting is on one weekday, Monday to Friday.
+
+      It's not on Monday, it's after Wednesday, and it's not on Friday.
+    prompt: "Which day is the meeting?"
+    options: ["Tuesday", "Wednesday", "Thursday", "Friday"]
+    answer: 2
+    explanation: After Wednesday leaves Thursday and Friday, and Friday is ruled out.
+  - id: logic-coins-equal
+    check: choice
+    given: |
+      One of three coins is fake, and the fake one is lighter.
+
+      On a balance, coin 1 and coin 2 weigh the same.
+    prompt: "Which coin is fake?"
+    options: ["Coin 1", "Coin 2", "Coin 3", "It can't be decided"]
+    answer: 2
+    explanation: If coin 1 or 2 were fake, the balance would tip. They're equal, so both are real.
+  - id: logic-coins-tip
+    check: choice
+    given: |
+      One of three coins is fake, and the fake one is lighter.
+
+      On a balance, coin 1 is lighter than coin 2.
+    prompt: "Which coin is fake?"
+    options: ["Coin 1", "Coin 2", "Coin 3", "It can't be decided"]
+    answer: 0
+    explanation: Only the fake is lighter than the others, and coin 1 is the lighter one on the balance.
+  - id: logic-match-jobs
+    check: choice
+    given: |
+      Paula, Quinn and Rosa are a doctor, a teacher and a pilot, one job each.
+
+      Paula isn't the pilot.
+
+      Quinn is the teacher.
+    prompt: "What is Rosa's job?"
+    options: ["Doctor", "Teacher", "Pilot", "It can't be decided"]
+    answer: 2
+    explanation: Quinn teaches, so Paula and Rosa share doctor and pilot. Paula isn't the pilot, so Rosa is.
+  - id: logic-order-count
+    check: choice
+    given: |
+      A > B, B > C and C > D.
+
+      Claims: “A > C”, “B > D” and “D > A”.
+    prompt: "How many of the claims are true?"
+    options: ["0", "1", "2", "3"]
+    answer: 2
+    explanation: "The order is A > B > C > D. A > C and B > D are true, but D is the smallest, so D > A is false."

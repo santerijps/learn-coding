@@ -33,6 +33,13 @@ type Round = {
   finishedAt?: number
 }
 
+/**
+ * How much the learner has to produce or read, for the "fast enough to be Easy" threshold: the code
+ * they type, or for a choice card the puzzle they read (about a fifth of its characters).
+ */
+const recallLength = (card: DeckCard) =>
+  card.check === 'choice' ? Math.round((card.prompt.length + (card.code?.length ?? 0) + card.options.join('').length) / 5) : card.solution.length
+
 const trackDeck = (trackId: TrackId) => course.deck.filter((c) => c.track === trackId)
 
 /**
@@ -113,7 +120,7 @@ export function PracticePage({ scope }: { scope: PracticeScope }) {
           usedHint: r.usedHint,
           // An overridden answer counts as plain "Good", never "Easy".
           ms: r.override ? Infinity : r.ms,
-          solutionLength: card.solution.length,
+          solutionLength: recallLength(card),
           seenBefore: !!existing && existing.reps > 0,
         })
         return { ...p, cards: { ...p.cards, [card.id]: review(existing ?? newCard(), grade) } }

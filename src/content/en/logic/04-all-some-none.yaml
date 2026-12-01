@@ -1,0 +1,185 @@
+id: logic-all-some-none
+title: All, some and none
+summary: Statements about groups, how to negate them, and what code does with empty lists.
+theory: |
+  Many statements are about a whole group: “all tests pass”, “some users are admins”, “no file is empty”.
+
+  - **All**: every member of the group.
+  - **Some**: at least one. In logic, “some” doesn't mean “not all”: if every apple is red, “some apples are red” is still true.
+  - **None**: not a single one.
+
+  ### Negating group statements
+
+  | Statement | Opposite |
+  |---|---|
+  | All tests pass. | **At least one** test fails. |
+  | Some test fails. | **No** test fails. |
+  | No bugs were found. | **At least one** bug was found. |
+
+  The opposite of “all pass” is not “all fail”. One failing test is enough.
+
+  ### Direction matters
+
+  “All cats are animals” doesn't mean “all animals are cats”. And if all birds have feathers, something with feathers isn't automatically a bird.
+
+  ### In code
+
+  JavaScript arrays have `every` (all) and `some` (at least one). Python has `all()` and `any()`.
+
+  ```js
+  [3, 8, 12].every((n) => n > 2) // true
+  [3, 8, 12].some((n) => n > 10) // true
+  ```
+
+  ### Empty groups
+
+  For an empty list, `every` (and Python's `all`) gives `true`: there is no member that breaks the rule. `some` (and `any`) gives `false`: there's no member that matches.
+exercises:
+  - type: choice
+    question: What is the opposite of “all tests pass”?
+    options: ["All tests fail.", "At least one test fails.", "No test passes.", "Some tests pass."]
+    answer: 1
+    explanation: One failing test is enough to make “all tests pass” false.
+  - type: choice
+    question: All cats are animals. Are all animals cats?
+    options: ["Yes", "No, not necessarily", "Only some"]
+    answer: 1
+    explanation: The statement says something about cats only. A dog is an animal but not a cat.
+  - type: choice
+    question: "What does `[].every((x) => x > 0)` give?"
+    options: ["`true`", "`false`", "An error", "`undefined`"]
+    answer: 0
+    explanation: An empty list has no member that breaks the rule, so “all members are positive” is true.
+cards:
+  - id: logic-negate-some
+    check: choice
+    given: "“Some students passed.”"
+    prompt: "What is the opposite of this sentence?"
+    options: ["“Some students failed.”", "“No students passed.”", "“All students passed.”", "“Not all students passed.”"]
+    answer: 1
+    explanation: “Some” means at least one. Its opposite is that not even one passed.
+  - id: logic-negate-none
+    check: choice
+    given: "“No bugs were found.”"
+    prompt: "What is the opposite of this sentence?"
+    options: ["“All bugs were found.”", "“At least one bug was found.”", "“Many bugs were found.”", "“Some bugs were not found.”"]
+    answer: 1
+    explanation: One bug is enough to make “no bugs were found” false.
+  - id: logic-all-member
+    check: choice
+    given: |
+      All my keys are on the table.
+
+      This key is mine.
+    prompt: "What follows?"
+    options: ["This key is on the table.", "This key is not on the table.", "Nothing can be said."]
+    answer: 0
+    explanation: What's true of all members is true of each one of them.
+  - id: logic-all-reverse-bird
+    check: choice
+    given: |
+      All birds have feathers.
+
+      Pingu has feathers.
+    prompt: "Is Pingu a bird?"
+    options: ["Yes", "No", "It can't be decided from these facts"]
+    answer: 2
+    explanation: The rule says birds have feathers, not that only birds do. A feather pillow has feathers too.
+  - id: logic-some-red-fruit
+    check: choice
+    given: "Some fruits are red."
+    prompt: "Is every red thing a fruit?"
+    options: ["Yes", "No, not necessarily", "Yes, but only some of them"]
+    answer: 1
+    explanation: The fact is about fruits. A fire truck is red and isn't a fruit.
+  - id: logic-none-square
+    check: choice
+    given: |
+      No square has five corners.
+
+      This shape has five corners.
+    prompt: "What follows?"
+    options: ["The shape is a square.", "The shape is not a square.", "Nothing can be said."]
+    answer: 1
+    explanation: If it were a square, it couldn't have five corners. It does, so it isn't a square.
+  - id: logic-some-js
+    check: choice
+    prompt: "What does this expression give?"
+    code: "[1, 5, 8].some((x) => x > 7)"
+    codeLanguage: js
+    options: ["`true`", "`false`"]
+    answer: 0
+    explanation: "`some` needs at least one match, and 8 > 7."
+  - id: logic-every-js
+    check: choice
+    prompt: "What does this expression give?"
+    code: "[1, 5, 8].every((x) => x > 3)"
+    codeLanguage: js
+    options: ["`true`", "`false`"]
+    answer: 1
+    explanation: "`every` needs all members to match, and 1 is not greater than 3."
+  - id: logic-any-empty
+    check: choice
+    prompt: "What does this Python expression give?"
+    code: "any([])"
+    codeLanguage: python
+    options: ["`True`", "`False`", "An error"]
+    answer: 1
+    explanation: "`any` asks whether at least one item is true. An empty list has no items, so the answer is `False`."
+  - id: logic-some-not-all
+    check: choice
+    given: "“Some students in the class are from Spain.”"
+    prompt: "Does it follow that some students are not from Spain?"
+    options: ["Yes", "No, not necessarily"]
+    answer: 1
+    explanation: In logic, “some” only means “at least one”. Every student could be from Spain.
+  - id: logic-one-counterexample
+    check: choice
+    prompt: "How many examples does it take to show that “all swans are white” is false?"
+    options: ["One non-white swan", "At least ten black swans", "Every swan in the world", "It can't be shown"]
+    answer: 0
+    explanation: A single swan that isn't white breaks the “all” statement.
+bonus:
+  - id: logic-all-empty
+    check: choice
+    prompt: "What does this Python expression give?"
+    code: "all([])"
+    codeLanguage: python
+    options: ["`True`", "`False`", "An error"]
+    answer: 0
+    explanation: "No item breaks the rule, so `all` gives `True`. Remember: `all([])` is `True`, `any([])` is `False`."
+  - id: logic-all-chain
+    check: choice
+    given: |
+      All A are B.
+
+      All B are C.
+    prompt: "Are all A also C?"
+    options: ["Yes", "No", "It can't be decided"]
+    answer: 0
+    explanation: Every A is a B, and every B is a C, so every A is a C.
+  - id: logic-some-chain
+    check: choice
+    given: |
+      Some A are B.
+
+      Some B are C.
+    prompt: "Are some A also C?"
+    options: ["Yes", "No", "It can't be decided"]
+    answer: 2
+    explanation: "The B that are A and the B that are C might be different ones. Example: some cats are pets, some pets are fish, but no cat is a fish."
+  - id: logic-not-every-door
+    check: choice
+    given: "“Not every door is locked.”"
+    prompt: "What does this mean?"
+    options: ["“No door is locked.”", "“At least one door is unlocked.”", "“Most doors are unlocked.”", "“Exactly one door is unlocked.”"]
+    answer: 1
+    explanation: The opposite of “all” is “at least one isn't”.
+  - id: logic-every-even
+    check: choice
+    prompt: "What does this expression give?"
+    code: "[2, 4, 6].every((n) => n % 2 === 0)"
+    codeLanguage: js
+    options: ["`true`", "`false`"]
+    answer: 0
+    explanation: "Every number divides evenly by 2, so `every` gives `true`."

@@ -42,6 +42,16 @@ import git06 from './git/06-etarepot.yaml'
 import git07 from './git/07-kumoaminen.yaml'
 import git08 from './git/08-stash-ignore.yaml'
 
+import logic00 from './logic/00-lauseet.yaml'
+import logic01 from './logic/01-ja-tai-ei.yaml'
+import logic02 from './logic/02-negaatio.yaml'
+import logic03 from './logic/03-jos-niin.yaml'
+import logic04 from './logic/04-kaikki-jotkin-ei-mikaan.yaml'
+import logic05 from './logic/05-vastaesimerkit.yaml'
+import logic06 from './logic/06-paattely.yaml'
+import logic07 from './logic/07-totuudenpuhujat.yaml'
+import logic08 from './logic/08-saannonmukaisuudet.yaml'
+import logic09 from './logic/09-logiikka-koodissa.yaml'
 /** Finnish course content. Lessons are listed explicitly so their order is the course order. */
 export const tracks: TrackSource[] = [
   {
@@ -64,5 +74,12 @@ export const tracks: TrackSource[] = [
     description: 'Versionhallinnan arki: commitit, haarat, etärepot ja virheiden korjaaminen.',
     language: 'shell',
     lessons: [git00, git01, git02, git03, git04, git05, git06, git07, git08],
+  },
+  {
+    id: 'logic',
+    title: 'Logiikka',
+    description: 'Loogista ajattelua ohjelmoijalle: tosi ja epätosi, jos–niin, kaikki ja jotkin sekä päättelytehtäviä.',
+    language: 'plain',
+    lessons: [logic00, logic01, logic02, logic03, logic04, logic05, logic06, logic07, logic08, logic09],
   },
 ]

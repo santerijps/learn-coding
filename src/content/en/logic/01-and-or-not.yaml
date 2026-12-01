@@ -1,0 +1,187 @@
+id: logic-and-or-not
+title: AND, OR and NOT
+summary: Combining statements, and the truth tables behind every condition.
+theory: |
+  Statements can be combined into bigger statements with three words: **and**, **or** and **not**.
+
+  ### AND
+
+  “A and B” is true only when **both** A and B are true.
+
+  | A | B | A and B |
+  |---|---|---|
+  | true | true | **true** |
+  | true | false | false |
+  | false | true | false |
+  | false | false | false |
+
+  ### OR
+
+  “A or B” is true when **at least one** of them is true. Both being true is fine too.
+
+  | A | B | A or B |
+  |---|---|---|
+  | true | true | **true** |
+  | true | false | **true** |
+  | false | true | **true** |
+  | false | false | false |
+
+  In everyday speech “or” sometimes means “one but not both” (“soup or salad?”). In logic and in code, “or” always allows both.
+
+  ### NOT
+
+  “not A” flips the truth value: true becomes false and false becomes true.
+
+  ### In code
+
+  - JavaScript: `a && b`, `a || b`, `!a`
+  - Python: `a and b`, `a or b`, `not a`
+
+  ### Reasoning backwards
+
+  The tables also work backwards. If “A and B” is true, both are true. If “A or B” is false, both are false. If “A or B” is true and A is false, then B must be true.
+exercises:
+  - type: choice
+    question: "“It's sunny and it's warm.” It's sunny but cold. Is the statement true?"
+    options: ["Yes", "No", "It can't be decided"]
+    answer: 1
+    explanation: AND needs both parts to be true. “It's warm” is false, so the whole statement is false.
+  - type: choice
+    question: "“A or B” is false. What do we know?"
+    options: ["A is true", "B is true", "Both A and B are false", "Exactly one of them is false"]
+    answer: 2
+    explanation: OR is true when at least one part is true. The only way for it to be false is that both parts are false.
+  - type: choice
+    question: "A is true. What is “not A”?"
+    options: ["True", "False", "It depends on B"]
+    answer: 1
+    explanation: NOT flips the truth value, so “not A” is false.
+cards:
+  - id: logic-or-guest-list
+    check: choice
+    given: |
+      You get into the party if you have a ticket **or** you're on the guest list.
+
+      Maija has no ticket, but she is on the guest list.
+    prompt: "Does Maija get in?"
+    options: ["Yes", "No", "It can't be decided"]
+    answer: 0
+    explanation: OR needs only one true part. “Maija is on the guest list” is true, so she gets in.
+  - id: logic-and-login
+    check: choice
+    given: |
+      To log in you need the right username **and** the right password.
+
+      The username is right, but the password is wrong.
+    prompt: "Does the login succeed?"
+    options: ["Yes", "No", "It can't be decided"]
+    answer: 1
+    explanation: AND needs both parts. The password part is false, so the whole condition is false.
+  - id: logic-and-value
+    check: choice
+    prompt: "What is the value of this expression?"
+    code: "true && false"
+    codeLanguage: js
+    options: ["`true`", "`false`"]
+    answer: 1
+    explanation: "`&&` is AND: it's true only when both sides are true."
+  - id: logic-or-value
+    check: choice
+    prompt: "What is the value of this expression?"
+    code: "true || false"
+    codeLanguage: js
+    options: ["`true`", "`false`"]
+    answer: 0
+    explanation: "`||` is OR: one true side is enough."
+  - id: logic-not-or-value
+    check: choice
+    prompt: "What is the value of this expression?"
+    code: "!(false || false)"
+    codeLanguage: js
+    options: ["`true`", "`false`"]
+    answer: 0
+    explanation: "`false || false` is `false`, and `!` flips it to `true`."
+  - id: logic-or-both-true
+    check: choice
+    given: |
+      There's a discount for students **or** people over 65.
+
+      Lauri is 70 years old and a student.
+    prompt: "Does Lauri get the discount?"
+    options: ["Yes", "No, because he meets both conditions", "It can't be decided"]
+    answer: 0
+    explanation: In logic, OR allows both parts to be true. Lauri meets both conditions, so he certainly gets the discount.
+  - id: logic-and-true-backwards
+    check: choice
+    given: "“A and B” is true."
+    prompt: "What do we know about A?"
+    options: ["A is true", "A is false", "It can't be decided"]
+    answer: 0
+    explanation: AND is true only when both parts are true, so A must be true (and so must B).
+  - id: logic-or-one-false
+    check: choice
+    given: "“A or B” is true, and A is false."
+    prompt: "What is B?"
+    options: ["True", "False", "It can't be decided"]
+    answer: 0
+    explanation: At least one part of a true OR is true. A is false, so B has to be the true one.
+  - id: logic-and-one-true
+    check: choice
+    given: "“A and B” is false, and A is true."
+    prompt: "What is B?"
+    options: ["True", "False", "It can't be decided"]
+    answer: 1
+    explanation: If B were true too, “A and B” would be true. It's false, so B must be false.
+  - id: logic-or-one-true
+    check: choice
+    given: "“A or B” is true, and A is true."
+    prompt: "What is B?"
+    options: ["True", "False", "It can't be decided"]
+    answer: 2
+    explanation: A being true already makes the OR true, so B can be either true or false.
+  - id: logic-and-table-count
+    check: choice
+    prompt: "A and B can each be true or false, which gives four combinations. In how many of them is “A and B” true?"
+    options: ["0", "1", "2", "3"]
+    answer: 1
+    explanation: Only when both are true. The other three combinations all have a false part.
+bonus:
+  - id: logic-and-one-false
+    check: choice
+    given: "“A and B” is false, and A is false."
+    prompt: "What is B?"
+    options: ["True", "False", "It can't be decided"]
+    answer: 2
+    explanation: A being false already makes the AND false, so B could be either.
+  - id: logic-or-table-count
+    check: choice
+    prompt: "Of the four combinations of A and B, in how many is “A or B” true?"
+    options: ["1", "2", "3", "4"]
+    answer: 2
+    explanation: Every combination except “both false”.
+  - id: logic-and-not-value
+    check: choice
+    prompt: "What is the value of this expression?"
+    code: "true && !false"
+    codeLanguage: js
+    options: ["`true`", "`false`"]
+    answer: 0
+    explanation: "`!false` is `true`, and `true && true` is `true`."
+  - id: logic-python-not-and
+    check: choice
+    prompt: "What is the value of this Python expression?"
+    code: "not (True and False)"
+    codeLanguage: python
+    options: ["`True`", "`False`"]
+    answer: 0
+    explanation: "`True and False` is `False`, and `not` flips it to `True`."
+  - id: logic-and-not-holiday
+    check: choice
+    given: |
+      The shop is open when it's a weekday **and** it's **not** a public holiday.
+
+      Today is Wednesday, and it's a public holiday.
+    prompt: "Is the shop open?"
+    options: ["Yes", "No", "It can't be decided"]
+    answer: 1
+    explanation: “Not a public holiday” is false today, so the AND is false and the shop is closed.

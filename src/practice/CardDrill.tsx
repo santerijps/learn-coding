@@ -11,6 +11,9 @@ import { CodeBlock } from '../ui/CodeBlock'
 import { AnswerDiff } from '../ui/AnswerDiff'
 import { Inline } from '../ui/Markdown'
 import { CardBrief } from './CardBrief'
+import { ChoiceOptions, type ChoiceDeckCard } from './ChoiceOptions'
+import { Markdown } from '../ui/Markdown'
+import { codeLanguage } from '../ui/highlight'
 
 export type DrillResult = {
   correct: boolean
@@ -22,22 +25,96 @@ export type DrillResult = {
 
 type Phase = 'answer' | 'checking' | 'correct' | 'retype' | 'retyped'
 
-/**
- * One rapid-fire card: type the answer from memory. On a miss the model answer is shown and must be
- * typed out once before moving on, since writing it is what builds recall.
- */
-export function CardDrill({
-  card,
-  isNew,
-  bonus = false,
-  onFinish,
-}: {
-  card: DeckCard
+type DrillProps<C extends DeckCard = DeckCard> = {
+  card: C
   isNew: boolean
   /** A bonus exercise: logged as such, and it isn't scheduled for review. */
   bonus?: boolean
   onFinish: (r: DrillResult) => void
-}) {
+}
+
+/** One rapid-fire card: a code card is typed from memory, a choice card is answered by picking an option. */
+export function CardDrill(props: DrillProps) {
+  const { card } = props
+  return card.check === 'choice' ? <ChoiceDrill {...props} card={card} /> : <CodeDrill {...props} />
+}
+
+/**
+ * A multiple-choice card. The options come in a new order each time, and the explanation is shown
+ * after every answer, right or wrong, since the reasoning is the point of these cards.
+ */
+function ChoiceDrill({ card, isNew, bonus = false, onFinish }: DrillProps<ChoiceDeckCard>) {
+  const [picked, setPicked] = useState<string | undefined>()
+  const [usedHint, setUsedHint] = useState(false)
+  const [gaveUp, setGaveUp] = useState(false)
+  const startedAt = useRef(performance.now())
+  const answerMs = useRef(0)
+
+  const answer = (option: string | undefined) => {
+    if (picked !== undefined || gaveUp) return
+    answerMs.current = performance.now() - startedAt.current
+    const correct = option === card.solution
+    logAttempt({
+      cardId: card.id,
+      answer: option ?? '',
+      correct,
+      ms: Math.round(answerMs.current),
+      usedHint,
+      override: false,
+      mode: bonus ? 'bonus' : 'practice',
+      at: new Date().toISOString(),
+    })
+    if (option === undefined) setGaveUp(true)
+    setPicked(option ?? '')
+  }
+
+  const resolved = picked !== undefined
+  const correct = picked === card.solution
+  return (
+    <div className="drill">
+      <p className="eyebrow">
+        {card.lessonTitle}
+        {isNew ? <span className="badge badge-new">{m.newCard}</span> : null}
+      </p>
+      <CardBrief card={card} />
+      <ChoiceOptions card={card} picked={picked} onPick={answer} />
+      {!resolved ? (
+        <>
+          <p className="muted small">{m.choiceKeysHint}</p>
+          {usedHint && card.hint ? (
+            <p className="hint">
+              💡 <Inline text={card.hint} />
+            </p>
+          ) : null}
+          <div className="actions">
+            {card.hint && !usedHint ? (
+              <button className="btn btn-ghost" onClick={() => setUsedHint(true)}>
+                {m.hint}
+              </button>
+            ) : null}
+            <button className="btn btn-ghost" onClick={() => answer(undefined)}>
+              {m.choiceGiveUp}
+            </button>
+          </div>
+        </>
+      ) : (
+        <div className={`feedback ${correct ? 'feedback-right' : 'feedback-wrong'}`} role="status">
+          <p className="feedback-title">{correct ? m.correct : gaveUp ? m.choiceShowAnswer : m.choiceWrong}</p>
+          <Markdown source={card.explanation} codeFallback={card.codeLanguage ?? codeLanguage(card.language)} />
+          <button className="btn btn-primary" onClick={() => onFinish({ correct, usedHint, ms: answerMs.current, override: false })} autoFocus>
+            {m.continue}
+          </button>
+        </div>
+      )}
+    </div>
+  )
+}
+
+/**
+ * A code card: type the answer from memory. On a miss the model answer is shown and must be
+ * typed out once before moving on, since writing it is what builds recall.
+ */
+function CodeDrill({ card, isNew, bonus = false, onFinish }: DrillProps) {
   const [phase, setPhase] = useState<Phase>('answer')
   const [answer, setAnswer] = useState('')
   const [retype, setRetype] = useState('')

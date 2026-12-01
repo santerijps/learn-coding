@@ -1,0 +1,174 @@
+id: logic-truth-tellers
+title: Totuudenpuhujat ja valehtelijat
+summary: Klassiset saaripulmat, jotka ratkeavat olettamalla jotain ja etsimällä ristiriitaa.
+theory: |
+  Kuvitteellisella saarella asuu kahdenlaisia ihmisiä:
+
+  - **Totuudenpuhujat** puhuvat aina totta.
+  - **Valehtelijat** valehtelevat aina: kaikki, mitä he sanovat, on epätotta.
+
+  Heitä ei erota ulkonäöstä, vain siitä, mitä he sanovat.
+
+  ### Menetelmä: oleta ja tarkista
+
+  1. Oleta, että puhuja on totuudenpuhuja. Silloin hänen sanomansa on totta. Johtaako se ristiriitaan?
+  2. Oleta, että puhuja on valehtelija. Silloin hänen sanomansa on epätotta. Johtaako se ristiriitaan?
+  3. Ristiriitaan johtava oletus on väärä. Jos vain yksi oletus jää jäljelle, se on vastaus. Jos molemmat toimivat, tehtävää ei voi ratkaista.
+
+  ### Esimerkki
+
+  A sanoo: ”Olemme molemmat valehtelijoita.”
+
+  - Jos A olisi totuudenpuhuja, lause olisi totta ja A olisi valehtelija. Ristiriita!
+  - Siis A on valehtelija, ja lause on epätotta: he **eivät** ole molemmat valehtelijoita. A on valehtelija, joten B:n täytyy olla totuudenpuhuja.
+
+  ### Hyvä tietää
+
+  - Kukaan saarella ei voi sanoa ”olen valehtelija”. Totuudenpuhuja valehtelisi ja valehtelija puhuisi totta.
+  - ”Olen totuudenpuhuja” voi sanoa kumpi tahansa, joten se ei kerro mitään.
+  - Kysymykseen ”oletko valehtelija?” jokainen vastaa ”en”.
+
+  Juuri näin testataan arvausta virheitä etsiessä: oleta se, seuraa, mitä siitä seuraa, ja katso, onko se ristiriidassa havaintojen kanssa.
+exercises:
+  - type: choice
+    question: A sanoo ”Olen totuudenpuhuja.” Mikä A on?
+    options: ["Totuudenpuhuja", "Valehtelija", "Sitä ei voi päätellä"]
+    answer: 2
+    explanation: Totuudenpuhuja sanoisi sen totuudenmukaisesti ja valehtelija valheena. Molemmat oletukset toimivat.
+  - type: choice
+    question: A sanoo ”Olemme molemmat valehtelijoita.” Mitä A ja B ovat?
+    options: ["Molemmat valehtelijoita", "A valehtelija, B totuudenpuhuja", "A totuudenpuhuja, B valehtelija", "Molemmat totuudenpuhujia"]
+    answer: 1
+    explanation: Totuudenpuhuja ei voi kutsua itseään valehtelijaksi, joten A valehtelee. Silloin ”molemmat ovat valehtelijoita” on epätotta, joten B puhuu totta.
+  - type: choice
+    question: Voiko kukaan saarella sanoa ”olen valehtelija”?
+    options: ["Vain totuudenpuhuja", "Vain valehtelija", "Ei kukaan", "Kuka tahansa"]
+    answer: 2
+    explanation: Totuudenpuhujalta se olisi valhe ja valehtelijalta totta. Kumpikaan ei ole mahdollista.
+cards:
+  - id: logic-knights-math
+    check: choice
+    given: "A sanoo: ”2 + 2 = 5.”"
+    prompt: "Mikä A on?"
+    options: ["Totuudenpuhuja", "Valehtelija", "Sitä ei voi päätellä"]
+    answer: 1
+    explanation: Lause on epätosi, ja vain valehtelija sanoo epätosia asioita.
+  - id: logic-knights-or-true
+    check: choice
+    given: "A sanoo: ”Olen valehtelija, tai 2 + 2 = 4.”"
+    prompt: "Mikä A on?"
+    options: ["Totuudenpuhuja", "Valehtelija", "Sitä ei voi päätellä"]
+    answer: 0
+    explanation: 2 + 2 = 4 on totta, joten koko TAI-lause on tosi. Vain totuudenpuhuja sanoo tosia asioita.
+  - id: logic-knights-accuse-each-other
+    check: choice
+    given: |
+      A sanoo: ”B on valehtelija.”
+
+      B sanoo: ”A on valehtelija.”
+    prompt: "Mitä he ovat?"
+    options: ["Molemmat totuudenpuhujia", "Molemmat valehtelijoita", "Yksi kumpaakin, mutta ei voi tietää kumpi", "A totuudenpuhuja, B valehtelija"]
+    answer: 2
+    explanation: Jos A puhuu totta, B valehtelee, ja B:n syytös on valhe, mikä sopii. Jos A valehtelee, B puhuu totta, mikä sopii myös. Molemmat eivät voi valehdella, koska silloin heidän syytöksensä olisivat totta.
+  - id: logic-knights-at-least-one
+    check: choice
+    given: "A sanoo: ”Ainakin toinen meistä on valehtelija.”"
+    prompt: "Mitä A ja B ovat?"
+    options: ["Molemmat valehtelijoita", "A totuudenpuhuja, B valehtelija", "A valehtelija, B totuudenpuhuja", "Molemmat totuudenpuhujia"]
+    answer: 1
+    explanation: Jos A olisi valehtelija, lause olisi totta, eikä valehtelija voi sanoa sitä. Siis A puhuu totta, ja valehtelijan täytyy olla B.
+  - id: logic-knights-even-question
+    check: choice
+    given: "Totuudenpuhujalta kysytään: ”Onko 7 parillinen luku?”"
+    prompt: "Mitä hän vastaa?"
+    options: ["”On”", "”Ei ole”", "Ei mitään"]
+    answer: 1
+    explanation: 7 on pariton, ja totuudenpuhuja vastaa totuudenmukaisesti.
+  - id: logic-knights-are-you-liar
+    check: choice
+    given: "Valehtelijalta kysytään: ”Oletko valehtelija?”"
+    prompt: "Mitä hän vastaa?"
+    options: ["”Olen”", "”En ole”", "Ei mitään"]
+    answer: 1
+    explanation: Tosi vastaus on ”olen”, joten valehtelija sanoo ”en ole”. Myös totuudenpuhuja sanoisi ”en ole”.
+  - id: logic-knights-same-kind
+    check: choice
+    given: "A sanoo: ”B ja minä olemme samaa lajia.”"
+    prompt: "Mitä tiedämme varmasti?"
+    options: ["A on totuudenpuhuja", "A on valehtelija", "B on totuudenpuhuja", "B on valehtelija"]
+    answer: 2
+    explanation: Jos A puhuu totta, B on samaa lajia eli totuudenpuhuja. Jos A valehtelee, he ovat eri lajia, joten B on totuudenpuhuja. B puhuu totta joka tapauksessa, mutta A:sta ei voi päätellä mitään.
+  - id: logic-knights-always-lie
+    check: choice
+    given: "Joku sanoo: ”Valehtelen aina.”"
+    prompt: "Kuka saarella voisi sanoa näin?"
+    options: ["Totuudenpuhuja", "Valehtelija", "Ei kukaan"]
+    answer: 2
+    explanation: Se on sama kuin ”olen valehtelija”. Kumpikaan laji ei voi sanoa sitä.
+  - id: logic-knights-treasure
+    check: choice
+    given: |
+      A sanoo: ”Olen totuudenpuhuja, ja aarre on luolassa.”
+
+      Tiedämme varmasti, että A on valehtelija.
+    prompt: "Onko aarre luolassa?"
+    options: ["On", "Ei ole", "Sitä ei voi päätellä"]
+    answer: 2
+    explanation: A:n lause on epätosi, mikä tarkoittaa vain, että ainakin yksi osa on epätosi. Ensimmäinen osa on jo epätosi, joten aarteesta ei voi sanoa mitään.
+  - id: logic-knights-both-liars-check
+    check: choice
+    given: |
+      A sanoo: ”B on totuudenpuhuja.”
+
+      B sanoo: ”A ja minä olemme eri lajia.”
+    prompt: "Mitä A ja B ovat?"
+    options: ["Molemmat totuudenpuhujia", "Molemmat valehtelijoita", "A totuudenpuhuja, B valehtelija", "A valehtelija, B totuudenpuhuja"]
+    answer: 1
+    explanation: Jos A puhuisi totta, myös B puhuisi, ja silloin heidän pitäisi olla eri lajia. Ristiriita. Siis A valehtelee, B on valehtelija, ja B:n väite (”eri lajia”) on epätosi, mikä sopii.
+bonus:
+  - id: logic-knights-exactly-one
+    check: choice
+    given: "A sanoo: ”Tasan yksi meistä on totuudenpuhuja.”"
+    prompt: "Mikä B on?"
+    options: ["Totuudenpuhuja", "Valehtelija", "Sitä ei voi päätellä"]
+    answer: 1
+    explanation: Jos A puhuu totta, A on se yksi totuudenpuhuja ja B valehtelee. Jos A valehtelee, totuudenpuhujia ei ole tasan yksi, joten molemmat ovat valehtelijoita. B valehtelee kummassakin tapauksessa.
+  - id: logic-knights-both-claim
+    check: choice
+    given: |
+      A sanoo: ”Olemme molemmat totuudenpuhujia.”
+
+      B sanoo: ”A on valehtelija.”
+    prompt: "Mitä A ja B ovat?"
+    options: ["Molemmat totuudenpuhujia", "Molemmat valehtelijoita", "A totuudenpuhuja, B valehtelija", "A valehtelija, B totuudenpuhuja"]
+    answer: 3
+    explanation: Jos A puhuisi totta, B olisi totuudenpuhuja, joka kutsuu A:ta valehtelijaksi. Ristiriita. Siis A valehtelee, B:n lause on totta, ja B puhuu totta.
+  - id: logic-knights-vouch
+    check: choice
+    given: |
+      A sanoo: ”B on totuudenpuhuja.”
+
+      B sanoo: ”A on totuudenpuhuja.”
+    prompt: "Mitä he ovat?"
+    options: ["Molemmat totuudenpuhujia", "Molemmat valehtelijoita", "Samaa lajia, mutta ei voi tietää kumpaa", "Yksi kumpaakin"]
+    answer: 2
+    explanation: Kaksi totuudenpuhujaa sopii, ja kaksi valehtelijaa sopii myös. Yksi kumpaakin ei sovi, koska totuudenpuhuja menisi takuuseen valehtelijasta.
+  - id: logic-knights-liar-math
+    check: choice
+    given: "Valehtelijalta kysytään: ”Onko 3 suurempi kuin 2?”"
+    prompt: "Mitä hän vastaa?"
+    options: ["”On”", "”Ei ole”", "Ei mitään"]
+    answer: 1
+    explanation: Tosi vastaus on ”on”, joten valehtelija sanoo ”ei ole”.
+  - id: logic-knights-three
+    check: choice
+    given: |
+      A sanoo: ”B on valehtelija.”
+
+      B sanoo: ”C on valehtelija.”
+
+      C sanoo: ”A ja B ovat molemmat valehtelijoita.”
+    prompt: "Kuka puhuu totta?"
+    options: ["Vain A", "Vain B", "Vain C", "A ja C"]
+    answer: 1
+    explanation: Jos C puhuisi totta, A olisi valehtelija, joten B olisi totuudenpuhuja, mutta C sanoo B:n valehtelevan. Ristiriita. Siis C valehtelee, B:n lause on totta (B puhuu totta), ja A:n lause on epätosi (A valehtelee).

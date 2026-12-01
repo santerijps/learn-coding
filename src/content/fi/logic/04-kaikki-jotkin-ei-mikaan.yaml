@@ -1,0 +1,185 @@
+id: logic-all-some-none
+title: Kaikki, jotkin ja ei mikään
+summary: Ryhmiä koskevat väitteet, niiden vastakohdat ja se, mitä koodi tekee tyhjille listoille.
+theory: |
+  Monet väitteet koskevat kokonaista joukkoa: ”kaikki testit menevät läpi”, ”jotkin käyttäjät ovat ylläpitäjiä”, ”mikään tiedosto ei ole tyhjä”.
+
+  - **Kaikki**: joukon jokainen jäsen.
+  - **Jotkin**: ainakin yksi. Logiikassa ”jotkin” ei tarkoita ”ei kaikki”: jos jokainen omena on punainen, ”jotkin omenat ovat punaisia” on silti tosi.
+  - **Ei mikään**: ei yksikään.
+
+  ### Ryhmäväitteiden vastakohdat
+
+  | Väite | Vastakohta |
+  |---|---|
+  | Kaikki testit menevät läpi. | **Ainakin yksi** testi epäonnistuu. |
+  | Jokin testi epäonnistuu. | **Mikään** testi ei epäonnistu. |
+  | Bugeja ei löytynyt. | **Ainakin yksi** bugi löytyi. |
+
+  Väitteen ”kaikki menevät läpi” vastakohta ei ole ”kaikki epäonnistuvat”. Yksi epäonnistunut testi riittää.
+
+  ### Suunnalla on väliä
+
+  ”Kaikki kissat ovat eläimiä” ei tarkoita ”kaikki eläimet ovat kissoja”. Ja jos kaikilla linnuilla on höyhenet, jokin höyhenellinen ei ole automaattisesti lintu.
+
+  ### Koodissa
+
+  JavaScriptin taulukoilla on `every` (kaikki) ja `some` (ainakin yksi). Pythonissa on `all()` ja `any()`.
+
+  ```js
+  [3, 8, 12].every((n) => n > 2) // true
+  [3, 8, 12].some((n) => n > 10) // true
+  ```
+
+  ### Tyhjät joukot
+
+  Tyhjälle listalle `every` (ja Pythonin `all`) antaa `true`: yksikään jäsen ei riko sääntöä. `some` (ja `any`) antaa `false`: yksikään jäsen ei täytä ehtoa.
+exercises:
+  - type: choice
+    question: Mikä on väitteen ”kaikki testit menevät läpi” vastakohta?
+    options: ["Kaikki testit epäonnistuvat.", "Ainakin yksi testi epäonnistuu.", "Mikään testi ei mene läpi.", "Jotkin testit menevät läpi."]
+    answer: 1
+    explanation: Yksi epäonnistunut testi riittää tekemään väitteestä ”kaikki testit menevät läpi” epätoden.
+  - type: choice
+    question: Kaikki kissat ovat eläimiä. Ovatko kaikki eläimet kissoja?
+    options: ["Kyllä", "Ei välttämättä", "Vain jotkin"]
+    answer: 1
+    explanation: Väite kertoo vain kissoista. Koira on eläin mutta ei kissa.
+  - type: choice
+    question: "Mitä `[].every((x) => x > 0)` antaa?"
+    options: ["`true`", "`false`", "Virheen", "`undefined`"]
+    answer: 0
+    explanation: Tyhjässä listassa ei ole yhtään jäsentä, joka rikkoisi sääntöä, joten ”kaikki jäsenet ovat positiivisia” on tosi.
+cards:
+  - id: logic-negate-some
+    check: choice
+    given: "”Jotkin opiskelijat pääsivät läpi.”"
+    prompt: "Mikä on tämän lauseen vastakohta?"
+    options: ["”Jotkin opiskelijat eivät päässeet läpi.”", "”Yksikään opiskelija ei päässyt läpi.”", "”Kaikki opiskelijat pääsivät läpi.”", "”Kaikki opiskelijat eivät päässeet läpi.”"]
+    answer: 1
+    explanation: ”Jotkin” tarkoittaa ainakin yhtä. Vastakohta on, ettei yksikään päässyt.
+  - id: logic-negate-none
+    check: choice
+    given: "”Bugeja ei löytynyt.”"
+    prompt: "Mikä on tämän lauseen vastakohta?"
+    options: ["”Kaikki bugit löytyivät.”", "”Ainakin yksi bugi löytyi.”", "”Monta bugia löytyi.”", "”Jotkin bugit jäivät löytymättä.”"]
+    answer: 1
+    explanation: Yksi bugi riittää tekemään väitteestä ”bugeja ei löytynyt” epätoden.
+  - id: logic-all-member
+    check: choice
+    given: |
+      Kaikki avaimeni ovat pöydällä.
+
+      Tämä avain on minun.
+    prompt: "Mitä tästä seuraa?"
+    options: ["Tämä avain on pöydällä.", "Tämä avain ei ole pöydällä.", "Mitään ei voi sanoa."]
+    answer: 0
+    explanation: Mikä pätee kaikkiin jäseniin, pätee jokaiseen niistä.
+  - id: logic-all-reverse-bird
+    check: choice
+    given: |
+      Kaikilla linnuilla on höyhenet.
+
+      Pingulla on höyhenet.
+    prompt: "Onko Pingu lintu?"
+    options: ["Kyllä", "Ei", "Näistä tiedoista ei voi päätellä"]
+    answer: 2
+    explanation: Sääntö sanoo, että linnuilla on höyhenet, ei että vain linnuilla on. Höyhentyynyssäkin on höyheniä.
+  - id: logic-some-red-fruit
+    check: choice
+    given: "Jotkin hedelmät ovat punaisia."
+    prompt: "Onko jokainen punainen asia hedelmä?"
+    options: ["Kyllä", "Ei välttämättä", "Kyllä, mutta vain jotkin"]
+    answer: 1
+    explanation: Tieto koskee hedelmiä. Paloauto on punainen eikä ole hedelmä.
+  - id: logic-none-square
+    check: choice
+    given: |
+      Yhdelläkään neliöllä ei ole viittä kulmaa.
+
+      Tällä kuviolla on viisi kulmaa.
+    prompt: "Mitä tästä seuraa?"
+    options: ["Kuvio on neliö.", "Kuvio ei ole neliö.", "Mitään ei voi sanoa."]
+    answer: 1
+    explanation: Jos se olisi neliö, sillä ei voisi olla viittä kulmaa. Sillä on, joten se ei ole neliö.
+  - id: logic-some-js
+    check: choice
+    prompt: "Mitä tämä lauseke antaa?"
+    code: "[1, 5, 8].some((x) => x > 7)"
+    codeLanguage: js
+    options: ["`true`", "`false`"]
+    answer: 0
+    explanation: "`some` vaatii ainakin yhden osuman, ja 8 > 7."
+  - id: logic-every-js
+    check: choice
+    prompt: "Mitä tämä lauseke antaa?"
+    code: "[1, 5, 8].every((x) => x > 3)"
+    codeLanguage: js
+    options: ["`true`", "`false`"]
+    answer: 1
+    explanation: "`every` vaatii, että kaikki jäsenet täyttävät ehdon, eikä 1 ole suurempi kuin 3."
+  - id: logic-any-empty
+    check: choice
+    prompt: "Mitä tämä Python-lauseke antaa?"
+    code: "any([])"
+    codeLanguage: python
+    options: ["`True`", "`False`", "Virheen"]
+    answer: 1
+    explanation: "`any` kysyy, onko ainakin yksi alkio tosi. Tyhjässä listassa ei ole alkioita, joten vastaus on `False`."
+  - id: logic-some-not-all
+    check: choice
+    given: "”Jotkin luokan opiskelijat ovat Espanjasta.”"
+    prompt: "Seuraako tästä, että jotkin opiskelijat eivät ole Espanjasta?"
+    options: ["Kyllä", "Ei välttämättä"]
+    answer: 1
+    explanation: Logiikassa ”jotkin” tarkoittaa vain ”ainakin yksi”. Jokainen opiskelija voi olla Espanjasta.
+  - id: logic-one-counterexample
+    check: choice
+    prompt: "Montako esimerkkiä tarvitaan osoittamaan, että ”kaikki joutsenet ovat valkoisia” on epätosi?"
+    options: ["Yksi joutsen, joka ei ole valkoinen", "Ainakin kymmenen mustaa joutsenta", "Maailman kaikki joutsenet", "Sitä ei voi osoittaa"]
+    answer: 0
+    explanation: Yksikin joutsen, joka ei ole valkoinen, kumoaa ”kaikki”-väitteen.
+bonus:
+  - id: logic-all-empty
+    check: choice
+    prompt: "Mitä tämä Python-lauseke antaa?"
+    code: "all([])"
+    codeLanguage: python
+    options: ["`True`", "`False`", "Virheen"]
+    answer: 0
+    explanation: "Yksikään alkio ei riko sääntöä, joten `all` antaa `True`. Muista: `all([])` on `True`, `any([])` on `False`."
+  - id: logic-all-chain
+    check: choice
+    given: |
+      Kaikki A:t ovat B:itä.
+
+      Kaikki B:t ovat C:itä.
+    prompt: "Ovatko kaikki A:t myös C:itä?"
+    options: ["Kyllä", "Ei", "Sitä ei voi päätellä"]
+    answer: 0
+    explanation: Jokainen A on B, ja jokainen B on C, joten jokainen A on C.
+  - id: logic-some-chain
+    check: choice
+    given: |
+      Jotkin A:t ovat B:itä.
+
+      Jotkin B:t ovat C:itä.
+    prompt: "Ovatko jotkin A:t myös C:itä?"
+    options: ["Kyllä", "Ei", "Sitä ei voi päätellä"]
+    answer: 2
+    explanation: "A:ita olevat B:t ja C:itä olevat B:t voivat olla eri jäseniä. Esimerkki: jotkin kissat ovat lemmikkejä, jotkin lemmikit ovat kaloja, mutta yksikään kissa ei ole kala."
+  - id: logic-not-every-door
+    check: choice
+    given: "”Kaikki ovet eivät ole lukossa.”"
+    prompt: "Mitä tämä tarkoittaa?"
+    options: ["”Yksikään ovi ei ole lukossa.”", "”Ainakin yksi ovi ei ole lukossa.”", "”Useimmat ovet ovat auki.”", "”Tasan yksi ovi on auki.”"]
+    answer: 1
+    explanation: Väitteen ”kaikki” vastakohta on ”ainakin yksi ei”.
+  - id: logic-every-even
+    check: choice
+    prompt: "Mitä tämä lauseke antaa?"
+    code: "[2, 4, 6].every((n) => n % 2 === 0)"
+    codeLanguage: js
+    options: ["`true`", "`false`"]
+    answer: 0
+    explanation: "Jokainen luku on jaollinen kahdella, joten `every` antaa `true`."

@@ -1,0 +1,208 @@
+id: logic-if-then
+title: If–then and its traps
+summary: What an “if A then B” rule lets you conclude, and the two classic mistakes.
+theory: |
+  Many rules have the form **“if A, then B”**: “if it rains, the street gets wet”, “if the password is wrong, the login fails”. A is the **condition** and B is the **consequence**.
+
+  ### What you can conclude
+
+  Take the rule “if it rains, the street gets wet”.
+
+  - **It rains** → the street is wet. The condition is true, so the consequence follows.
+  - **The street is dry** → it didn't rain. If it had rained, the street would be wet.
+
+  ### The two traps
+
+  - **The street is wet** → can't tell whether it rained! Someone might have washed the street. The rule only says what happens when it rains.
+  - **It doesn't rain** → can't tell whether the street is wet, for the same reason.
+
+  These two mistakes are very common, also when debugging: “if this function has a bug, the test fails” doesn't mean that a failing test proves the bug is in this function.
+
+  ### When is the rule broken?
+
+  “If it's Saturday, I go running” is broken only when it **is** Saturday and I **don't** go running. On other days the rule says nothing.
+
+  ### Turning the rule around
+
+  - The **converse**, “if B then A”, is a different statement. “If it's a square, it's a rectangle” is true, but “if it's a rectangle, it's a square” isn't.
+  - The **contrapositive**, “if not B then not A”, always means the same as the original: “if it's not a rectangle, it's not a square”.
+
+  ### Chains
+
+  “If A then B” and “if B then C” together give “if A then C”.
+
+  ### Only if
+
+  “You can vote **only if** you're 18” means being 18 is required, but it may not be enough. It's the same as “if you can vote, you're 18 or older”.
+exercises:
+  - type: choice
+    question: "If it rains, the street gets wet. The street is wet. Did it rain?"
+    options: ["Yes", "No", "It can't be decided"]
+    answer: 2
+    explanation: Something else could have made the street wet. The rule only tells what happens when it rains.
+  - type: choice
+    question: "If it rains, the street gets wet. The street is dry. Did it rain?"
+    options: ["Yes", "No", "It can't be decided"]
+    answer: 1
+    explanation: Had it rained, the street would be wet. It's dry, so it didn't rain.
+  - type: choice
+    question: Which sentence means the same as “if it's a dog, it's an animal”?
+    options: ["If it's an animal, it's a dog.", "If it's not a dog, it's not an animal.", "If it's not an animal, it's not a dog.", "It's a dog only if it's not an animal."]
+    answer: 2
+    explanation: This is the contrapositive, “if not B then not A”, which always means the same as the original. The first option is the converse, which isn't true.
+cards:
+  - id: logic-if-condition-true
+    check: choice
+    given: |
+      If you pass the exam, you get a certificate.
+
+      Anna passed the exam.
+    prompt: "What follows?"
+    options: ["Anna gets a certificate.", "Anna doesn't get a certificate.", "Nothing can be said."]
+    answer: 0
+    explanation: The condition is true, so the consequence follows.
+  - id: logic-if-consequence-true
+    check: choice
+    given: |
+      If you pass the exam, you get a certificate.
+
+      Ben got a certificate.
+    prompt: "Did Ben pass the exam?"
+    options: ["Yes", "No", "It can't be decided"]
+    answer: 2
+    explanation: The rule doesn't say the exam is the only way to get a certificate. Ben might have got it some other way.
+  - id: logic-if-consequence-false
+    check: choice
+    given: |
+      If you pass the exam, you get a certificate.
+
+      Cara didn't get a certificate.
+    prompt: "Did Cara pass the exam?"
+    options: ["Yes", "No", "It can't be decided"]
+    answer: 1
+    explanation: Had she passed, she would have got one. She didn't, so she didn't pass.
+  - id: logic-if-condition-false
+    check: choice
+    given: |
+      If you pass the exam, you get a certificate.
+
+      Dan didn't pass the exam.
+    prompt: "Did Dan get a certificate?"
+    options: ["Yes", "No", "It can't be decided"]
+    answer: 2
+    explanation: The rule says nothing about people who didn't pass. Dan might get a certificate some other way.
+  - id: logic-if-login-failed
+    check: choice
+    given: |
+      If the password is wrong, the login fails.
+
+      The login failed.
+    prompt: "Was the password wrong?"
+    options: ["Yes", "No", "It can't be decided"]
+    answer: 2
+    explanation: The username might be wrong, or the server might be down. A failed login doesn't point to just one cause.
+  - id: logic-if-converse
+    check: choice
+    given: "“If a shape is a square, it's a rectangle” is true."
+    prompt: "Is “if a shape is a rectangle, it's a square” also true?"
+    options: ["Yes, always", "No, not always", "It's never true"]
+    answer: 1
+    explanation: Turning a rule around gives a different statement. A long, thin rectangle isn't a square.
+  - id: logic-if-contrapositive
+    check: choice
+    given: "“If x > 10, then x > 5.”"
+    prompt: "Which sentence means the same?"
+    options: ["If x > 5, then x > 10.", "If x ≤ 10, then x ≤ 5.", "If x ≤ 5, then x ≤ 10.", "If x > 10, then x ≤ 5."]
+    answer: 2
+    explanation: "The contrapositive “if not B then not A” always means the same. Not B is x ≤ 5 and not A is x ≤ 10."
+  - id: logic-if-broken
+    check: choice
+    given: "“If it's Saturday, I go running.”"
+    prompt: "When is this rule broken?"
+    options: ["It's Sunday and I go running.", "It's Saturday and I don't go running.", "It's Monday and I don't go running.", "It's Saturday and I go running."]
+    answer: 1
+    explanation: The rule only makes a promise about Saturdays. It's broken when the condition is true and the consequence isn't.
+  - id: logic-if-fan-before
+    check: choice
+    code: |
+      if (temperature > 30) {
+        fan = "on";
+      }
+    codeLanguage: js
+    prompt: "After this code runs, `fan` is `\"on\"`. What do you know about `temperature`?"
+    options: ["It's over 30.", "It's 30 or less.", "Nothing: the fan might have been on already."]
+    answer: 2
+    explanation: The code only says what happens when the temperature is over 30. The fan might have been switched on earlier.
+  - id: logic-if-fan-hot
+    check: choice
+    code: |
+      if (temperature > 30) {
+        fan = "on";
+      }
+    codeLanguage: js
+    prompt: "`temperature` is 35. What is `fan` after this code runs?"
+    options: ["`\"on\"`", "`\"off\"`", "It can't be decided"]
+    answer: 0
+    explanation: 35 > 30, so the condition is true and the code sets the fan on.
+  - id: logic-if-chain
+    check: choice
+    given: |
+      If it's raining, I take an umbrella.
+
+      If I take an umbrella, I don't ride my bike.
+
+      It's raining.
+    prompt: "What follows?"
+    options: ["I ride my bike.", "I don't ride my bike.", "Nothing can be said about the bike."]
+    answer: 1
+    explanation: Rain → umbrella → no bike. Rules can be chained.
+bonus:
+  - id: logic-only-if-vote
+    check: choice
+    given: |
+      You can vote only if you're 18 or older.
+
+      Mia is 20.
+    prompt: "Can Mia vote?"
+    options: ["Yes", "No", "It can't be decided"]
+    answer: 2
+    explanation: “Only if” says age is required, not that it's enough. Mia might not be a citizen, for example.
+  - id: logic-if-converse-counter
+    check: choice
+    given: "“If a number ends in 0, it's divisible by 5.”"
+    prompt: "Which number shows that the converse, “if a number is divisible by 5, it ends in 0”, is false?"
+    options: ["10", "15", "20", "12"]
+    answer: 1
+    explanation: 15 is divisible by 5 but ends in 5. 12 isn't divisible by 5 at all, so it says nothing about the converse.
+  - id: logic-if-traffic-light
+    check: choice
+    given: |
+      If the light is red, the cars stop.
+
+      The cars aren't stopping.
+    prompt: "What follows about the light?"
+    options: ["It's red.", "It's not red.", "Nothing can be said."]
+    answer: 1
+    explanation: Had the light been red, the cars would stop. They don't, so the light isn't red.
+  - id: logic-if-chain-back
+    check: choice
+    given: |
+      If A, then B.
+
+      If B, then C.
+
+      C is false.
+    prompt: "What is A?"
+    options: ["True", "False", "It can't be decided"]
+    answer: 1
+    explanation: C is false, so B is false (otherwise C would be true). B is false, so A is false too.
+  - id: logic-if-snow-school
+    check: choice
+    given: |
+      If it snows, the school is closed.
+
+      The school is open.
+    prompt: "Did it snow?"
+    options: ["Yes", "No", "It can't be decided"]
+    answer: 1
+    explanation: Had it snowed, the school would be closed. It's open, so it didn't snow.

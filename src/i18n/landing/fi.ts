@@ -3,7 +3,7 @@
  */
 export const landingFi = {
   pageTitle: 'Koodikoulu: opi koodaamaan kirjoittamalla koodi muistista',
-  eyebrow: 'JavaScript · Python · Git',
+  eyebrow: 'JavaScript · Python · Git · Logiikka',
   heroTitle: 'Älä lue tutoriaalia uudelleen.',
   heroTitleAccent: 'Kirjoita koodi muistista.',
   heroLead:
@@ -91,7 +91,7 @@ export const landingFi = {
   ],
 
   tracksTitle: 'Valitse ensimmäinen kurssisi',
-  tracksLead: 'Jokainen kurssi alkaa nollasta: oppitunti 0 neuvoo työkalujen asennuksen Windowsille ja Macille.',
+  tracksLead: 'Jokainen kurssi alkaa nollasta. Ohjelmointikurssien oppitunti 0 neuvoo työkalujen asennuksen Windowsille ja Macille, eikä logiikan kurssi tarvitse työkaluja lainkaan.',
   trackStats: (lessons: number, cards: number) => `${lessons} oppituntia · ${cards} harjoitusta`,
   trackCta: (title: string) => `Aloita ${title}`,
 
