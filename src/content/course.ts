@@ -1,4 +1,5 @@
 import { lessonSchema, type Card, type DeckCard, type Track, type TrackId, type AnswerLanguage } from './schema'
+import { buildDaily, type DailyDay, type DailySource } from './daily'
 
 export type TrackSource = {
   id: TrackId
@@ -18,10 +19,12 @@ export type Course = {
   /** Every lesson's bonus exercises, outside the deck. */
   bonusDeck: DeckCard[]
   bonusById: Map<string, DeckCard>
+  /** Daily exercises, sorted by date. Outside the deck, like bonus exercises. */
+  daily: DailyDay[]
 }
 
 /** Validates raw lesson data into a course. Throws with the lesson and field path on any problem. */
-export function buildCourse(sources: TrackSource[]): Course {
+export function buildCourse(sources: TrackSource[], daily: DailySource[] = []): Course {
   const ids = new Set<string>()
   const claim = (id: string, where: string) => {
     if (ids.has(id)) throw new Error(`${where}: duplicate id "${id}"`)
@@ -59,5 +62,6 @@ export function buildCourse(sources: TrackSource[]): Course {
     cardById: new Map(deck.map((c) => [c.id, c])),
     bonusDeck,
     bonusById: new Map(bonusDeck.map((c) => [c.id, c])),
+    daily: buildDaily(daily, tracks),
   }
 }

@@ -16,7 +16,8 @@ import { runJs, runPythonBatch, type RunResult } from './runners'
 const locales = Object.keys(courses) as (keyof typeof courses)[]
 
 // Python cards run in one python3 process up front: model answer and empty answer for each.
-const pythonCards = locales.flatMap((l) => [...courses[l].deck, ...courses[l].bonusDeck].filter((c): c is Extract<DeckCard, { check: 'test' }> => c.check === 'test' && c.language === 'python').map((c) => ({ l, c })))
+const dailyCards = (l: (typeof locales)[number]) => courses[l].daily.flatMap((d) => d.exercises.map((e) => e.card))
+const pythonCards = locales.flatMap((l) => [...courses[l].deck, ...courses[l].bonusDeck, ...dailyCards(l)].filter((c): c is Extract<DeckCard, { check: 'test' }> => c.check === 'test' && c.language === 'python').map((c) => ({ l, c })))
 const pythonRuns = runPythonBatch(
   pythonCards.flatMap(({ c }) => {
     const tests = cardTests(c, 'python')
@@ -45,6 +46,12 @@ describe('languages', () => {
           exercises: lesson.exercises.map((e) => e.type),
         })),
       }))
+    for (const l of locales) expect(shape(l)).toEqual(shape('fi'))
+  })
+
+  test('every language has the same daily exercises', () => {
+    const shape = (l: (typeof locales)[number]) =>
+      courses[l].daily.map((d) => ({ track: d.track, date: d.date, exercises: d.exercises.map((e) => `${e.card.id}:${e.requires}`) }))
     for (const l of locales) expect(shape(l)).toEqual(shape('fi'))
   })
 })
@@ -129,4 +136,18 @@ for (const locale of locales) {
       })
     }
   }
+
+  describe(`${locale}: daily exercises`, () => {
+    for (const card of dailyCards(locale)) {
+      if (card.check !== 'test') continue
+      test(`${card.id}: model answer passes`, async () => {
+        const r = await run(locale, card, 'solution')
+        expect(r).toEqual({ ok: true, results: cardTests(card, card.language).map(() => true) })
+      })
+      test(`${card.id}: empty answer fails`, async () => {
+        const r = await run(locale, card, 'empty')
+        expect(r.ok && r.results.every(Boolean)).toBe(false)
+      })
+    }
+  })
 }

@@ -6,6 +6,8 @@ Each lesson is a short piece of theory plus a few quick understanding checks (mu
 
 Every JavaScript and Python lesson also has **bonus exercises**: more cards like the lesson's, for extra repetition. They're practiced from the lesson page as often as the learner likes and never enter the review schedule.
 
+The JavaScript track has **daily exercises**: two new cards every day, shown on the home page and the track page. Claude writes them a week ahead, and they're published only after passing the same checks as every other card (see [Daily exercises](#daily-exercises)).
+
 Content, in **Finnish and English**:
 
 - **JavaScript**: 18 lessons, from installing Node.js to modules
@@ -24,6 +26,7 @@ bun install
 bun run dev      # dev server with hot reload (also serves the Python runtime)
 bun run test     # type check + unit tests + content checks
 bun run build    # static site into dist/
+bun run daily    # generate the next week's daily exercises (needs ANTHROPIC_API_KEY)
 ```
 
 Pushing to `main` runs the tests and deploys `dist/` to GitHub Pages (`.github/workflows/deploy.yml`). The first time, enable it under **Settings → Pages → Source: GitHub Actions**.
@@ -39,6 +42,7 @@ Pushing to `main` runs the tests and deploys `dist/` to GitHub Pages (`.github/w
   - When the checker is too strict, the learner can press "my answer was right"; those cases are logged so the card can be fixed.
 - **Grading is automatic** (`src/srs/scheduler.ts`): wrong is Again, a hint makes it Hard, fast recall of a known card is Easy, otherwise Good. Missed cards come back once at the end of the round, and the retype step highlights how the answer differs from the model answer (`src/ui/diff.ts`). After a correct answer, the learner's code is shown, with the model answer below it when it was written differently (formatting aside).
 - **Rounds** are always 10 cards (`src/pages/PracticePage.tsx`): a track round (due → new → soonest upcoming), a single-lesson round, or the learner's weakest cards from the stats page (`src/session/weak.ts`). A bonus round (`#/bonus/<lesson>`) is all of a lesson's bonus exercises; it's logged with `mode: "bonus"` but doesn't touch the schedule or the stats.
+- **Daily exercises** (`src/content/daily.ts`, `src/session/daily.ts`, `src/practice/DailyPanel.tsx`): the panel shows the day's two exercises for the learner's local date, or the latest earlier day if the generator has fallen behind. Each one unlocks when the lesson it `requires` is completed. A daily round (`#/daily/js`) is logged with `mode: "daily"`, records solved exercises in `progress.daily` and, like bonus rounds, never touches the review schedule.
 - **Timed challenge** (`src/pages/ChallengePage.tsx`): as many correct answers as possible in 60 seconds, with a personal best per track. It's logged for the stats but doesn't change review scheduling.
 - **Landing page** (`src/pages/LandingPage.tsx`, strings in `src/i18n/landing/`): a marketing page at `#/welcome`. It's linked from the home page footer, and the URL can be shared directly. Its "try it now" section runs three real cards through the real checker without logging or scheduling anything.
 - **Data for the teacher:** the "download answer history (JSON)" button on the home page exports every attempt (answer, correct, time, hint, override), so struggling cards can be spotted.
@@ -109,6 +113,30 @@ Put the cards that combine the lesson's topic with earlier lessons at the end of
 `bun run test` checks every card and bonus exercise in every language: each model answer must pass its own tests (JavaScript in Bun, Python with `python3`), an empty answer must fail, exercises must be well-formed, and every language must have the same tracks, lessons and cards in the same order.
 
 Card ids are what learners' progress is stored under, so don't rename them once published. Because ids are shared, progress carries over when a learner switches language.
+
+## Daily exercises
+
+Daily exercises are in `src/content/<locale>/daily/<track>/YYYY-MM.yaml`, one list of days per month:
+
+```yaml
+- date: '2026-12-05'
+  exercises:                 # exactly two
+    - requires: js-ehtolauseet   # the lesson it builds on; it unlocks when that lesson is completed
+      card:                  # a test card, as in the lessons
+        id: js-daily-2026-12-05-1   # <track>-daily-<date>-<n>
+        ...
+```
+
+`scripts/daily.ts` generates them with Claude (`bun run daily`, which needs `ANTHROPIC_API_KEY`). It fills in every missing day from today (UTC) to a week ahead:
+
+1. The lessons rotate with the date: exercise 1 practices a basic lesson (operators to arrow functions) and exercise 2 combines a later lesson (arrays to async) with earlier topics.
+2. The prompt has the course outline up to those lessons, their theory and cards, and the last 60 days' exercises so they aren't repeated. Claude returns both languages as structured JSON (`scripts/daily/generate.ts`).
+3. Each card is checked like the lessons are, in a worker that stops code that never ends: the model answer must pass, an empty answer must fail, and Finnish and English must match. On problems Claude gets them back and tries again, up to three times.
+4. The day is written to both languages' month files, and `src/content/<locale>/daily/index.ts` is regenerated to bundle the last month or so (older months stay in the repo).
+
+`.github/workflows/daily.yml` runs this every morning, runs `bun test --check`, commits to `main` and starts the deploy (a push made by the workflow doesn't start other workflows on its own). It needs the repository secret `ANTHROPIC_API_KEY`. If a day can't be generated the run fails, so GitHub notifies you, and the app keeps showing the latest day it has. Each run costs a few tens of cents of API use, and nothing when the week ahead is already filled.
+
+To change a published day, edit its YAML in both languages, or regenerate it with `bun scripts/daily.ts --date YYYY-MM-DD`. `bun scripts/daily.ts --prompt` prints today's prompt without calling the API. Daily ids are built from the date, so they're never reused.
 
 ## Languages
 

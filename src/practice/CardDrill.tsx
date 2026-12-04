@@ -28,8 +28,8 @@ type Phase = 'answer' | 'checking' | 'correct' | 'retype' | 'retyped'
 type DrillProps<C extends DeckCard = DeckCard> = {
   card: C
   isNew: boolean
-  /** A bonus exercise: logged as such, and it isn't scheduled for review. */
-  bonus?: boolean
+  /** Where the card is practiced. Bonus and daily exercises are logged as such and aren't scheduled for review. */
+  mode?: 'practice' | 'bonus' | 'daily'
   onFinish: (r: DrillResult) => void
 }
 
@@ -43,7 +43,7 @@ export function CardDrill(props: DrillProps) {
  * A multiple-choice card. The options come in a new order each time, and the explanation is shown
  * after every answer, right or wrong, since the reasoning is the point of these cards.
  */
-function ChoiceDrill({ card, isNew, bonus = false, onFinish }: DrillProps<ChoiceDeckCard>) {
+function ChoiceDrill({ card, isNew, mode = 'practice', onFinish }: DrillProps<ChoiceDeckCard>) {
   const [picked, setPicked] = useState<string | undefined>()
   const [usedHint, setUsedHint] = useState(false)
   const [gaveUp, setGaveUp] = useState(false)
@@ -61,7 +61,7 @@ function ChoiceDrill({ card, isNew, bonus = false, onFinish }: DrillProps<Choice
       ms: Math.round(answerMs.current),
       usedHint,
       override: false,
-      mode: bonus ? 'bonus' : 'practice',
+      mode,
       at: new Date().toISOString(),
     })
     if (option === undefined) setGaveUp(true)
@@ -114,7 +114,7 @@ function ChoiceDrill({ card, isNew, bonus = false, onFinish }: DrillProps<Choice
  * A code card: type the answer from memory. On a miss the model answer is shown and must be
  * typed out once before moving on, since writing it is what builds recall.
  */
-function CodeDrill({ card, isNew, bonus = false, onFinish }: DrillProps) {
+function CodeDrill({ card, isNew, mode = 'practice', onFinish }: DrillProps) {
   const [phase, setPhase] = useState<Phase>('answer')
   const [answer, setAnswer] = useState('')
   const [retype, setRetype] = useState('')
@@ -139,7 +139,7 @@ function CodeDrill({ card, isNew, bonus = false, onFinish }: DrillProps) {
       usedHint,
       override,
       error: err,
-      mode: bonus ? 'bonus' : 'practice',
+      mode,
       at: new Date().toISOString(),
     })
 
@@ -279,7 +279,7 @@ function CodeDrill({ card, isNew, bonus = false, onFinish }: DrillProps) {
 
       {phase === 'retyped' ? (
         <div className="feedback feedback-revealed" role="status">
-          <p className="feedback-title">{bonus ? m.retypeDoneBonus : m.retypeDone}</p>
+          <p className="feedback-title">{mode === 'practice' ? m.retypeDone : m.retypeDoneBonus}</p>
           <button className="btn btn-primary" onClick={() => finish()} autoFocus>
             {m.continue}
           </button>
