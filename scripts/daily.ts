@@ -77,14 +77,33 @@ if (!process.env.ANTHROPIC_API_KEY) {
   process.exit(1)
 }
 
+/**
+ * Errors that will fail every request the same way (no credits, a bad key, no access): stop at the
+ * first one instead of trying every day. The SDK has already retried rate limits and server errors.
+ */
+const isFatal = (e: unknown) => e instanceof Anthropic.APIError && [400, 401, 403, 404].includes(e.status ?? 0)
+
 const model = claudeModel()
 const failed: string[] = []
-for (const track of DAILY_TRACKS) {
+let stopped = false
+tracks: for (const track of DAILY_TRACKS) {
   const existing = new Set((await Promise.all(LOCALES.map((l) => readDays(l, track)))).map((days) => days.map((d) => d.date)).reduce((a, b) => a.filter((d) => b.includes(d))))
   const dates = only ? [only] : Array.from({ length: lead }, (_, i) => addDays(today, i)).filter((d) => !existing.has(d))
   for (const date of dates) {
     console.log(`${track} ${date}: ${pickLessons(track, date).join(' + ')}`)
-    const result = await generateDay(model, track, date, await recentPrompts(track, date), console.log)
+    let result: Awaited<ReturnType<typeof generateDay>>
+    try {
+      result = await generateDay(model, track, date, await recentPrompts(track, date), console.log)
+    } catch (e) {
+      failed.push(`${track} ${date}`)
+      const message = e instanceof Anthropic.APIError ? `Claude API error ${e.status}: ${e.message}` : String(e)
+      console.error(`  failed: ${message}`)
+      if (isFatal(e)) {
+        stopped = true
+        break tracks
+      }
+      continue
+    }
     if (!result.ok) {
       failed.push(`${track} ${date}`)
       console.error(`  failed:\n${result.problems.map((p) => `    - ${p}`).join('\n')}`)
@@ -97,6 +116,6 @@ for (const track of DAILY_TRACKS) {
 for (const locale of LOCALES) await writeIndex(locale, DAILY_TRACKS, today)
 
 if (failed.length) {
-  console.error(`Could not generate: ${failed.join(', ')}`)
+  console.error(`Could not generate: ${failed.join(', ')}${stopped ? ' (stopped: the API refuses every request until this is fixed)' : ''}`)
   process.exit(1)
 }
