@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { TRACK_IDS, type TrackId } from '../content/schema'
 
 /** Hash-based routes, so the static GitHub Pages site needs no server-side routing. Route names are the URL segments. */
-type TrackPage = 'track' | 'practice' | 'practice-weak' | 'challenge' | 'stats' | 'cheatsheet'
+type TrackPage = 'track' | 'practice' | 'practice-weak' | 'challenge' | 'stats' | 'cheatsheet' | 'daily'
 type LessonPage = 'lesson' | 'practice-lesson' | 'bonus'
 
 export type Route =
@@ -13,7 +13,7 @@ export type Route =
   | { name: LessonPage; lessonId: string }
   | { name: 'notFound' }
 
-const TRACK_PAGES: TrackPage[] = ['track', 'practice', 'practice-weak', 'challenge', 'stats', 'cheatsheet']
+const TRACK_PAGES: TrackPage[] = ['track', 'practice', 'practice-weak', 'challenge', 'stats', 'cheatsheet', 'daily']
 const LESSON_PAGES: LessonPage[] = ['lesson', 'practice-lesson', 'bonus']
 
 const isTrack = (s: string | undefined): s is TrackId => TRACK_IDS.some((t) => t === s)

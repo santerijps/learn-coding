@@ -16,6 +16,8 @@ export type Progress = {
   streak: { day: string; count: number } | null
   /** Best timed-challenge score per track. */
   challengeBest: Partial<Record<TrackId, number>>
+  /** Solved daily exercises: day (YYYY-MM-DD) → card ids. They don't enter the review schedule. */
+  daily: Record<string, string[]>
 }
 
 export type AttemptLog = {
@@ -28,7 +30,7 @@ export type AttemptLog = {
   override: boolean
   error?: string
   /** Where the attempt happened. Missing on attempts logged before challenges existed. */
-  mode?: 'practice' | 'challenge' | 'bonus'
+  mode?: 'practice' | 'challenge' | 'bonus' | 'daily'
   at: string
 }
 
@@ -38,7 +40,7 @@ const ATTEMPTS_KEY = 'learn-coding.attempts.v1'
 const MAX_ATTEMPTS = 5000
 
 export function emptyProgress(): Progress {
-  return { version: 1, cards: {}, lessons: {}, streak: null, challengeBest: {} }
+  return { version: 1, cards: {}, lessons: {}, streak: null, challengeBest: {}, daily: {} }
 }
 
 function read(key: string): unknown {
@@ -71,6 +73,7 @@ export function loadProgress(): Progress {
     lessons: stored.lessons ?? {},
     streak: stored.streak ?? null,
     challengeBest: stored.challengeBest ?? {},
+    daily: stored.daily ?? {},
   }
 }
 
@@ -94,6 +97,12 @@ export function resetAll() {
   } catch {
     // ignore
   }
+}
+
+/** Records a solved daily exercise. */
+export function solveDaily(daily: Progress['daily'], day: string, cardId: string): Progress['daily'] {
+  const solved = daily[day] ?? []
+  return solved.includes(cardId) ? daily : { ...daily, [day]: [...solved, cardId] }
 }
 
 // ---------- Streak ----------

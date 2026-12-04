@@ -1720,3 +1720,75 @@ main.main-wide {
 .prose th {
   background: var(--surface-2);
 }
+
+/* ---------- Daily exercises ---------- */
+
+.daily-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.daily-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.daily-head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.daily-track {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.daily-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.daily-item {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  align-items: start;
+}
+
+.daily-mark {
+  color: var(--muted);
+  text-align: center;
+}
+
+.daily-item.is-solved .daily-mark {
+  color: var(--right);
+  font-weight: 700;
+}
+
+.daily-item.is-locked {
+  color: var(--muted);
+}
+
+.daily-item.is-locked .daily-mark {
+  font-size: 0.8rem;
+  padding-top: 0.2rem;
+}
+
+.daily-meta {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.daily-panel .actions {
+  margin-top: 0;
+}

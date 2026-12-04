@@ -6,8 +6,9 @@ import { useProgress } from '../app/progress'
 import { buildRound, nextDue, unlockedCards } from '../session/buildRound'
 import { weakestRound } from '../session/weak'
 import { nextLesson } from '../session/nextLesson'
+import { dailyStatus } from '../session/daily'
 import { gradeAttempt, newCard, review } from '../srs/scheduler'
-import { bumpStreak, loadAttempts, type Progress } from '../storage/progress'
+import { bumpStreak, loadAttempts, solveDaily, type Progress } from '../storage/progress'
 import { formatDuration, formatRelative, m } from '../i18n'
 import { CardDrill, type DrillResult } from '../practice/CardDrill'
 import { NotFound } from './NotFound'
@@ -19,6 +20,8 @@ export type PracticeScope =
   | { kind: 'weak'; trackId: TrackId }
   /** A lesson's bonus exercises: free practice that never touches the review schedule. */
   | { kind: 'bonus'; lessonId: string }
+  /** Today's daily exercises whose lesson is completed. Like bonus exercises, they are never scheduled. */
+  | { kind: 'daily'; trackId: TrackId }
 
 type Round = {
   queue: DeckCard[]
@@ -47,7 +50,8 @@ const trackDeck = (trackId: TrackId) => course.deck.filter((c) => c.track === tr
  * - track: due and new cards from completed lessons first, then the soonest upcoming;
  * - lesson: that lesson's cards in the same order (works before the lesson is completed);
  * - weak: the learner's most-missed and least stable cards;
- * - bonus: all of the lesson's bonus exercises, in order.
+ * - bonus: all of the lesson's bonus exercises, in order;
+ * - daily: today's daily exercises that are unlocked, in order.
  */
 function roundCards(scope: PracticeScope, progress: Progress): DeckCard[] {
   const now = new Date()
@@ -65,6 +69,8 @@ function roundCards(scope: PracticeScope, progress: Progress): DeckCard[] {
       return weakestRound(trackDeck(scope.trackId), progress, loadAttempts())
     case 'bonus':
       return course.bonusDeck.filter((c) => c.lessonId === scope.lessonId)
+    case 'daily':
+      return (dailyStatus(course.daily, scope.trackId, progress, now)?.items ?? []).filter((i) => i.unlocked).map((i) => i.card)
   }
 }
 
@@ -75,7 +81,7 @@ function startRound(scope: PracticeScope, progress: Progress): Round {
     index: 0,
     requeued: new Set(),
     firstTry: new Map(),
-    newIds: scope.kind === 'bonus' ? new Set() : new Set(queue.filter((c) => !progress.cards[c.id]).map((c) => c.id)),
+    newIds: scope.kind === 'bonus' || scope.kind === 'daily' ? new Set() : new Set(queue.filter((c) => !progress.cards[c.id]).map((c) => c.id)),
     startedAt: Date.now(),
   }
 }
@@ -92,6 +98,9 @@ export function PracticePage({ scope }: { scope: PracticeScope }) {
   const lesson = lessonId ? track?.lessons.find((l) => l.id === lessonId) : undefined
   if (!track || (lessonId && !lesson)) return <NotFound />
   const bonus = scope.kind === 'bonus'
+  const daily = scope.kind === 'daily' ? dailyStatus(course.daily, track.id, progress) : undefined
+  /** Bonus and daily exercises are extra practice outside the review schedule. */
+  const unscheduled = bonus || scope.kind === 'daily'
 
   const title =
     scope.kind === 'lesson'
@@ -100,7 +109,9 @@ export function PracticePage({ scope }: { scope: PracticeScope }) {
         ? `${m.bonusExercises}: ${lesson!.title}`
         : scope.kind === 'weak'
           ? m.weakRound
-          : m.practice
+          : scope.kind === 'daily'
+            ? m.dailyTitle
+            : m.practice
   const back = lesson
     ? { to: href({ name: 'lesson', lessonId: lesson.id }), label: lesson.title }
     : { to: href({ name: 'track', track: track.id }), label: track.title }
@@ -111,8 +122,9 @@ export function PracticePage({ scope }: { scope: PracticeScope }) {
   }
 
   const onFinish = (card: DeckCard, r: DrillResult) => {
-    // Bonus exercises are extra practice: they never enter the review schedule.
-    if (!bonus) {
+    if (daily && r.correct) update((p) => ({ ...p, daily: solveDaily(p.daily, daily.day.date, card.id) }))
+    // Bonus and daily exercises are extra practice: they never enter the review schedule.
+    if (!unscheduled) {
       update((p) => {
         const existing = p.cards[card.id]
         const grade = gradeAttempt({
@@ -150,13 +162,25 @@ export function PracticePage({ scope }: { scope: PracticeScope }) {
   )
   const firstOpenLesson = nextLesson(track.lessons, progress)
 
-  // Nothing to practice: no completed lessons, or (weak round) nothing practiced yet.
+  // Nothing to practice: no completed lessons, (weak round) nothing practiced yet, or (daily) all locked.
   if (round.queue.length === 0) {
+    const locked = daily?.items.find((i) => !i.unlocked)
+    const lockedLesson = locked ? track.lessons.find((l) => l.id === locked.requires) : undefined
     return (
       <div className="page">
         {crumbs}
         <h1>{title}</h1>
-        <p className="lead">{bonus ? m.bonusNone : scope.kind === 'weak' ? m.weakNothingYet : m.noLessonsDone}</p>
+        <p className="lead">
+          {bonus
+            ? m.bonusNone
+            : scope.kind === 'weak'
+              ? m.weakNothingYet
+              : scope.kind === 'daily'
+                ? lockedLesson
+                  ? m.dailyLocked(lockedLesson.title)
+                  : m.dailyNone
+                : m.noLessonsDone}
+        </p>
         {firstOpenLesson && !bonus ? (
           <a className="btn btn-primary" href={href({ name: 'lesson', lessonId: firstOpenLesson.id })}>
             {m.firstLesson(firstOpenLesson.title)}
@@ -169,20 +193,21 @@ export function PracticePage({ scope }: { scope: PracticeScope }) {
   // Round finished.
   if (round.finishedAt) {
     const results = [...round.firstTry.values()]
-    const upcoming = bonus ? undefined : nextDue(unlockedCards(trackDeck(track.id), progress), progress)
+    const upcoming = unscheduled ? undefined : nextDue(unlockedCards(trackDeck(track.id), progress), progress)
     return (
       <div className="page">
         {crumbs}
         <section className="done-panel">
           <h1>{m.roundDone}</h1>
           <p className="big-stat">{m.firstTry(results.filter(Boolean).length, results.length)}</p>
+          {daily ? <p className="lead">{m.dailyDone}</p> : null}
           <p className="muted">
             {m.roundTime(formatDuration(round.finishedAt - round.startedAt))}
             {upcoming ? ` · ${m.nextReviewAt(formatRelative(upcoming))}` : ''}
           </p>
           <div className="actions">
             <button className="btn btn-primary" onClick={restart} autoFocus>
-              {bonus ? m.bonusAgain : m.newRound}
+              {unscheduled ? m.bonusAgain : m.newRound}
             </button>
             {bonus ? (
               <>
@@ -217,6 +242,7 @@ export function PracticePage({ scope }: { scope: PracticeScope }) {
       {crumbs}
       {scope.kind !== 'track' ? <p className="eyebrow">{title}</p> : null}
       {bonus && round.index === 0 ? <p className="muted small">{m.bonusIntro}</p> : null}
+      {daily && round.index === 0 ? <p className="muted small">{m.dailyIntro}</p> : null}
       <div className="round-head">
         <span>{m.cardCounter(round.index + 1, round.queue.length)}</span>
         <div className="meter" aria-hidden="true">
@@ -227,7 +253,7 @@ export function PracticePage({ scope }: { scope: PracticeScope }) {
         key={attempt}
         card={card}
         isNew={round.newIds.has(card.id) && !round.firstTry.has(card.id)}
-        bonus={bonus}
+        mode={bonus ? 'bonus' : daily ? 'daily' : 'practice'}
         onFinish={(r) => onFinish(card, r)}
       />
     </div>

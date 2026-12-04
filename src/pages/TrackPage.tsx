@@ -5,6 +5,7 @@ import { useProgress } from '../app/progress'
 import { dueCards, newCards, unlockedCards } from '../session/buildRound'
 import { nextLesson } from '../session/nextLesson'
 import { m } from '../i18n'
+import { DailyPanel } from '../practice/DailyPanel'
 
 export function TrackPage({ trackId }: { trackId: TrackId }) {
   const { progress } = useProgress()
@@ -42,6 +43,8 @@ export function TrackPage({ trackId }: { trackId: TrackId }) {
           {m.cheatSheet}
         </a>
       </div>
+
+      <DailyPanel trackId={trackId} />
 
       <h2>{m.lessons}</h2>
       <ol className="lesson-list">

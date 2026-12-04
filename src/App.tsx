@@ -30,6 +30,8 @@ function Page({ route }: { route: Route }) {
       return <PracticePage scope={{ kind: 'lesson', lessonId: route.lessonId }} />
     case 'bonus':
       return <PracticePage scope={{ kind: 'bonus', lessonId: route.lessonId }} />
+    case 'daily':
+      return <PracticePage scope={{ kind: 'daily', trackId: route.track }} />
     case 'practice-weak':
       return <PracticePage scope={{ kind: 'weak', trackId: route.track }} />
     case 'challenge':

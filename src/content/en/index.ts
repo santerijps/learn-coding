@@ -83,3 +83,4 @@ export const tracks: TrackSource[] = [
     lessons: [logic00, logic01, logic02, logic03, logic04, logic05, logic06, logic07, logic08, logic09],
   },
 ]
+export { daily } from './daily'

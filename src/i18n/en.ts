@@ -112,6 +112,17 @@ export const en: Messages = {
   bonusIntro: "More exercises like the ones in this lesson. They don't change your review schedule, so do them as often as you like.",
   bonusNone: "This lesson doesn't have bonus exercises yet.",
   bonusAgain: 'Do them again',
+
+  // Daily exercises
+  dailyTitle: 'Daily exercises',
+  dailyStart: 'Start the daily exercises',
+  dailyIntro: "Two new exercises every day. They don't change your review schedule.",
+  dailyNone: 'There are no daily exercises yet.',
+  dailyLocked: (title) => `The daily exercises unlock when you complete the lesson ${title}.`,
+  dailyLockedItem: (title) => `Unlocks after the lesson ${title}`,
+  dailySolved: 'Solved',
+  dailyDone: 'Two new exercises tomorrow.',
+  dailyNotToday: "Today's exercises aren't ready yet, so here are the latest ones.",
   backToLesson: (title) => `Back to: ${title}`,
   practiceAllLessons: 'Round from all lessons',
   stats: 'Stats',

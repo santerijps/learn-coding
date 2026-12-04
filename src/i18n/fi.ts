@@ -115,6 +115,17 @@ export const fi = {
   bonusIntro: 'Lisää samanlaisia tehtäviä kuin oppitunnilla. Ne eivät vaikuta kertausaikatauluun, joten tee niitä niin usein kuin haluat.',
   bonusNone: 'Tällä oppitunnilla ei ole vielä lisätehtäviä.',
   bonusAgain: 'Tee uudelleen',
+
+  // Daily exercises
+  dailyTitle: 'Päivän tehtävät',
+  dailyStart: 'Aloita päivän tehtävät',
+  dailyIntro: 'Kaksi uutta tehtävää joka päivä. Ne eivät vaikuta kertausaikatauluun.',
+  dailyNone: 'Päivän tehtäviä ei ole vielä.',
+  dailyLocked: (title: string) => `Päivän tehtävät avautuvat, kun olet suorittanut oppitunnin ${title}.`,
+  dailyLockedItem: (title: string) => `Avautuu oppitunnin ${title} jälkeen`,
+  dailySolved: 'Ratkaistu',
+  dailyDone: 'Huomenna vuorossa on kaksi uutta tehtävää.',
+  dailyNotToday: 'Tämän päivän tehtävät eivät ole vielä valmiina, joten tässä ovat edelliset.',
   backToLesson: (title: string) => `Takaisin: ${title}`,
   practiceAllLessons: 'Pikakierros kaikista oppitunneista',
   stats: 'Tilastot',

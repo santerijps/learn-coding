@@ -5,6 +5,8 @@ import { dueCards, newCards, unlockedCards } from '../session/buildRound'
 import { currentStreak, emptyProgress, loadAttempts, localDay, resetAll } from '../storage/progress'
 import { nextLesson } from '../session/nextLesson'
 import { m } from '../i18n'
+import { DAILY_TRACKS } from '../content/daily'
+import { DailyPanel } from '../practice/DailyPanel'
 
 export function HomePage() {
   const { progress, replace } = useProgress()
@@ -33,6 +35,10 @@ export function HomePage() {
         <p className="lead">{m.tagline}</p>
         {streak > 0 ? <p className="streak">🔥 {m.streak(streak)}</p> : null}
       </header>
+
+      {DAILY_TRACKS.map((t) => (
+        <DailyPanel key={t} trackId={t} showTrack />
+      ))}
 
       <div className="tracks">
         {course.tracks.map((track) => {
