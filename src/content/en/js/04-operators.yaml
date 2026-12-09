@@ -254,3 +254,55 @@ bonus:
     solution: |
       const withTip = bill * 1.2;
       const perPerson = withTip / people;
+  - id: js-bonus-times-assign
+    prompt: Double the variable `size` using the `*=` operator.
+    check: test
+    setup: |
+      let size = 3;
+    examples:
+      - { code: 'size', result: '6' }
+    solution: |
+      size *= 2;
+  - id: js-bonus-decrement
+    prompt: Decrease the variable `lives` by one in the shortest possible way.
+    check: match
+    solution: |
+      lives--;
+    accepted:
+      - '--lives;'
+  - id: js-bonus-strict-equal
+    prompt: Create a constant `same` that tells whether `a` and `b` are equal. Use strict comparison.
+    check: test
+    setup: |
+      const a = 10;
+      const b = "10";
+    examples:
+      - { code: 'same', result: 'false' }
+    solution: |
+      const same = a === b;
+  - id: js-bonus-discount-or
+    prompt: Create a constant `getsDiscount` that is true when `isStudent` is true **or** `age` is at least 65.
+    check: test
+    setup: |
+      const isStudent = false;
+      const age = 70;
+    examples:
+      - { code: 'getsDiscount', result: 'true' }
+    solution: |
+      const getsDiscount = isStudent || age >= 65;
+  - id: js-bonus-ops-hours-minutes
+    prompt: 'The string `minutesText` contains a duration in minutes. Split it into whole `hours` and the `minutes` left over.'
+    steps:
+      - 'Create a constant `total` with the value `Number(minutesText)`.'
+      - 'Create a constant `minutes` with the value `total % 60` (the remainder).'
+      - 'Create a constant `hours` with the value `(total - minutes) / 60`.'
+    check: test
+    setup: |
+      const minutesText = "200";
+    examples:
+      - { code: 'hours', result: '3' }
+      - { code: 'minutes', result: '20' }
+    solution: |
+      const total = Number(minutesText);
+      const minutes = total % 60;
+      const hours = (total - minutes) / 60;

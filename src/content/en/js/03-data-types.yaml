@@ -248,3 +248,62 @@ bonus:
       - { code: 'label', result: '"3 items"' }
     solution: |
       const label = count + " items";
+  - id: js-bonus-typeof-text
+    prompt: Store the type of the variable `price` in a constant `type` using the `typeof` operator.
+    check: test
+    setup: |
+      const price = "4.95";
+    examples:
+      - { code: 'type', result: '"string"' }
+    solution: |
+      const type = typeof price;
+  - id: js-bonus-is-nan-input
+    prompt: Store in a constant `isInvalid` whether `Number(input)` is NaN. Use `Number.isNaN`.
+    check: test
+    setup: |
+      const input = "12abc";
+    examples:
+      - { code: 'isInvalid', result: 'true' }
+    solution: |
+      const isInvalid = Number.isNaN(Number(input));
+  - id: js-bonus-empty-values
+    prompt: Create a constant `isLoggedIn` whose value is false, a constant `user` whose value is `null`, and a variable `lastLogin` without giving it a value.
+    check: test
+    examples:
+      - { code: 'isLoggedIn', result: 'false' }
+      - { code: 'user', result: 'null' }
+      - { code: 'lastLogin', result: 'undefined' }
+    solution: |
+      const isLoggedIn = false;
+      const user = null;
+      let lastLogin;
+  - id: js-bonus-string-plus-trap
+    prompt: '`a` is a string and `b` a number. Create a constant `joined` that is `a + b` as it is, and a constant `sum` that adds them as numbers.'
+    steps:
+      - 'Create a constant `joined` with the value `a + b`. Because `a` is a string, `+` joins the text.'
+      - 'Create a constant `sum` with the value `Number(a) + b`.'
+    check: test
+    setup: |
+      const a = "5";
+      const b = 3;
+    examples:
+      - { code: 'joined', result: '"53"' }
+      - { code: 'sum', result: '8' }
+    solution: |
+      const joined = a + b;
+      const sum = Number(a) + b;
+  - id: js-bonus-types-total-label
+    prompt: 'The string `countText` contains a quantity. Create a constant `total` that is the quantity times `price`, and a constant `label` that joins `"Total: "` and `total` with `+`.'
+    steps:
+      - 'Create a constant `total` with the value `Number(countText) * price`.'
+      - 'Create a constant `label` with the value `"Total: " + total`.'
+    check: test
+    setup: |
+      const countText = "4";
+      const price = 2.5;
+    examples:
+      - { code: 'total', result: '10' }
+      - { code: 'label', result: '"Total: 10"' }
+    solution: |
+      const total = Number(countText) * price;
+      const label = "Total: " + total;

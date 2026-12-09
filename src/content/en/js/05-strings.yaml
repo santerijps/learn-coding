@@ -246,3 +246,57 @@ bonus:
       - { code: 'slug', result: '"learn-to-code"' }
     solution: |
       const slug = title.trim().toLowerCase().replaceAll(" ", "-");
+  - id: js-bonus-includes-at
+    prompt: Check whether `email` contains the character `"@"` and store the result in a constant `hasAt`.
+    check: test
+    setup: |
+      const email = "ada@example.com";
+    examples:
+      - { code: 'hasAt', result: 'true' }
+    solution: |
+      const hasAt = email.includes("@");
+  - id: js-bonus-str-date-dots
+    prompt: 'Create a constant `dotted` from `date` where every `-` is replaced with `.`.'
+    check: test
+    setup: |
+      const date = "2026-12-09";
+    examples:
+      - { code: 'dotted', result: '"2026.12.09"' }
+    solution: |
+      const dotted = date.replaceAll("-", ".");
+  - id: js-bonus-str-chars-left
+    prompt: 'A message can be at most 280 characters long. Create a constant `charsLeft` that tells how many characters are still left after `message`.'
+    check: test
+    setup: |
+      const message = "Hello world";
+    examples:
+      - { code: 'charsLeft', result: '269' }
+    solution: |
+      const charsLeft = 280 - message.length;
+  - id: js-bonus-str-capitalize
+    prompt: 'Create a constant `capitalized` that is `word` with its first letter in upper case.'
+    steps:
+      - 'Take the first letter `word[0]` and convert it to upper case with `.toUpperCase()`.'
+      - 'Take the rest of the word with `word.slice(1, word.length)`.'
+      - 'Join them with `+` and store the result in a constant `capitalized`.'
+    check: test
+    setup: |
+      const word = "helsinki";
+    examples:
+      - { code: 'capitalized', result: '"Helsinki"' }
+    solution: |
+      const capitalized = word[0].toUpperCase() + word.slice(1, word.length);
+  - id: js-bonus-str-search-any-case
+    prompt: 'Create a constant `found` that is true when `sentence` contains `search`, no matter whether the letters are upper or lower case.'
+    steps:
+      - 'Convert `sentence` to lower case with `.toLowerCase()`.'
+      - 'Convert `search` to lower case too.'
+      - 'Check with `.includes()` whether the first contains the second.'
+    check: test
+    setup: |
+      const sentence = "I Love JavaScript";
+      const search = "javascript";
+    examples:
+      - { code: 'found', result: 'true' }
+    solution: |
+      const found = sentence.toLowerCase().includes(search.toLowerCase());

@@ -361,3 +361,83 @@ bonus:
       } else {
         console.log("OK");
       }
+  - id: js-bonus-if-overdrawn
+    prompt: Print `Overdrawn` if `balance` is below zero.
+    steps:
+      - 'If `balance` is less than `0`, print `"Overdrawn"`.'
+    check: test
+    setup: |
+      const balance = -20;
+    output: |
+      Overdrawn
+    solution: |
+      if (balance < 0) {
+        console.log("Overdrawn");
+      }
+  - id: js-bonus-ternary-parity
+    prompt: 'Create a constant `parity` with the ternary operator: `"even"` if `number` is even, otherwise `"odd"`.'
+    steps:
+      - 'The condition is `number % 2 === 0`.'
+      - 'When it is true, the value is `"even"`; otherwise `"odd"`.'
+    check: test
+    setup: |
+      const number = 10;
+    examples:
+      - { code: 'parity', result: '"even"' }
+    solution: |
+      const parity = number % 2 === 0 ? "even" : "odd";
+  - id: js-bonus-or-default-city
+    prompt: 'Create a constant `city` whose value is `input` if it is truthy, and `"Unknown"` otherwise.'
+    check: test
+    setup: |
+      const input = "";
+    examples:
+      - { code: 'city', result: '"Unknown"' }
+    solution: |
+      const city = input || "Unknown";
+  - id: js-bonus-if-fizzbuzz
+    prompt: 'Set the variable `result` to `"FizzBuzz"` if `number` is divisible by both 3 and 5, `"Fizz"` if only by 3, `"Buzz"` if only by 5, and to `number` otherwise.'
+    steps:
+      - 'Create a variable `result` with `let`.'
+      - 'If `number % 3` is `0` **and** `number % 5` is `0`, set `result` to `"FizzBuzz"`.'
+      - 'Else, if `number % 3` is `0`, set `result` to `"Fizz"`.'
+      - 'Else, if `number % 5` is `0`, set `result` to `"Buzz"`.'
+      - 'Otherwise, set `result` to `number`.'
+    check: test
+    setup: |
+      const number = 15;
+    examples:
+      - { code: 'result', result: '"FizzBuzz"' }
+    hint: Check "both" first. Only the first true branch runs, so if `"Fizz"` came first, 15 would never reach `"FizzBuzz"`.
+    solution: |
+      let result;
+      if (number % 3 === 0 && number % 5 === 0) {
+        result = "FizzBuzz";
+      } else if (number % 3 === 0) {
+        result = "Fizz";
+      } else if (number % 5 === 0) {
+        result = "Buzz";
+      } else {
+        result = number;
+      }
+  - id: js-bonus-if-shipping
+    prompt: 'The string `cartText` contains the cart total. Shipping is free for members or when the total is at least 50, and `5` otherwise. Create a constant `toPay` that is the total plus shipping.'
+    steps:
+      - 'Create a constant `total` with the value `Number(cartText)`.'
+      - 'Create a variable `shipping` with `let` and give it the value `5`.'
+      - 'If `isMember` is true **or** `total` is at least `50`, set `shipping` to `0`.'
+      - 'Create a constant `toPay` with the value `total + shipping`.'
+    check: test
+    setup: |
+      const cartText = "35";
+      const isMember = false;
+    examples:
+      - { code: 'shipping', result: '5' }
+      - { code: 'toPay', result: '40' }
+    solution: |
+      const total = Number(cartText);
+      let shipping = 5;
+      if (isMember || total >= 50) {
+        shipping = 0;
+      }
+      const toPay = total + shipping;

@@ -258,3 +258,80 @@ bonus:
     solution: |
       const half = total / 2;
       console.log(half);
+  - id: js-bonus-const-two-strings
+    prompt: 'Create constants `firstName` (`"Ada"`) and `lastName` (`"Lovelace"`).'
+    check: test
+    examples:
+      - { code: 'firstName', result: '"Ada"' }
+      - { code: 'lastName', result: '"Lovelace"' }
+    tests:
+      - '__isConst(() => { firstName = "x"; })'
+      - '__isConst(() => { lastName = "x"; })'
+    solution: |
+      const firstName = "Ada";
+      const lastName = "Lovelace";
+  - id: js-bonus-let-balance
+    prompt: Create a variable `balance` with the value `50`. Deposit `20` into it, then withdraw `35`.
+    steps:
+      - 'Create a variable `balance` with `let` and give it the value `50`.'
+      - 'Set `balance` to `balance + 20`.'
+      - 'Set `balance` to `balance - 35`.'
+    check: test
+    examples:
+      - { code: 'balance', result: '35' }
+    solution: |
+      let balance = 50;
+      balance = balance + 20;
+      balance = balance - 35;
+  - id: js-bonus-swap-names
+    prompt: Swap the values of the variables `first` and `second` using a temporary variable.
+    steps:
+      - 'Store the value of `first` in a constant `temp`.'
+      - 'Set `first` to the value of `second`.'
+      - 'Set `second` to the value of `temp`.'
+    check: test
+    setup: |
+      let first = "Ada";
+      let second = "Grace";
+    examples:
+      - { code: 'first', result: '"Grace"' }
+      - { code: 'second', result: '"Ada"' }
+    solution: |
+      const temp = first;
+      first = second;
+      second = temp;
+  - id: js-bonus-const-minutes-log
+    prompt: 'Create a constant `hours` (3) and a constant `minutes` that is the same time in minutes, then print `Minutes: 180`.'
+    steps:
+      - 'Create a constant `hours` with the value `3`.'
+      - 'Create a constant `minutes` with the value `hours * 60`.'
+      - 'Print the text `"Minutes:"` and `minutes` with one `console.log`, separated by a comma.'
+    check: test
+    examples:
+      - { code: 'hours', result: '3' }
+      - { code: 'minutes', result: '180' }
+    output: |
+      Minutes: 180
+    solution: |
+      const hours = 3;
+      const minutes = hours * 60;
+      console.log("Minutes:", minutes);
+  - id: js-bonus-vars-average
+    prompt: Create a constant `average` that is the average of `a`, `b` and `c`, and print it.
+    steps:
+      - 'Add up `a`, `b` and `c` inside parentheses.'
+      - 'Divide the sum by `3` and store it in a constant `average`.'
+      - 'Print `average`.'
+    check: test
+    setup: |
+      const a = 4;
+      const b = 8;
+      const c = 9;
+    examples:
+      - { code: 'average', result: '7' }
+    output: |
+      7
+    hint: Without parentheses, `a + b + c / 3` divides only `c`, because division is done before addition.
+    solution: |
+      const average = (a + b + c) / 3;
+      console.log(average);

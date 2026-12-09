@@ -361,3 +361,83 @@ bonus:
       } else {
         console.log("OK");
       }
+  - id: js-bonus-if-overdrawn
+    prompt: Tulosta `Tili miinuksella`, jos `saldo` on alle nollan.
+    steps:
+      - 'Jos `saldo` on pienempi kuin `0`, tulosta `"Tili miinuksella"`.'
+    check: test
+    setup: |
+      const saldo = -20;
+    output: |
+      Tili miinuksella
+    solution: |
+      if (saldo < 0) {
+        console.log("Tili miinuksella");
+      }
+  - id: js-bonus-ternary-parity
+    prompt: 'Luo vakio `tyyppi` ternary-operaattorilla: `"parillinen"`, jos `luku` on parillinen, muuten `"pariton"`.'
+    steps:
+      - 'Ehto on `luku % 2 === 0`.'
+      - 'Kun ehto on tosi, arvo on `"parillinen"`; muuten `"pariton"`.'
+    check: test
+    setup: |
+      const luku = 10;
+    examples:
+      - { code: 'tyyppi', result: '"parillinen"' }
+    solution: |
+      const tyyppi = luku % 2 === 0 ? "parillinen" : "pariton";
+  - id: js-bonus-or-default-city
+    prompt: 'Luo vakio `kaupunki`, jonka arvo on `syote`, jos se on truthy, ja muuten `"Tuntematon"`.'
+    check: test
+    setup: |
+      const syote = "";
+    examples:
+      - { code: 'kaupunki', result: '"Tuntematon"' }
+    solution: |
+      const kaupunki = syote || "Tuntematon";
+  - id: js-bonus-if-fizzbuzz
+    prompt: 'Aseta muuttujan `tulos` arvoksi `"FizzBuzz"`, jos `luku` on jaollinen sekä 3:lla että 5:llä, `"Fizz"`, jos vain 3:lla, `"Buzz"`, jos vain 5:llä, ja muuten `luku`.'
+    steps:
+      - 'Luo `let`-muuttuja `tulos`.'
+      - 'Jos `luku % 3` on `0` **ja** `luku % 5` on `0`, aseta `tulos`-muuttujan arvoksi `"FizzBuzz"`.'
+      - 'Muuten, jos `luku % 3` on `0`, aseta arvoksi `"Fizz"`.'
+      - 'Muuten, jos `luku % 5` on `0`, aseta arvoksi `"Buzz"`.'
+      - 'Muuten aseta arvoksi `luku`.'
+    check: test
+    setup: |
+      const luku = 15;
+    examples:
+      - { code: 'tulos', result: '"FizzBuzz"' }
+    hint: Tarkista ensin, onko luku jaollinen molemmilla. Vain ensimmäinen tosi haara suoritetaan, joten jos `"Fizz"` tarkistettaisiin ensin, 15 ei koskaan päätyisi `"FizzBuzz"`-haaraan.
+    solution: |
+      let tulos;
+      if (luku % 3 === 0 && luku % 5 === 0) {
+        tulos = "FizzBuzz";
+      } else if (luku % 3 === 0) {
+        tulos = "Fizz";
+      } else if (luku % 5 === 0) {
+        tulos = "Buzz";
+      } else {
+        tulos = luku;
+      }
+  - id: js-bonus-if-shipping
+    prompt: 'Merkkijonossa `koriTeksti` on ostoskorin summa. Toimitus on ilmainen jäsenille tai kun summa on vähintään 50, ja muuten se maksaa `5`. Luo vakio `maksettava`, joka on summa plus toimitus.'
+    steps:
+      - 'Luo vakio `summa`, jonka arvo on `Number(koriTeksti)`.'
+      - 'Luo `let`-muuttuja `toimitus` ja anna sille arvo `5`.'
+      - 'Jos `onJasen` on tosi **tai** `summa` on vähintään `50`, aseta `toimitus`-muuttujan arvoksi `0`.'
+      - 'Luo vakio `maksettava`, jonka arvo on `summa + toimitus`.'
+    check: test
+    setup: |
+      const koriTeksti = "35";
+      const onJasen = false;
+    examples:
+      - { code: 'toimitus', result: '5' }
+      - { code: 'maksettava', result: '40' }
+    solution: |
+      const summa = Number(koriTeksti);
+      let toimitus = 5;
+      if (onJasen || summa >= 50) {
+        toimitus = 0;
+      }
+      const maksettava = summa + toimitus;

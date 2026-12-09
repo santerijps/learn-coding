@@ -248,3 +248,62 @@ bonus:
       - { code: 'kuvaus', result: '"3 tuotetta"' }
     solution: |
       const kuvaus = maara + " tuotetta";
+  - id: js-bonus-typeof-text
+    prompt: Tallenna muuttujan `hinta` tyyppi vakioon `tyyppi` `typeof`-operaattorilla.
+    check: test
+    setup: |
+      const hinta = "4.95";
+    examples:
+      - { code: 'tyyppi', result: '"string"' }
+    solution: |
+      const tyyppi = typeof hinta;
+  - id: js-bonus-is-nan-input
+    prompt: Tallenna vakioon `virheellinen` tieto siitä, onko `Number(syote)` NaN. Käytä `Number.isNaN`-funktiota.
+    check: test
+    setup: |
+      const syote = "12abc";
+    examples:
+      - { code: 'virheellinen', result: 'true' }
+    solution: |
+      const virheellinen = Number.isNaN(Number(syote));
+  - id: js-bonus-empty-values
+    prompt: Luo vakio `kirjautunut`, jonka arvo on epätosi, vakio `kayttaja`, jonka arvo on `null`, ja muuttuja `viimeksi` antamatta sille arvoa.
+    check: test
+    examples:
+      - { code: 'kirjautunut', result: 'false' }
+      - { code: 'kayttaja', result: 'null' }
+      - { code: 'viimeksi', result: 'undefined' }
+    solution: |
+      const kirjautunut = false;
+      const kayttaja = null;
+      let viimeksi;
+  - id: js-bonus-string-plus-trap
+    prompt: '`a` on merkkijono ja `b` luku. Luo vakio `yhdistetty`, joka on sellaisenaan `a + b`, ja vakio `summa`, joka laskee ne yhteen lukuina.'
+    steps:
+      - 'Luo vakio `yhdistetty`, jonka arvo on `a + b`. Koska `a` on merkkijono, `+` yhdistää tekstit.'
+      - 'Luo vakio `summa`, jonka arvo on `Number(a) + b`.'
+    check: test
+    setup: |
+      const a = "5";
+      const b = 3;
+    examples:
+      - { code: 'yhdistetty', result: '"53"' }
+      - { code: 'summa', result: '8' }
+    solution: |
+      const yhdistetty = a + b;
+      const summa = Number(a) + b;
+  - id: js-bonus-types-total-label
+    prompt: 'Merkkijonossa `maaraTeksti` on kappalemäärä. Luo vakio `yhteensa`, joka on määrä kertaa `hinta`, ja vakio `kuvaus`, joka yhdistää tekstin `"Yhteensä: "` ja `yhteensa`-arvon `+`-operaattorilla.'
+    steps:
+      - 'Luo vakio `yhteensa`, jonka arvo on `Number(maaraTeksti) * hinta`.'
+      - 'Luo vakio `kuvaus`, jonka arvo on `"Yhteensä: " + yhteensa`.'
+    check: test
+    setup: |
+      const maaraTeksti = "4";
+      const hinta = 2.5;
+    examples:
+      - { code: 'yhteensa', result: '10' }
+      - { code: 'kuvaus', result: '"Yhteensä: 10"' }
+    solution: |
+      const yhteensa = Number(maaraTeksti) * hinta;
+      const kuvaus = "Yhteensä: " + yhteensa;

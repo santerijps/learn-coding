@@ -246,3 +246,57 @@ bonus:
       - { code: 'polku', result: '"opi-koodaamaan"' }
     solution: |
       const polku = otsikko.trim().toLowerCase().replaceAll(" ", "-");
+  - id: js-bonus-includes-at
+    prompt: Tarkista, onko merkkijonossa `sahkoposti` merkki `"@"`, ja tallenna tulos vakioon `onAt`.
+    check: test
+    setup: |
+      const sahkoposti = "ada@example.com";
+    examples:
+      - { code: 'onAt', result: 'true' }
+    solution: |
+      const onAt = sahkoposti.includes("@");
+  - id: js-bonus-str-date-dots
+    prompt: 'Luo merkkijonosta `pvm` vakio `pisteilla`, jossa jokainen `-` on korvattu pisteellä `.`.'
+    check: test
+    setup: |
+      const pvm = "2026-12-09";
+    examples:
+      - { code: 'pisteilla', result: '"2026.12.09"' }
+    solution: |
+      const pisteilla = pvm.replaceAll("-", ".");
+  - id: js-bonus-str-chars-left
+    prompt: 'Viestissä saa olla enintään 280 merkkiä. Luo vakio `jaljella`, joka kertoo, montako merkkiä viestin `viesti` jälkeen on vielä jäljellä.'
+    check: test
+    setup: |
+      const viesti = "Hei maailma";
+    examples:
+      - { code: 'jaljella', result: '269' }
+    solution: |
+      const jaljella = 280 - viesti.length;
+  - id: js-bonus-str-capitalize
+    prompt: 'Luo vakio `isolla`, joka on `sana` niin, että sen ensimmäinen kirjain on iso.'
+    steps:
+      - 'Ota ensimmäinen kirjain `sana[0]` ja muuta se isoksi metodilla `.toUpperCase()`.'
+      - 'Ota loput sanasta: `sana.slice(1, sana.length)`.'
+      - 'Yhdistä ne `+`-operaattorilla ja tallenna tulos vakioon `isolla`.'
+    check: test
+    setup: |
+      const sana = "helsinki";
+    examples:
+      - { code: 'isolla', result: '"Helsinki"' }
+    solution: |
+      const isolla = sana[0].toUpperCase() + sana.slice(1, sana.length);
+  - id: js-bonus-str-search-any-case
+    prompt: 'Luo vakio `loytyi`, joka on tosi, kun merkkijonossa `lause` on hakusana `haku` riippumatta siitä, ovatko kirjaimet isoja vai pieniä.'
+    steps:
+      - 'Muuta `lause` pieniksi kirjaimiksi metodilla `.toLowerCase()`.'
+      - 'Muuta myös `haku` pieniksi kirjaimiksi.'
+      - 'Tarkista `.includes()`-metodilla, sisältääkö ensimmäinen jälkimmäisen.'
+    check: test
+    setup: |
+      const lause = "Opin JavaScriptiä";
+      const haku = "javascript";
+    examples:
+      - { code: 'loytyi', result: 'true' }
+    solution: |
+      const loytyi = lause.toLowerCase().includes(haku.toLowerCase());
