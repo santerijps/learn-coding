@@ -254,3 +254,55 @@ bonus:
     solution: |
       const tipinKanssa = lasku * 1.2;
       const henkea = tipinKanssa / henkilot;
+  - id: js-bonus-times-assign
+    prompt: Kaksinkertaista muuttujan `koko` arvo käyttäen operaattoria `*=`.
+    check: test
+    setup: |
+      let koko = 3;
+    examples:
+      - { code: 'koko', result: '6' }
+    solution: |
+      koko *= 2;
+  - id: js-bonus-decrement
+    prompt: Vähennä muuttujan `elamat` arvoa yhdellä mahdollisimman lyhyesti.
+    check: match
+    solution: |
+      elamat--;
+    accepted:
+      - '--elamat;'
+  - id: js-bonus-strict-equal
+    prompt: Luo vakio `samat`, joka kertoo, ovatko `a` ja `b` yhtä suuret. Käytä tiukkaa vertailua.
+    check: test
+    setup: |
+      const a = 10;
+      const b = "10";
+    examples:
+      - { code: 'samat', result: 'false' }
+    solution: |
+      const samat = a === b;
+  - id: js-bonus-discount-or
+    prompt: Luo vakio `saaAlennuksen`, joka on tosi, kun `onOpiskelija` on tosi **tai** `ika` on vähintään 65.
+    check: test
+    setup: |
+      const onOpiskelija = false;
+      const ika = 70;
+    examples:
+      - { code: 'saaAlennuksen', result: 'true' }
+    solution: |
+      const saaAlennuksen = onOpiskelija || ika >= 65;
+  - id: js-bonus-ops-hours-minutes
+    prompt: 'Merkkijonossa `minuuttiTeksti` on kesto minuutteina. Jaa se kokonaisiin tunteihin `tunnit` ja jäljelle jääviin minuutteihin `minuutit`.'
+    steps:
+      - 'Luo vakio `yhteensa`, jonka arvo on `Number(minuuttiTeksti)`.'
+      - 'Luo vakio `minuutit`, jonka arvo on `yhteensa % 60` (jakojäännös).'
+      - 'Luo vakio `tunnit`, jonka arvo on `(yhteensa - minuutit) / 60`.'
+    check: test
+    setup: |
+      const minuuttiTeksti = "200";
+    examples:
+      - { code: 'tunnit', result: '3' }
+      - { code: 'minuutit', result: '20' }
+    solution: |
+      const yhteensa = Number(minuuttiTeksti);
+      const minuutit = yhteensa % 60;
+      const tunnit = (yhteensa - minuutit) / 60;

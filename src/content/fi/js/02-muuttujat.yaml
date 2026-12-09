@@ -258,3 +258,80 @@ bonus:
     solution: |
       const puolet = yhteensa / 2;
       console.log(puolet);
+  - id: js-bonus-const-two-strings
+    prompt: 'Luo vakiot `etunimi` (`"Ada"`) ja `sukunimi` (`"Lovelace"`).'
+    check: test
+    examples:
+      - { code: 'etunimi', result: '"Ada"' }
+      - { code: 'sukunimi', result: '"Lovelace"' }
+    tests:
+      - '__isConst(() => { etunimi = "x"; })'
+      - '__isConst(() => { sukunimi = "x"; })'
+    solution: |
+      const etunimi = "Ada";
+      const sukunimi = "Lovelace";
+  - id: js-bonus-let-balance
+    prompt: Luo muuttuja `saldo` arvolla `50`. Tallenna tilille `20` ja nosta sitten `35`.
+    steps:
+      - 'Luo `let`-muuttuja `saldo` ja anna sille arvo `50`.'
+      - 'Aseta `saldo`-muuttujan arvoksi `saldo + 20`.'
+      - 'Aseta `saldo`-muuttujan arvoksi `saldo - 35`.'
+    check: test
+    examples:
+      - { code: 'saldo', result: '35' }
+    solution: |
+      let saldo = 50;
+      saldo = saldo + 20;
+      saldo = saldo - 35;
+  - id: js-bonus-swap-names
+    prompt: Vaihda muuttujien `eka` ja `toka` arvot keskenään apumuuttujan avulla.
+    steps:
+      - 'Tallenna `eka`-muuttujan arvo vakioon `apu`.'
+      - 'Aseta `eka`-muuttujan arvoksi `toka`.'
+      - 'Aseta `toka`-muuttujan arvoksi `apu`.'
+    check: test
+    setup: |
+      let eka = "Ada";
+      let toka = "Grace";
+    examples:
+      - { code: 'eka', result: '"Grace"' }
+      - { code: 'toka', result: '"Ada"' }
+    solution: |
+      const apu = eka;
+      eka = toka;
+      toka = apu;
+  - id: js-bonus-const-minutes-log
+    prompt: 'Luo vakio `tunnit` (3) ja vakio `minuutit`, joka on sama aika minuutteina, ja tulosta `Minuutteja: 180`.'
+    steps:
+      - 'Luo vakio `tunnit`, jonka arvo on `3`.'
+      - 'Luo vakio `minuutit`, jonka arvo on `tunnit * 60`.'
+      - 'Tulosta teksti `"Minuutteja:"` ja `minuutit` samalla `console.log`-kutsulla pilkulla erotettuina.'
+    check: test
+    examples:
+      - { code: 'tunnit', result: '3' }
+      - { code: 'minuutit', result: '180' }
+    output: |
+      Minuutteja: 180
+    solution: |
+      const tunnit = 3;
+      const minuutit = tunnit * 60;
+      console.log("Minuutteja:", minuutit);
+  - id: js-bonus-vars-average
+    prompt: Luo vakio `keskiarvo`, joka on lukujen `a`, `b` ja `c` keskiarvo, ja tulosta se.
+    steps:
+      - 'Laske `a`, `b` ja `c` yhteen sulkeiden sisällä.'
+      - 'Jaa summa `3`:lla ja tallenna se vakioon `keskiarvo`.'
+      - 'Tulosta `keskiarvo`.'
+    check: test
+    setup: |
+      const a = 4;
+      const b = 8;
+      const c = 9;
+    examples:
+      - { code: 'keskiarvo', result: '7' }
+    output: |
+      7
+    hint: Ilman sulkeita `a + b + c / 3` jakaa vain `c`:n, koska jakolasku lasketaan ennen yhteenlaskua.
+    solution: |
+      const keskiarvo = (a + b + c) / 3;
+      console.log(keskiarvo);
