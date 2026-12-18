@@ -1,5 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 import { Glob } from 'bun'
+import { mkdtempSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { courses } from '../src/content'
 import type { DeckCard } from '../src/content/schema'
 import { matches, normalize } from '../src/check/normalize'
@@ -17,7 +20,8 @@ const locales = Object.keys(courses) as (keyof typeof courses)[]
 
 // Python cards run in one python3 process up front: model answer and empty answer for each.
 const dailyCards = (l: (typeof locales)[number]) => courses[l].daily.flatMap((d) => d.exercises.map((e) => e.card))
-const pythonCards = locales.flatMap((l) => [...courses[l].deck, ...courses[l].bonusDeck, ...dailyCards(l)].filter((c): c is Extract<DeckCard, { check: 'test' }> => c.check === 'test' && c.language === 'python').map((c) => ({ l, c })))
+const projectCards = (l: (typeof locales)[number]) => courses[l].projects.flatMap((p) => p.milestones.flatMap((ms) => (ms.card ? [ms.card] : [])))
+const pythonCards = locales.flatMap((l) => [...courses[l].deck, ...courses[l].bonusDeck, ...dailyCards(l), ...projectCards(l)].filter((c): c is Extract<DeckCard, { check: 'test' }> => c.check === 'test' && c.language === 'python').map((c) => ({ l, c })))
 const pythonRuns = runPythonBatch(
   pythonCards.flatMap(({ c }) => {
     const tests = cardTests(c, 'python')
@@ -45,6 +49,18 @@ describe('languages', () => {
           bonus: lesson.bonus.map((c) => `${c.id}:${c.check}`),
           exercises: lesson.exercises.map((e) => e.type),
         })),
+      }))
+    for (const l of locales) expect(shape(l)).toEqual(shape('fi'))
+  })
+
+  test('every language has the same projects and milestones', () => {
+    const shape = (l: (typeof locales)[number]) =>
+      courses[l].projects.map((p) => ({
+        track: p.track,
+        id: p.id,
+        requires: p.requires,
+        helpers: p.helpers.length,
+        milestones: p.milestones.map((ms) => `${ms.id}:${ms.card?.check ?? '-'}:${ms.input.length}:${ms.checklist.length}`),
       }))
     for (const l of locales) expect(shape(l)).toEqual(shape('fi'))
   })
@@ -150,4 +166,57 @@ for (const locale of locales) {
       })
     }
   })
+}
+
+/** Replaces Math.random with a seeded generator, so a project's shuffled output is the same on every run. */
+const SEEDED_RANDOM = 'let s = 1;\nMath.random = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };\n'
+/** Trailing spaces don't show in a terminal (and editors strip them), so outputs are compared without them. */
+const lines = (s: string) => s.trimEnd().split('\n').map((l) => l.trimEnd())
+
+for (const locale of locales) {
+  const course = courses[locale]
+
+  test(`${locale}: every project file is listed in its index`, () => {
+    const files = [...new Glob('*/*.yaml').scanSync(`src/content/${locale}/projects`)]
+    for (const track of course.tracks) {
+      const count = files.filter((f) => f.startsWith(`${track.id}/`) || f.startsWith(`${track.id}\\`)).length
+      expect([track.id, course.projects.filter((p) => p.track === track.id).length]).toEqual([track.id, count])
+    }
+  })
+
+  for (const project of course.projects) {
+    describe(`${locale}: ${project.id}`, () => {
+      for (const ms of project.milestones) {
+        if (ms.card) {
+          const card = ms.card
+          test(`${ms.id}: model answer passes`, async () => {
+            const r = await run(locale, card, 'solution')
+            expect(r).toEqual({ ok: true, results: cardTests(card, card.language).map(() => true) })
+          })
+          test(`${ms.id}: empty answer fails`, async () => {
+            const r = await run(locale, card, 'empty')
+            expect(r.ok && r.results.every(Boolean)).toBe(false)
+          })
+          test(`${ms.id}: the model answer is in the project file`, () => {
+            expect(ms.file.includes(card.solution)).toBe(true)
+          })
+        }
+        if (ms.output !== undefined) {
+          test(`${ms.id}: the project file runs and prints the expected output`, () => {
+            const dir = mkdtempSync(join(tmpdir(), 'project-'))
+            writeFileSync(join(dir, project.file), ms.file)
+            for (const h of project.helpers) writeFileSync(join(dir, h.name), h.code)
+            writeFileSync(join(dir, 'seed.mjs'), SEEDED_RANDOM)
+            const proc = Bun.spawnSync([process.execPath, '--preload', './seed.mjs', project.file], {
+              cwd: dir,
+              stdin: Buffer.from(ms.input.map((i) => `${i}\n`).join('')),
+              timeout: 10_000,
+            })
+            expect(proc.stderr.toString()).toBe('')
+            expect(lines(proc.stdout.toString())).toEqual(lines(ms.output!))
+          })
+        }
+      }
+    })
+  }
 }

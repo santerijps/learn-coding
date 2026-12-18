@@ -11,6 +11,8 @@ export type Route =
   | { name: 'welcome' }
   | { name: TrackPage; track: TrackId }
   | { name: LessonPage; lessonId: string }
+  | { name: 'project'; projectId: string }
+  | { name: 'milestone'; milestoneId: string }
   | { name: 'notFound' }
 
 const TRACK_PAGES: TrackPage[] = ['track', 'practice', 'practice-weak', 'challenge', 'stats', 'cheatsheet', 'daily']
@@ -26,6 +28,8 @@ export function parseRoute(hash: string): Route {
   if (trackPage && isTrack(arg)) return { name: trackPage, track: arg }
   const lessonPage = LESSON_PAGES.find((p) => p === page)
   if (lessonPage && arg) return { name: lessonPage, lessonId: decodeURIComponent(arg) }
+  if (page === 'project' && arg) return { name: 'project', projectId: decodeURIComponent(arg) }
+  if (page === 'milestone' && arg) return { name: 'milestone', milestoneId: decodeURIComponent(arg) }
   return { name: 'notFound' }
 }
 
@@ -33,6 +37,8 @@ export function href(route: Route): string {
   if (route.name === 'home' || route.name === 'notFound') return '#/'
   if (route.name === 'welcome') return '#/welcome'
   if ('lessonId' in route) return `#/${route.name}/${encodeURIComponent(route.lessonId)}`
+  if ('projectId' in route) return `#/project/${encodeURIComponent(route.projectId)}`
+  if ('milestoneId' in route) return `#/milestone/${encodeURIComponent(route.milestoneId)}`
   return `#/${route.name}/${route.track}`
 }
 

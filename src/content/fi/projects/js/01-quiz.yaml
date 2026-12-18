@@ -1,0 +1,1131 @@
+id: js-project-quiz
+title: 'Tietovisa'
+summary: 'Päätteessä pyörivä tietovisapeli omasta aiheestasi: pisteet, elämät ja arvosana.'
+intro: |
+  Tietovisa on päätteessä pyörivä peli, jonka aiheen valitset itse. Valmiissa pelissä kysymykset tulevat satunnaisessa järjestyksessä, vastausvaihtoehdot näkyvät, pisteet lasketaan, jokainen väärä vastaus vie yhden elämän ja lopuksi saat arvosanan.
+
+  Rakennat sen kymmenessä noin puolen tunnin osassa, yksi osa koulupäivää kohti. Jokaisessa osassa on kolme vaihetta:
+
+  - **Koodaa se täällä:** kirjoita yksi funktio ja testaa se sovelluksessa samaan tapaan kuin kortti.
+  - **Lisää se tiedostoosi:** sovellus näyttää tarkalleen, mitä tiedostoon `visa.mjs` muutetaan.
+  - **Aja se omalla koneellasi:** aja `node visa.mjs` ja vertaa tulosta siihen, mitä sovellus näyttää.
+
+  Ohjelma toimii ensimmäisestä päivästä lähtien ja kasvaa joka päivä vähän. Tarvitset vain sitä, minkä jo osaat: muuttujia, merkkijonoja, ehtolauseita, funktioita, listoja ja silmukoita. Ne muutamat uudet asiat selitetään sitten, kun niitä tarvitaan.
+requires: [js-funktiot, js-taulukot, js-silmukat]
+file: visa.mjs
+helpers:
+  - name: kysy.mjs
+    code: |
+      // Valmis apuri pelaajan kirjoittamien vastausten lukemiseen.
+      // Tätä tiedostoa ei tarvitse vielä ymmärtää: pidä se vain visa.mjs:n vieressä.
+      import { createInterface } from "node:readline";
+
+      let lukija;
+      let rivit;
+
+      // Tulostaa kysymyksen ja odottaa, kunnes pelaaja kirjoittaa vastauksen ja painaa Enteriä.
+      export async function kysy(kysymys) {
+        if (!lukija) {
+          lukija = createInterface({ input: process.stdin });
+          rivit = lukija[Symbol.asyncIterator]();
+        }
+        process.stdout.write(kysymys);
+        const seuraava = await rivit.next();
+        const vastaus = seuraava.done ? "" : seuraava.value;
+        // Kun vastaukset tulevat tiedostosta eikä näppäimistöltä, näytä ne kuin kirjoitetut.
+        if (!process.stdin.isTTY) {
+          console.log(vastaus);
+        }
+        return vastaus;
+      }
+
+      // Lopettaa näppäimistön kuuntelun, jotta ohjelma voi päättyä.
+      export function lopeta() {
+        lukija?.close();
+      }
+milestones:
+  - id: js-project-quiz-1
+    title: 'Kansio valmiiksi ja ensimmäinen ajo'
+    intro: |
+      Tänään teet projektikansion ja tiedoston, johon koko peli tulee, ja ajat sen ensimmäistä kertaa.
+
+      Tiedoston nimi on `visa.mjs`. Pääte `.mjs` (eikä `.js`) kertoo Nodelle, että tiedosto on moduuli. Muutaman päivän päästä sen ansiosta voit käyttää valmista apuritiedostoa, joka lukee pelaajan vastaukset.
+    card:
+      id: js-project-quiz-1
+      prompt: 'Kirjoita funktio `tervetuloa(aihe)`, joka palauttaa tervetulotekstin tietovisaan aiheesta `aihe`.'
+      steps:
+        - 'Palauta template literal: `Tervetuloa Tietovisaan: `, sitten `${aihe}` ja lopuksi `!`.'
+      check: test
+      examples:
+        - { code: 'tervetuloa("Avaruus")', result: '"Tervetuloa Tietovisaan: Avaruus!"' }
+        - { code: 'tervetuloa("Jalkapallo")', result: '"Tervetuloa Tietovisaan: Jalkapallo!"' }
+      solution: |
+        function tervetuloa(aihe) {
+          return `Tervetuloa Tietovisaan: ${aihe}!`;
+        }
+    add: |
+      - Tee kansio nimeltä `visa` esimerkiksi työpöydälle ja avaa se koodieditorissa.
+      - Luo kansioon uusi tiedosto `visa.mjs` ja kirjoita siihen alla oleva koodi. Oma `tervetuloa`-funktiosi tulee keskelle.
+      - Voit vaihtaa aiheen `"Avaruus"` jo nyt johonkin muuhun. Huomenna kirjoitat sille kysymyksiä.
+    file: |
+      // Tietovisa
+
+      const aihe = "Avaruus";
+
+      // ---- Funktiot ----
+
+      function tervetuloa(aihe) {
+        return `Tervetuloa Tietovisaan: ${aihe}!`;
+      }
+
+      // ---- Peli ----
+
+      console.log(tervetuloa(aihe));
+    output: |
+      Tervetuloa Tietovisaan: Avaruus!
+  - id: js-project-quiz-2
+    title: 'Kysymykset listoihin'
+    intro: |
+      Tietovisa tarvitsee kysymyksiä. Ne ovat kahdessa listassa, jotka kuuluvat yhteen: kysymykseen `kysymykset[0]` vastaus on `vastaukset[0]`, kysymykseen `kysymykset[1]` vastaus on `vastaukset[1]` ja niin edelleen.
+
+      For-silmukka käy kysymykset läpi ja tulostaa jokaisen otsikolla, kuten `Kysymys 2/3:`. Toistaiseksi ohjelma tulostaa myös vastaukset, jotta näet, että listat vastaavat toisiaan.
+    card:
+      id: js-project-quiz-2
+      prompt: 'Kirjoita funktio `kysymysOtsikko(n, yhteensa, kysymys)`, joka palauttaa kysymyksen otsikkorivin.'
+      steps:
+        - 'Palauta yhdessä template literalissa `Kysymys `, sitten `n`, kauttaviiva, `yhteensa`, kaksoispiste ja välilyönti ja lopuksi `kysymys`.'
+      check: test
+      examples:
+        - { code: 'kysymysOtsikko(1, 3, "Mikä on aurinkokunnan suurin planeetta?")', result: '"Kysymys 1/3: Mikä on aurinkokunnan suurin planeetta?"' }
+        - { code: 'kysymysOtsikko(10, 10, "Viimeinen?")', result: '"Kysymys 10/10: Viimeinen?"' }
+      solution: |
+        function kysymysOtsikko(n, yhteensa, kysymys) {
+          return `Kysymys ${n}/${yhteensa}: ${kysymys}`;
+        }
+    add: |
+      Lisää kaksi listaa muuttujan `aihe` alle, `kysymysOtsikko`-funktiosi `tervetuloa`-funktion alle ja silmukka loppuun.
+
+      Silmukka laskee `i`:tä nollasta, mutta ihmiset laskevat ykkösestä, joten otsikkoon menee `i + 1`.
+    file: |
+      // Tietovisa
+
+      const aihe = "Avaruus";
+      const kysymykset = [
+        "Mikä on aurinkokunnan suurin planeetta?",
+        "Mikä on Maata lähin tähti?",
+        "Montako planeettaa aurinkokunnassa on?",
+      ];
+      const vastaukset = ["Jupiter", "Aurinko", "8"];
+
+      // ---- Funktiot ----
+
+      function tervetuloa(aihe) {
+        return `Tervetuloa Tietovisaan: ${aihe}!`;
+      }
+
+      function kysymysOtsikko(n, yhteensa, kysymys) {
+        return `Kysymys ${n}/${yhteensa}: ${kysymys}`;
+      }
+
+      // ---- Peli ----
+
+      console.log(tervetuloa(aihe));
+      for (let i = 0; i < kysymykset.length; i++) {
+        console.log(kysymysOtsikko(i + 1, kysymykset.length, kysymykset[i]));
+        console.log(`Vastaus: ${vastaukset[i]}`);
+      }
+    output: |
+      Tervetuloa Tietovisaan: Avaruus!
+      Kysymys 1/3: Mikä on aurinkokunnan suurin planeetta?
+      Vastaus: Jupiter
+      Kysymys 2/3: Mikä on Maata lähin tähti?
+      Vastaus: Aurinko
+      Kysymys 3/3: Montako planeettaa aurinkokunnassa on?
+      Vastaus: 8
+  - id: js-project-quiz-3
+    title: 'Vastauksen tarkistus'
+    intro: |
+      Pelaaja voi kirjoittaa `jupiter`, `Jupiter` tai ` JUPITER `. Kaikkien pitää kelvata. Ennen vertailua molemmat vastaukset muutetaan pienaakkosiksi ja niiden päistä poistetaan välilyönnit.
+
+      Tänään ohjelma ei vielä kysy pelaajalta mitään. Se kokeilee funktiotasi keksityillä vastauksilla (lista `kokeilut`) ja tulostaa jokaisesta `true` tai `false`.
+    card:
+      id: js-project-quiz-3
+      prompt: 'Kirjoita funktio `onOikein(vastaus, oikea)`, joka palauttaa `true`, kun pelaajan vastaus on sama kuin oikea vastaus isoista kirjaimista ja ylimääräisistä välilyönneistä välittämättä.'
+      steps:
+        - 'Siisti `vastaus`: poista välilyönnit päistä metodilla `.trim()` ja muuta pienaakkosiksi metodilla `.toLowerCase()`.'
+        - 'Tee samoin muuttujalle `oikea`.'
+        - 'Palauta, ovatko siistityt merkkijonot samat (`===`).'
+      check: test
+      examples:
+        - { code: 'onOikein("Jupiter", "Jupiter")', result: 'true' }
+        - { code: 'onOikein(" jupiter ", "Jupiter")', result: 'true' }
+        - { code: 'onOikein("AURINKO", "Aurinko")', result: 'true' }
+        - { code: 'onOikein("Mars", "Jupiter")', result: 'false' }
+        - { code: 'onOikein("", "Jupiter")', result: 'false' }
+      solution: |
+        function onOikein(vastaus, oikea) {
+          return vastaus.trim().toLowerCase() === oikea.trim().toLowerCase();
+        }
+    add: |
+      Lisää `onOikein` funktion `kysymysOtsikko` alle ja muuta silmukka kokeilemaan keksittyjä vastauksia oikeiden tulostamisen sijaan.
+    file: |
+      // Tietovisa
+
+      const aihe = "Avaruus";
+      const kysymykset = [
+        "Mikä on aurinkokunnan suurin planeetta?",
+        "Mikä on Maata lähin tähti?",
+        "Montako planeettaa aurinkokunnassa on?",
+      ];
+      const vastaukset = ["Jupiter", "Aurinko", "8"];
+
+      // ---- Funktiot ----
+
+      function tervetuloa(aihe) {
+        return `Tervetuloa Tietovisaan: ${aihe}!`;
+      }
+
+      function kysymysOtsikko(n, yhteensa, kysymys) {
+        return `Kysymys ${n}/${yhteensa}: ${kysymys}`;
+      }
+
+      function onOikein(vastaus, oikea) {
+        return vastaus.trim().toLowerCase() === oikea.trim().toLowerCase();
+      }
+
+      // ---- Peli ----
+
+      console.log(tervetuloa(aihe));
+      const kokeilut = ["jupiter", "kuu", " 8 "];
+      for (let i = 0; i < kysymykset.length; i++) {
+        console.log(kysymysOtsikko(i + 1, kysymykset.length, kysymykset[i]));
+        console.log(`"${kokeilut[i]}" on oikein: ${onOikein(kokeilut[i], vastaukset[i])}`);
+      }
+    output: |
+      Tervetuloa Tietovisaan: Avaruus!
+      Kysymys 1/3: Mikä on aurinkokunnan suurin planeetta?
+      "jupiter" on oikein: true
+      Kysymys 2/3: Mikä on Maata lähin tähti?
+      "kuu" on oikein: false
+      Kysymys 3/3: Montako planeettaa aurinkokunnassa on?
+      " 8 " on oikein: true
+  - id: js-project-quiz-4
+    title: 'Kysy ja laske pisteet'
+    intro: |
+      Tänään tietovisasta tulee peli: se kysyy jokaisen kysymyksen, odottaa pelaajan vastausta ja laskee pisteet.
+
+      Näppäimistöltä lukemiseen tarvitaan koodia, jota et ole vielä oppinut, joten projektin mukana tulee valmis apuritiedosto `kysy.mjs`. Lataa se ja laita se samaan kansioon kuin `visa.mjs`. Sitä ei tarvitse vielä ymmärtää. Sitä käytetään näin:
+
+      ```js
+      import { kysy, lopeta } from "./kysy.mjs";
+
+      const vastaus = await kysy("> ");
+      ```
+
+      - `import` tiedoston alussa tuo funktiot `kysy` ja `lopeta` tiedostosta `kysy.mjs`.
+      - `kysy("> ")` tulostaa `> ` ja odottaa, kunnes pelaaja kirjoittaa jotain ja painaa Enteriä.
+      - `await` saa ohjelman odottamaan vastausta ennen kuin se jatkaa. Kirjoita se aina `kysy`:n eteen.
+      - `lopeta()` ihan lopussa antaa ohjelman päättyä. Ilman sitä ohjelma jää odottamaan näppäimistöä.
+    card:
+      id: js-project-quiz-4
+      prompt: 'Kirjoita funktio `palaute(oikein, oikea)`, joka palauttaa sen, mitä peli sanoo vastauksen jälkeen.'
+      steps:
+        - 'Jos `oikein` on `true`, palauta `"Oikein!"`.'
+        - 'Muuten palauta template literalilla `Väärin, oikea vastaus oli `, sitten `oikea` ja piste.'
+      check: test
+      examples:
+        - { code: 'palaute(true, "Jupiter")', result: '"Oikein!"' }
+        - { code: 'palaute(false, "Jupiter")', result: '"Väärin, oikea vastaus oli Jupiter."' }
+        - { code: 'palaute(false, "8")', result: '"Väärin, oikea vastaus oli 8."' }
+      solution: |
+        function palaute(oikein, oikea) {
+          if (oikein) {
+            return "Oikein!";
+          }
+          return `Väärin, oikea vastaus oli ${oikea}.`;
+        }
+    add: |
+      Lisää `import`-rivi tiedoston alkuun, `palaute`-funktiosi `onOikein`-funktion alle ja korvaa vanha silmukka alla olevalla pelisilmukalla.
+
+      - `pisteet` alkaa nollasta ja kasvaa yhdellä jokaisesta oikeasta vastauksesta.
+      - `console.log("")` tulostaa tyhjän rivin, jotta kysymykset eivät mene sekaisin.
+    file: |
+      import { kysy, lopeta } from "./kysy.mjs";
+
+      // Tietovisa
+
+      const aihe = "Avaruus";
+      const kysymykset = [
+        "Mikä on aurinkokunnan suurin planeetta?",
+        "Mikä on Maata lähin tähti?",
+        "Montako planeettaa aurinkokunnassa on?",
+      ];
+      const vastaukset = ["Jupiter", "Aurinko", "8"];
+
+      // ---- Funktiot ----
+
+      function tervetuloa(aihe) {
+        return `Tervetuloa Tietovisaan: ${aihe}!`;
+      }
+
+      function kysymysOtsikko(n, yhteensa, kysymys) {
+        return `Kysymys ${n}/${yhteensa}: ${kysymys}`;
+      }
+
+      function onOikein(vastaus, oikea) {
+        return vastaus.trim().toLowerCase() === oikea.trim().toLowerCase();
+      }
+
+      function palaute(oikein, oikea) {
+        if (oikein) {
+          return "Oikein!";
+        }
+        return `Väärin, oikea vastaus oli ${oikea}.`;
+      }
+
+      // ---- Peli ----
+
+      console.log(tervetuloa(aihe));
+      let pisteet = 0;
+      for (let i = 0; i < kysymykset.length; i++) {
+        console.log("");
+        console.log(kysymysOtsikko(i + 1, kysymykset.length, kysymykset[i]));
+        const vastaus = await kysy("> ");
+        const oikein = onOikein(vastaus, vastaukset[i]);
+        if (oikein) {
+          pisteet++;
+        }
+        console.log(`${palaute(oikein, vastaukset[i])} Pisteet: ${pisteet}`);
+      }
+      console.log("");
+      console.log(`Lopputulos ${pisteet}/${kysymykset.length}`);
+      lopeta();
+    input: ['jupiter', 'kuu', '8']
+    output: |
+      Tervetuloa Tietovisaan: Avaruus!
+
+      Kysymys 1/3: Mikä on aurinkokunnan suurin planeetta?
+      > jupiter
+      Oikein! Pisteet: 1
+
+      Kysymys 2/3: Mikä on Maata lähin tähti?
+      > kuu
+      Väärin, oikea vastaus oli Aurinko. Pisteet: 1
+
+      Kysymys 3/3: Montako planeettaa aurinkokunnassa on?
+      > 8
+      Oikein! Pisteet: 2
+
+      Lopputulos 2/3
+  - id: js-project-quiz-5
+    title: 'Arvosana'
+    intro: |
+      Lopuksi pelin pitää kertoa, miten hyvin pelaaja onnistui. Prosentti toimii kysymysten määrästä riippumatta: 7 oikein kymmenestä on 70 %, ja niin on 14 oikein kahdestakymmenestäkin.
+    card:
+      id: js-project-quiz-5
+      prompt: 'Kirjoita funktio `arvosana(pisteet, yhteensa)`, joka palauttaa viestin sen mukaan, montako vastausta meni oikein.'
+      steps:
+        - 'Laske prosentti: `const prosentti = pisteet / yhteensa * 100;`'
+        - 'Jos `prosentti` on vähintään 90, palauta `"Erinomaista!"`.'
+        - 'Muuten jos se on vähintään 70, palauta `"Hienoa!"`.'
+        - 'Muuten jos se on vähintään 50, palauta `"Ihan hyvä!"`.'
+        - 'Muuten palauta `"Harjoittele vielä!"`.'
+      check: test
+      examples:
+        - { code: 'arvosana(10, 10)', result: '"Erinomaista!"' }
+        - { code: 'arvosana(9, 10)', result: '"Erinomaista!"' }
+        - { code: 'arvosana(7, 10)', result: '"Hienoa!"' }
+        - { code: 'arvosana(2, 3)', result: '"Ihan hyvä!"' }
+        - { code: 'arvosana(1, 10)', result: '"Harjoittele vielä!"' }
+        - { code: 'arvosana(0, 3)', result: '"Harjoittele vielä!"' }
+      solution: |
+        function arvosana(pisteet, yhteensa) {
+          const prosentti = pisteet / yhteensa * 100;
+          if (prosentti >= 90) {
+            return "Erinomaista!";
+          } else if (prosentti >= 70) {
+            return "Hienoa!";
+          } else if (prosentti >= 50) {
+            return "Ihan hyvä!";
+          }
+          return "Harjoittele vielä!";
+        }
+    add: |
+      Lisää `arvosana` funktion `palaute` alle ja lisää arvosana viimeiselle riville, jonka peli tulostaa.
+    file: |
+      import { kysy, lopeta } from "./kysy.mjs";
+
+      // Tietovisa
+
+      const aihe = "Avaruus";
+      const kysymykset = [
+        "Mikä on aurinkokunnan suurin planeetta?",
+        "Mikä on Maata lähin tähti?",
+        "Montako planeettaa aurinkokunnassa on?",
+      ];
+      const vastaukset = ["Jupiter", "Aurinko", "8"];
+
+      // ---- Funktiot ----
+
+      function tervetuloa(aihe) {
+        return `Tervetuloa Tietovisaan: ${aihe}!`;
+      }
+
+      function kysymysOtsikko(n, yhteensa, kysymys) {
+        return `Kysymys ${n}/${yhteensa}: ${kysymys}`;
+      }
+
+      function onOikein(vastaus, oikea) {
+        return vastaus.trim().toLowerCase() === oikea.trim().toLowerCase();
+      }
+
+      function palaute(oikein, oikea) {
+        if (oikein) {
+          return "Oikein!";
+        }
+        return `Väärin, oikea vastaus oli ${oikea}.`;
+      }
+
+      function arvosana(pisteet, yhteensa) {
+        const prosentti = pisteet / yhteensa * 100;
+        if (prosentti >= 90) {
+          return "Erinomaista!";
+        } else if (prosentti >= 70) {
+          return "Hienoa!";
+        } else if (prosentti >= 50) {
+          return "Ihan hyvä!";
+        }
+        return "Harjoittele vielä!";
+      }
+
+      // ---- Peli ----
+
+      console.log(tervetuloa(aihe));
+      let pisteet = 0;
+      for (let i = 0; i < kysymykset.length; i++) {
+        console.log("");
+        console.log(kysymysOtsikko(i + 1, kysymykset.length, kysymykset[i]));
+        const vastaus = await kysy("> ");
+        const oikein = onOikein(vastaus, vastaukset[i]);
+        if (oikein) {
+          pisteet++;
+        }
+        console.log(`${palaute(oikein, vastaukset[i])} Pisteet: ${pisteet}`);
+      }
+      console.log("");
+      console.log(`Lopputulos ${pisteet}/${kysymykset.length}: ${arvosana(pisteet, kysymykset.length)}`);
+      lopeta();
+    input: ['jupiter', 'kuu', '8']
+    output: |
+      Tervetuloa Tietovisaan: Avaruus!
+
+      Kysymys 1/3: Mikä on aurinkokunnan suurin planeetta?
+      > jupiter
+      Oikein! Pisteet: 1
+
+      Kysymys 2/3: Mikä on Maata lähin tähti?
+      > kuu
+      Väärin, oikea vastaus oli Aurinko. Pisteet: 1
+
+      Kysymys 3/3: Montako planeettaa aurinkokunnassa on?
+      > 8
+      Oikein! Pisteet: 2
+
+      Lopputulos 2/3: Ihan hyvä!
+  - id: js-project-quiz-6
+    title: 'Vastausvaihtoehdot'
+    intro: |
+      Vastauksen keksiminen tyhjästä on vaikeaa. Näytetään pelaajalle jokaisen kysymyksen alla muutama vaihtoehto.
+
+      Jokaisella kysymyksellä on oma vaihtoehtolistansa, joten `valinnat` on lista listoja: `valinnat[0]` on lista `["Mars", "Jupiter", "Venus"]`. Pelaaja kirjoittaa vastauksen edelleen itse.
+    card:
+      id: js-project-quiz-6
+      prompt: 'Kirjoita funktio `vaihtoehdot(lista)`, joka yhdistää vastausvaihtoehdot yhdeksi riviksi, erottimena ` / `.'
+      hint: 'Listoilla on tähän myös valmis metodi: `lista.join(" / ")`. Kumpi tahansa tapa käy.'
+      steps:
+        - 'Tee muuttuja `teksti`, joka on aluksi tyhjä merkkijono `""`.'
+        - 'Käy läpi `i` nollasta listan `lista` pituuteen asti:'
+        - - 'Jos `i` on suurempi kuin `0`, lisää muuttujaan `teksti` merkkijono `" / "`.'
+          - 'Lisää muuttujaan `teksti` alkio `lista[i]`.'
+        - 'Palauta `teksti`.'
+      check: test
+      examples:
+        - { code: 'vaihtoehdot(["Mars", "Jupiter", "Venus"])', result: '"Mars / Jupiter / Venus"' }
+        - { code: 'vaihtoehdot(["Kyllä", "Ei"])', result: '"Kyllä / Ei"' }
+        - { code: 'vaihtoehdot(["Vain yksi"])', result: '"Vain yksi"' }
+      solution: |
+        function vaihtoehdot(lista) {
+          let teksti = "";
+          for (let i = 0; i < lista.length; i++) {
+            if (i > 0) {
+              teksti += " / ";
+            }
+            teksti += lista[i];
+          }
+          return teksti;
+        }
+    add: |
+      Lisää lista `valinnat` listan `vastaukset` alle, funktiosi `arvosana`-funktion alle ja silmukkaan rivi, joka tulostaa vaihtoehdot kysymyksen alle.
+    file: |
+      import { kysy, lopeta } from "./kysy.mjs";
+
+      // Tietovisa
+
+      const aihe = "Avaruus";
+      const kysymykset = [
+        "Mikä on aurinkokunnan suurin planeetta?",
+        "Mikä on Maata lähin tähti?",
+        "Montako planeettaa aurinkokunnassa on?",
+      ];
+      const vastaukset = ["Jupiter", "Aurinko", "8"];
+      const valinnat = [
+        ["Mars", "Jupiter", "Venus"],
+        ["Sirius", "Aurinko", "Pohjantähti"],
+        ["7", "8", "9"],
+      ];
+
+      // ---- Funktiot ----
+
+      function tervetuloa(aihe) {
+        return `Tervetuloa Tietovisaan: ${aihe}!`;
+      }
+
+      function kysymysOtsikko(n, yhteensa, kysymys) {
+        return `Kysymys ${n}/${yhteensa}: ${kysymys}`;
+      }
+
+      function onOikein(vastaus, oikea) {
+        return vastaus.trim().toLowerCase() === oikea.trim().toLowerCase();
+      }
+
+      function palaute(oikein, oikea) {
+        if (oikein) {
+          return "Oikein!";
+        }
+        return `Väärin, oikea vastaus oli ${oikea}.`;
+      }
+
+      function arvosana(pisteet, yhteensa) {
+        const prosentti = pisteet / yhteensa * 100;
+        if (prosentti >= 90) {
+          return "Erinomaista!";
+        } else if (prosentti >= 70) {
+          return "Hienoa!";
+        } else if (prosentti >= 50) {
+          return "Ihan hyvä!";
+        }
+        return "Harjoittele vielä!";
+      }
+
+      function vaihtoehdot(lista) {
+        let teksti = "";
+        for (let i = 0; i < lista.length; i++) {
+          if (i > 0) {
+            teksti += " / ";
+          }
+          teksti += lista[i];
+        }
+        return teksti;
+      }
+
+      // ---- Peli ----
+
+      console.log(tervetuloa(aihe));
+      let pisteet = 0;
+      for (let i = 0; i < kysymykset.length; i++) {
+        console.log("");
+        console.log(kysymysOtsikko(i + 1, kysymykset.length, kysymykset[i]));
+        console.log(`  ${vaihtoehdot(valinnat[i])}`);
+        const vastaus = await kysy("> ");
+        const oikein = onOikein(vastaus, vastaukset[i]);
+        if (oikein) {
+          pisteet++;
+        }
+        console.log(`${palaute(oikein, vastaukset[i])} Pisteet: ${pisteet}`);
+      }
+      console.log("");
+      console.log(`Lopputulos ${pisteet}/${kysymykset.length}: ${arvosana(pisteet, kysymykset.length)}`);
+      lopeta();
+    input: ['jupiter', 'pohjantähti', '8']
+    output: |
+      Tervetuloa Tietovisaan: Avaruus!
+
+      Kysymys 1/3: Mikä on aurinkokunnan suurin planeetta?
+        Mars / Jupiter / Venus
+      > jupiter
+      Oikein! Pisteet: 1
+
+      Kysymys 2/3: Mikä on Maata lähin tähti?
+        Sirius / Aurinko / Pohjantähti
+      > pohjantähti
+      Väärin, oikea vastaus oli Aurinko. Pisteet: 1
+
+      Kysymys 3/3: Montako planeettaa aurinkokunnassa on?
+        7 / 8 / 9
+      > 8
+      Oikein! Pisteet: 2
+
+      Lopputulos 2/3: Ihan hyvä!
+  - id: js-project-quiz-7
+    title: 'Kolme elämää'
+    intro: |
+      Nyt peli muuttuu jännittäväksi: pelaajalla on kolme elämää, ja jokainen väärä vastaus vie yhden. Kun elämät loppuvat, peli päättyy.
+
+      Silmukka jatkuu vain niin kauan kuin kysymyksiä on jäljellä **ja** elämiä on jäljellä: `i < kysymykset.length && elamat > 0`. Kun `elamat` on `0`, ehto on `false` ja silmukka loppuu.
+    card:
+      id: js-project-quiz-7
+      prompt: 'Kirjoita funktio `sydamet(elamat)`, joka palauttaa yhden `♥`-merkin jokaista jäljellä olevaa elämää kohti.'
+      steps:
+        - 'Tee muuttuja `teksti`, joka on aluksi `""`.'
+        - 'Toista `elamat` kertaa (`i` nollasta niin kauan kuin `i < elamat`):'
+        - - 'Lisää muuttujaan `teksti` merkki `"♥"`.'
+        - 'Palauta `teksti`.'
+      check: test
+      examples:
+        - { code: 'sydamet(3)', result: '"♥♥♥"' }
+        - { code: 'sydamet(1)', result: '"♥"' }
+        - { code: 'sydamet(0)', result: '""' }
+      solution: |
+        function sydamet(elamat) {
+          let teksti = "";
+          for (let i = 0; i < elamat; i++) {
+            teksti += "♥";
+          }
+          return teksti;
+        }
+    add: |
+      Lisää `sydamet` funktion `vaihtoehdot` alle. Pelissä:
+
+      - lisää `let elamat = 3;` ja tulosta elämät alussa,
+      - lisää silmukan ehtoon `&& elamat > 0`,
+      - vähennä elämä (`elamat--`) uudessa `else`-haarassa,
+      - tulosta silmukan jälkeen `Peli päättyi!`, jos elämät loppuivat.
+
+      `♥`-merkin saat kopioitua kopiointinapilla tai tästä: ♥
+    file: |
+      import { kysy, lopeta } from "./kysy.mjs";
+
+      // Tietovisa
+
+      const aihe = "Avaruus";
+      const kysymykset = [
+        "Mikä on aurinkokunnan suurin planeetta?",
+        "Mikä on Maata lähin tähti?",
+        "Montako planeettaa aurinkokunnassa on?",
+      ];
+      const vastaukset = ["Jupiter", "Aurinko", "8"];
+      const valinnat = [
+        ["Mars", "Jupiter", "Venus"],
+        ["Sirius", "Aurinko", "Pohjantähti"],
+        ["7", "8", "9"],
+      ];
+
+      // ---- Funktiot ----
+
+      function tervetuloa(aihe) {
+        return `Tervetuloa Tietovisaan: ${aihe}!`;
+      }
+
+      function kysymysOtsikko(n, yhteensa, kysymys) {
+        return `Kysymys ${n}/${yhteensa}: ${kysymys}`;
+      }
+
+      function onOikein(vastaus, oikea) {
+        return vastaus.trim().toLowerCase() === oikea.trim().toLowerCase();
+      }
+
+      function palaute(oikein, oikea) {
+        if (oikein) {
+          return "Oikein!";
+        }
+        return `Väärin, oikea vastaus oli ${oikea}.`;
+      }
+
+      function arvosana(pisteet, yhteensa) {
+        const prosentti = pisteet / yhteensa * 100;
+        if (prosentti >= 90) {
+          return "Erinomaista!";
+        } else if (prosentti >= 70) {
+          return "Hienoa!";
+        } else if (prosentti >= 50) {
+          return "Ihan hyvä!";
+        }
+        return "Harjoittele vielä!";
+      }
+
+      function vaihtoehdot(lista) {
+        let teksti = "";
+        for (let i = 0; i < lista.length; i++) {
+          if (i > 0) {
+            teksti += " / ";
+          }
+          teksti += lista[i];
+        }
+        return teksti;
+      }
+
+      function sydamet(elamat) {
+        let teksti = "";
+        for (let i = 0; i < elamat; i++) {
+          teksti += "♥";
+        }
+        return teksti;
+      }
+
+      // ---- Peli ----
+
+      console.log(tervetuloa(aihe));
+      let pisteet = 0;
+      let elamat = 3;
+      console.log(`Elämät: ${sydamet(elamat)}`);
+      for (let i = 0; i < kysymykset.length && elamat > 0; i++) {
+        console.log("");
+        console.log(kysymysOtsikko(i + 1, kysymykset.length, kysymykset[i]));
+        console.log(`  ${vaihtoehdot(valinnat[i])}`);
+        const vastaus = await kysy("> ");
+        const oikein = onOikein(vastaus, vastaukset[i]);
+        if (oikein) {
+          pisteet++;
+        } else {
+          elamat--;
+        }
+        console.log(`${palaute(oikein, vastaukset[i])} Pisteet: ${pisteet}  Elämät: ${sydamet(elamat)}`);
+      }
+      if (elamat === 0) {
+        console.log("Peli päättyi!");
+      }
+      console.log("");
+      console.log(`Lopputulos ${pisteet}/${kysymykset.length}: ${arvosana(pisteet, kysymykset.length)}`);
+      lopeta();
+    input: ['jupiter', 'pohjantähti', '7']
+    output: |
+      Tervetuloa Tietovisaan: Avaruus!
+      Elämät: ♥♥♥
+
+      Kysymys 1/3: Mikä on aurinkokunnan suurin planeetta?
+        Mars / Jupiter / Venus
+      > jupiter
+      Oikein! Pisteet: 1  Elämät: ♥♥♥
+
+      Kysymys 2/3: Mikä on Maata lähin tähti?
+        Sirius / Aurinko / Pohjantähti
+      > pohjantähti
+      Väärin, oikea vastaus oli Aurinko. Pisteet: 1  Elämät: ♥♥
+
+      Kysymys 3/3: Montako planeettaa aurinkokunnassa on?
+        7 / 8 / 9
+      > 7
+      Väärin, oikea vastaus oli 8. Pisteet: 1  Elämät: ♥
+
+      Lopputulos 1/3: Harjoittele vielä!
+  - id: js-project-quiz-8
+    title: 'Satunnainen järjestys'
+    intro: |
+      Jos kysymykset tulevat aina samassa järjestyksessä, pelaaja oppii vastaukset ulkoa. Sekoitetaan ne.
+
+      Kaksi uutta työkalua:
+
+      - `Math.random()` antaa satunnaisen desimaaliluvun nollasta ykköseen (ykkönen ei kuulu mukaan), esimerkiksi `0.7312`.
+      - `Math.floor(x)` pyöristää luvun alaspäin: `Math.floor(2.9)` on `2`.
+
+      Siis `Math.floor(Math.random() * 3)` on satunnainen kokonaisluku `0`, `1` tai `2`: satunnainen indeksi kolmen alkion listaan.
+
+      Funktiosi arpoo indeksejä ja ottaa talteen ne, joita sillä ei vielä ole, kunnes kaikki on arvottu. Sitten peli kysyy kysymykset siinä järjestyksessä. Tähän sopii `while`-silmukka, koska etukäteen ei tiedä, montako arvontaa tarvitaan.
+    card:
+      id: js-project-quiz-8
+      prompt: 'Kirjoita funktio `satunnainenJarjestys(maara)`, joka palauttaa luvut `0`–`maara - 1` satunnaisessa järjestyksessä.'
+      steps:
+        - 'Tee tyhjä lista `jarjestys`.'
+        - 'Niin kauan kuin listassa `jarjestys` on vähemmän kuin `maara` alkiota:'
+        - - 'Arvo indeksi: `const i = Math.floor(Math.random() * maara);`'
+          - 'Jos `jarjestys` **ei** vielä sisällä lukua `i`, lisää `i` listaan `jarjestys`.'
+        - 'Palauta `jarjestys`.'
+      check: test
+      examples:
+        - { code: 'satunnainenJarjestys(1)', result: '[0]' }
+        - { code: 'satunnainenJarjestys(0)', result: '[]' }
+        - { code: 'satunnainenJarjestys(5).length', result: '5' }
+      tests:
+        - '[...satunnainenJarjestys(5)].sort().join() === "0,1,2,3,4"'
+        - '[...satunnainenJarjestys(10)].sort((a, b) => a - b).join() === "0,1,2,3,4,5,6,7,8,9"'
+      solution: |
+        function satunnainenJarjestys(maara) {
+          const jarjestys = [];
+          while (jarjestys.length < maara) {
+            const i = Math.floor(Math.random() * maara);
+            if (!jarjestys.includes(i)) {
+              jarjestys.push(i);
+            }
+          }
+          return jarjestys;
+        }
+    add: |
+      Lisää `satunnainenJarjestys` funktion `sydamet` alle ja muuta silmukkaa:
+
+      - silmukkalaskuri on nyt `n`: montako kysymystä on jo kysytty,
+      - `const i = jarjestys[n];` valitsee, mikä kysymys kysytään seuraavaksi.
+
+      Pelaa muutaman kerran: järjestyksen pitäisi vaihtua joka kerta. (Alla olevat vastaukset ovat esimerkki, sinun järjestyksesi on eri.)
+    file: |
+      import { kysy, lopeta } from "./kysy.mjs";
+
+      // Tietovisa
+
+      const aihe = "Avaruus";
+      const kysymykset = [
+        "Mikä on aurinkokunnan suurin planeetta?",
+        "Mikä on Maata lähin tähti?",
+        "Montako planeettaa aurinkokunnassa on?",
+      ];
+      const vastaukset = ["Jupiter", "Aurinko", "8"];
+      const valinnat = [
+        ["Mars", "Jupiter", "Venus"],
+        ["Sirius", "Aurinko", "Pohjantähti"],
+        ["7", "8", "9"],
+      ];
+
+      // ---- Funktiot ----
+
+      function tervetuloa(aihe) {
+        return `Tervetuloa Tietovisaan: ${aihe}!`;
+      }
+
+      function kysymysOtsikko(n, yhteensa, kysymys) {
+        return `Kysymys ${n}/${yhteensa}: ${kysymys}`;
+      }
+
+      function onOikein(vastaus, oikea) {
+        return vastaus.trim().toLowerCase() === oikea.trim().toLowerCase();
+      }
+
+      function palaute(oikein, oikea) {
+        if (oikein) {
+          return "Oikein!";
+        }
+        return `Väärin, oikea vastaus oli ${oikea}.`;
+      }
+
+      function arvosana(pisteet, yhteensa) {
+        const prosentti = pisteet / yhteensa * 100;
+        if (prosentti >= 90) {
+          return "Erinomaista!";
+        } else if (prosentti >= 70) {
+          return "Hienoa!";
+        } else if (prosentti >= 50) {
+          return "Ihan hyvä!";
+        }
+        return "Harjoittele vielä!";
+      }
+
+      function vaihtoehdot(lista) {
+        let teksti = "";
+        for (let i = 0; i < lista.length; i++) {
+          if (i > 0) {
+            teksti += " / ";
+          }
+          teksti += lista[i];
+        }
+        return teksti;
+      }
+
+      function sydamet(elamat) {
+        let teksti = "";
+        for (let i = 0; i < elamat; i++) {
+          teksti += "♥";
+        }
+        return teksti;
+      }
+
+      function satunnainenJarjestys(maara) {
+        const jarjestys = [];
+        while (jarjestys.length < maara) {
+          const i = Math.floor(Math.random() * maara);
+          if (!jarjestys.includes(i)) {
+            jarjestys.push(i);
+          }
+        }
+        return jarjestys;
+      }
+
+      // ---- Peli ----
+
+      console.log(tervetuloa(aihe));
+      let pisteet = 0;
+      let elamat = 3;
+      console.log(`Elämät: ${sydamet(elamat)}`);
+      const jarjestys = satunnainenJarjestys(kysymykset.length);
+      for (let n = 0; n < jarjestys.length && elamat > 0; n++) {
+        const i = jarjestys[n];
+        console.log("");
+        console.log(kysymysOtsikko(n + 1, kysymykset.length, kysymykset[i]));
+        console.log(`  ${vaihtoehdot(valinnat[i])}`);
+        const vastaus = await kysy("> ");
+        const oikein = onOikein(vastaus, vastaukset[i]);
+        if (oikein) {
+          pisteet++;
+        } else {
+          elamat--;
+        }
+        console.log(`${palaute(oikein, vastaukset[i])} Pisteet: ${pisteet}  Elämät: ${sydamet(elamat)}`);
+      }
+      if (elamat === 0) {
+        console.log("Peli päättyi!");
+      }
+      console.log("");
+      console.log(`Lopputulos ${pisteet}/${kysymykset.length}: ${arvosana(pisteet, kysymykset.length)}`);
+      lopeta();
+    input: ['jupiter', '9', 'aurinko']
+    output: |
+      Tervetuloa Tietovisaan: Avaruus!
+      Elämät: ♥♥♥
+
+      Kysymys 1/3: Mikä on aurinkokunnan suurin planeetta?
+        Mars / Jupiter / Venus
+      > jupiter
+      Oikein! Pisteet: 1  Elämät: ♥♥♥
+
+      Kysymys 2/3: Montako planeettaa aurinkokunnassa on?
+        7 / 8 / 9
+      > 9
+      Väärin, oikea vastaus oli 8. Pisteet: 1  Elämät: ♥♥
+
+      Kysymys 3/3: Mikä on Maata lähin tähti?
+        Sirius / Aurinko / Pohjantähti
+      > aurinko
+      Oikein! Pisteet: 2  Elämät: ♥♥
+
+      Lopputulos 2/3: Ihan hyvä!
+  - id: js-project-quiz-9
+    title: 'Tee siitä oma'
+    intro: |
+      Nyt tietovisasta tehdään sinun omasi! Valitse aihe, josta tiedät paljon (jalkapallo, jokin peli, musiikki, eläimet…), ja kirjoita **vähintään kymmenen** kysymystä, jokaiselle vastaus ja kolme vaihtoehtoa.
+
+      Pitkissä listoissa on helppo unohtaa vastaus tai jättää se tyhjäksi, ja silloin peli hajoaa oudolla tavalla. Tämän päivän funktio tarkistaa listat pelin alussa ja kertoo, mikä on vialla.
+    card:
+      id: js-project-quiz-9
+      prompt: 'Kirjoita funktio `tarkistaListat(kysymykset, vastaukset)`, joka etsii virheitä tietovisan listoista.'
+      steps:
+        - 'Jos listoilla `kysymykset` ja `vastaukset` on eri pituus, palauta yhdessä template literalissa `Kysymyksiä: `, kysymysten määrä, `, vastauksia: `, vastausten määrä ja `. Määrien pitää olla samat.`'
+        - 'Käy läpi `i` listan `vastaukset` yli:'
+        - - 'Jos `vastaukset[i].trim()` on tyhjä merkkijono, palauta `Vastaus ${i + 1} on tyhjä.`'
+        - 'Palauta `"OK"`.'
+      check: test
+      examples:
+        - { code: 'tarkistaListat(["A?", "B?"], ["a", "b"])', result: '"OK"' }
+        - { code: 'tarkistaListat(["A?", "B?"], ["a"])', result: '"Kysymyksiä: 2, vastauksia: 1. Määrien pitää olla samat."' }
+        - { code: 'tarkistaListat(["A?", "B?", "C?"], ["a", " ", "c"])', result: '"Vastaus 2 on tyhjä."' }
+      solution: |
+        function tarkistaListat(kysymykset, vastaukset) {
+          if (kysymykset.length !== vastaukset.length) {
+            return `Kysymyksiä: ${kysymykset.length}, vastauksia: ${vastaukset.length}. Määrien pitää olla samat.`;
+          }
+          for (let i = 0; i < vastaukset.length; i++) {
+            if (vastaukset[i].trim() === "") {
+              return `Vastaus ${i + 1} on tyhjä.`;
+            }
+          }
+          return "OK";
+        }
+    add: |
+      - Korvaa `aihe`, `kysymykset`, `vastaukset` ja `valinnat` omillasi. Alla olevassa esimerkissä aiheena ovat eläimet, sinun aiheesi voi olla mikä tahansa.
+      - Lisää `tarkistaListat` funktion `satunnainenJarjestys` alle ja kutsu sitä pelin alussa.
+
+      Pidä jokainen vastaus listassa `vastaukset` samalla paikalla kuin sen kysymys listassa `kysymykset`, ja varmista, että oikea vastaus on yksi vaihtoehdoista.
+    file: |
+      import { kysy, lopeta } from "./kysy.mjs";
+
+      // Tietovisa
+
+      const aihe = "Eläimet";
+      const kysymykset = [
+        "Mikä on maailman suurin eläin?",
+        "Montako jalkaa hämähäkillä on?",
+        "Mikä lintu ei osaa lentää?",
+        "Mitä pandat syövät enimmäkseen?",
+        "Mikä on maan nopein eläin?",
+      ];
+      const vastaukset = ["Sinivalas", "8", "Pingviini", "Bambua", "Gepardi"];
+      const valinnat = [
+        ["Norsu", "Sinivalas", "Kirahvi"],
+        ["6", "8", "10"],
+        ["Kotka", "Pingviini", "Pöllö"],
+        ["Kalaa", "Bambua", "Ruohoa"],
+        ["Leijona", "Hevonen", "Gepardi"],
+      ];
+
+      // ---- Funktiot ----
+
+      function tervetuloa(aihe) {
+        return `Tervetuloa Tietovisaan: ${aihe}!`;
+      }
+
+      function kysymysOtsikko(n, yhteensa, kysymys) {
+        return `Kysymys ${n}/${yhteensa}: ${kysymys}`;
+      }
+
+      function onOikein(vastaus, oikea) {
+        return vastaus.trim().toLowerCase() === oikea.trim().toLowerCase();
+      }
+
+      function palaute(oikein, oikea) {
+        if (oikein) {
+          return "Oikein!";
+        }
+        return `Väärin, oikea vastaus oli ${oikea}.`;
+      }
+
+      function arvosana(pisteet, yhteensa) {
+        const prosentti = pisteet / yhteensa * 100;
+        if (prosentti >= 90) {
+          return "Erinomaista!";
+        } else if (prosentti >= 70) {
+          return "Hienoa!";
+        } else if (prosentti >= 50) {
+          return "Ihan hyvä!";
+        }
+        return "Harjoittele vielä!";
+      }
+
+      function vaihtoehdot(lista) {
+        let teksti = "";
+        for (let i = 0; i < lista.length; i++) {
+          if (i > 0) {
+            teksti += " / ";
+          }
+          teksti += lista[i];
+        }
+        return teksti;
+      }
+
+      function sydamet(elamat) {
+        let teksti = "";
+        for (let i = 0; i < elamat; i++) {
+          teksti += "♥";
+        }
+        return teksti;
+      }
+
+      function satunnainenJarjestys(maara) {
+        const jarjestys = [];
+        while (jarjestys.length < maara) {
+          const i = Math.floor(Math.random() * maara);
+          if (!jarjestys.includes(i)) {
+            jarjestys.push(i);
+          }
+        }
+        return jarjestys;
+      }
+
+      function tarkistaListat(kysymykset, vastaukset) {
+        if (kysymykset.length !== vastaukset.length) {
+          return `Kysymyksiä: ${kysymykset.length}, vastauksia: ${vastaukset.length}. Määrien pitää olla samat.`;
+        }
+        for (let i = 0; i < vastaukset.length; i++) {
+          if (vastaukset[i].trim() === "") {
+            return `Vastaus ${i + 1} on tyhjä.`;
+          }
+        }
+        return "OK";
+      }
+
+      // ---- Peli ----
+
+      console.log(tervetuloa(aihe));
+      const ongelma = tarkistaListat(kysymykset, vastaukset);
+      if (ongelma !== "OK") {
+        console.log(`Tarkista listasi: ${ongelma}`);
+      }
+      let pisteet = 0;
+      let elamat = 3;
+      console.log(`Elämät: ${sydamet(elamat)}`);
+      const jarjestys = satunnainenJarjestys(kysymykset.length);
+      for (let n = 0; n < jarjestys.length && elamat > 0; n++) {
+        const i = jarjestys[n];
+        console.log("");
+        console.log(kysymysOtsikko(n + 1, kysymykset.length, kysymykset[i]));
+        console.log(`  ${vaihtoehdot(valinnat[i])}`);
+        const vastaus = await kysy("> ");
+        const oikein = onOikein(vastaus, vastaukset[i]);
+        if (oikein) {
+          pisteet++;
+        } else {
+          elamat--;
+        }
+        console.log(`${palaute(oikein, vastaukset[i])} Pisteet: ${pisteet}  Elämät: ${sydamet(elamat)}`);
+      }
+      if (elamat === 0) {
+        console.log("Peli päättyi!");
+      }
+      console.log("");
+      console.log(`Lopputulos ${pisteet}/${kysymykset.length}: ${arvosana(pisteet, kysymykset.length)}`);
+      lopeta();
+    input: [' Sinivalas', 'bambua', 'kotka', '8', 'GEPARDI']
+    output: |
+      Tervetuloa Tietovisaan: Eläimet!
+      Elämät: ♥♥♥
+
+      Kysymys 1/5: Mikä on maailman suurin eläin?
+        Norsu / Sinivalas / Kirahvi
+      >  Sinivalas
+      Oikein! Pisteet: 1  Elämät: ♥♥♥
+
+      Kysymys 2/5: Mitä pandat syövät enimmäkseen?
+        Kalaa / Bambua / Ruohoa
+      > bambua
+      Oikein! Pisteet: 2  Elämät: ♥♥♥
+
+      Kysymys 3/5: Mikä lintu ei osaa lentää?
+        Kotka / Pingviini / Pöllö
+      > kotka
+      Väärin, oikea vastaus oli Pingviini. Pisteet: 2  Elämät: ♥♥
+
+      Kysymys 4/5: Montako jalkaa hämähäkillä on?
+        6 / 8 / 10
+      > 8
+      Oikein! Pisteet: 3  Elämät: ♥♥
+
+      Kysymys 5/5: Mikä on maan nopein eläin?
+        Leijona / Hevonen / Gepardi
+      > GEPARDI
+      Oikein! Pisteet: 4  Elämät: ♥♥
+
+      Lopputulos 4/5: Hienoa!
+  - id: js-project-quiz-10
+    title: 'Aja ja näytä'
+    intro: |
+      Tänään ei tule uutta koodia. Tarkista, että koko peli toimii omalla koneellasi puhtaalta pöydältä, yritä saada se rikki ja näytä se sitten jollekulle.
+
+      Käytit muuttujia, merkkijonoja, ehtolauseita, yhdeksää funktiota, listoja, listojen listaa, `for`- ja `while`-silmukoita, totuusarvoja ja satunnaislukuja. Se on oikea ohjelma!
+    input: ['sinivalas', 'ruohoa', 'kotka', '6']
+    output: |
+      Tervetuloa Tietovisaan: Eläimet!
+      Elämät: ♥♥♥
+
+      Kysymys 1/5: Mikä on maailman suurin eläin?
+        Norsu / Sinivalas / Kirahvi
+      > sinivalas
+      Oikein! Pisteet: 1  Elämät: ♥♥♥
+
+      Kysymys 2/5: Mitä pandat syövät enimmäkseen?
+        Kalaa / Bambua / Ruohoa
+      > ruohoa
+      Väärin, oikea vastaus oli Bambua. Pisteet: 1  Elämät: ♥♥
+
+      Kysymys 3/5: Mikä lintu ei osaa lentää?
+        Kotka / Pingviini / Pöllö
+      > kotka
+      Väärin, oikea vastaus oli Pingviini. Pisteet: 1  Elämät: ♥
+
+      Kysymys 4/5: Montako jalkaa hämähäkillä on?
+        6 / 8 / 10
+      > 6
+      Väärin, oikea vastaus oli 8. Pisteet: 1  Elämät: 
+      Peli päättyi!
+
+      Lopputulos 1/5: Harjoittele vielä!
+    checklist:
+      - 'Aloita puhtaalta pöydältä: sulje pääte, avaa uusi ja siirry `cd`:llä kansioon `visa`.'
+      - 'Pelaa loppuun asti: vastaa jokaiseen kysymykseen ja katso arvosanasi.'
+      - 'Kokeile vastauksia ISOILLA KIRJAIMILLA ja ylimääräisillä välilyönneillä. Niiden pitää silti mennä oikein.'
+      - 'Häviä tahallaan: vastaa kolmeen väärin. Pelin pitää sanoa `Peli päättyi!` ja loppua.'
+      - 'Anna opettajasi tai kaverisi pelata yksi kierros.'

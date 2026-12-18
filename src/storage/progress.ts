@@ -18,6 +18,17 @@ export type Progress = {
   challengeBest: Partial<Record<TrackId, number>>
   /** Solved daily exercises: day (YYYY-MM-DD) → card ids. They don't enter the review schedule. */
   daily: Record<string, string[]>
+  /** Project milestones: milestone id → the learner's passing code and when they finished it. */
+  projects: Record<string, MilestoneProgress>
+}
+
+export type MilestoneProgress = {
+  /** The learner's own answer to the milestone's card, saved when it passes its tests. */
+  code?: string
+  /** When the card's tests passed (ISO timestamp). */
+  passed?: string
+  /** When the learner said the program ran on their own machine: the milestone is done. */
+  done?: string
 }
 
 export type AttemptLog = {
@@ -30,7 +41,7 @@ export type AttemptLog = {
   override: boolean
   error?: string
   /** Where the attempt happened. Missing on attempts logged before challenges existed. */
-  mode?: 'practice' | 'challenge' | 'bonus' | 'daily'
+  mode?: 'practice' | 'challenge' | 'bonus' | 'daily' | 'project'
   at: string
 }
 
@@ -40,7 +51,7 @@ const ATTEMPTS_KEY = 'learn-coding.attempts.v1'
 const MAX_ATTEMPTS = 5000
 
 export function emptyProgress(): Progress {
-  return { version: 1, cards: {}, lessons: {}, streak: null, challengeBest: {}, daily: {} }
+  return { version: 1, cards: {}, lessons: {}, streak: null, challengeBest: {}, daily: {}, projects: {} }
 }
 
 function read(key: string): unknown {
@@ -74,6 +85,7 @@ export function loadProgress(): Progress {
     streak: stored.streak ?? null,
     challengeBest: stored.challengeBest ?? {},
     daily: stored.daily ?? {},
+    projects: stored.projects ?? {},
   }
 }
 
@@ -103,6 +115,11 @@ export function resetAll() {
 export function solveDaily(daily: Progress['daily'], day: string, cardId: string): Progress['daily'] {
   const solved = daily[day] ?? []
   return solved.includes(cardId) ? daily : { ...daily, [day]: [...solved, cardId] }
+}
+
+/** Updates one project milestone's progress. */
+export function updateMilestone(projects: Progress['projects'], id: string, change: Partial<MilestoneProgress>): Progress['projects'] {
+  return { ...projects, [id]: { ...projects[id], ...change } }
 }
 
 // ---------- Streak ----------

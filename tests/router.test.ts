@@ -15,6 +15,8 @@ test('routes round-trip through their hash', () => {
     { name: 'stats', track: 'js' },
     { name: 'cheatsheet', track: 'js' },
     { name: 'daily', track: 'js' },
+    { name: 'project', projectId: 'js-project-quiz' },
+    { name: 'milestone', milestoneId: 'js-project-quiz-3' },
   ]
   for (const r of routes) expect(parseRoute(href(r))).toEqual(r)
 })
