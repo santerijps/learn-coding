@@ -84,3 +84,4 @@ export const tracks: TrackSource[] = [
   },
 ]
 export { daily } from './daily'
+export { projects } from './projects'

@@ -1,0 +1,1131 @@
+id: js-project-quiz
+title: 'Quiz Master'
+summary: 'A quiz game on your own topic that runs in the terminal, with score, lives and a grade.'
+intro: |
+  Quiz Master is a quiz game that runs in your terminal, on a topic you choose. By the end it asks the questions in random order, shows the options, keeps score, takes a life for every wrong answer and gives you a grade.
+
+  You build it in ten milestones of about 30 minutes, one per school day. Each milestone has three steps:
+
+  - **Code it here:** write one function and test it in the app, like a card.
+  - **Add it to your file:** the app shows exactly what to change in `quiz.mjs`.
+  - **Run it on your machine:** run `node quiz.mjs` and compare with what the app shows.
+
+  The program runs from the first day and grows a little every day. You only need what you already know: variables, strings, conditionals, functions, lists and loops. The few new things are explained when you need them.
+requires: [js-funktiot, js-taulukot, js-silmukat]
+file: quiz.mjs
+helpers:
+  - name: ask.mjs
+    code: |
+      // A ready-made helper for reading what the player types.
+      // You don't need to understand this file yet: just keep it next to quiz.mjs.
+      import { createInterface } from "node:readline";
+
+      let reader;
+      let lines;
+
+      // Prints the question and waits until the player types an answer and presses Enter.
+      export async function ask(question) {
+        if (!reader) {
+          reader = createInterface({ input: process.stdin });
+          lines = reader[Symbol.asyncIterator]();
+        }
+        process.stdout.write(question);
+        const next = await lines.next();
+        const answer = next.done ? "" : next.value;
+        // When the answers come from a file instead of the keyboard, show them like typed ones.
+        if (!process.stdin.isTTY) {
+          console.log(answer);
+        }
+        return answer;
+      }
+
+      // Stops listening to the keyboard, so the program can end.
+      export function done() {
+        reader?.close();
+      }
+milestones:
+  - id: js-project-quiz-1
+    title: 'Set up and say hello'
+    intro: |
+      Today you make the project folder and the file the whole game will live in, and run it for the first time.
+
+      The file is called `quiz.mjs`. The ending `.mjs` (instead of `.js`) tells Node that the file is a module. In a few days that lets you use a ready-made helper file for reading what the player types.
+    card:
+      id: js-project-quiz-1
+      prompt: 'Write a function `welcome(topic)` that returns the welcome line for a quiz about `topic`.'
+      steps:
+        - 'Return a template literal: `Welcome to Quiz Master: `, then `${topic}`, then `!`.'
+      check: test
+      examples:
+        - { code: 'welcome("Space")', result: '"Welcome to Quiz Master: Space!"' }
+        - { code: 'welcome("Football")', result: '"Welcome to Quiz Master: Football!"' }
+      solution: |
+        function welcome(topic) {
+          return `Welcome to Quiz Master: ${topic}!`;
+        }
+    add: |
+      - Make a folder called `quiz`, for example on your desktop, and open it in your code editor.
+      - Create a new file `quiz.mjs` in it and type in the code below. Your own `welcome` function goes in the middle.
+      - You can pick another topic than `"Space"` already now. Tomorrow you'll write questions for it.
+    file: |
+      // Quiz Master
+
+      const topic = "Space";
+
+      // ---- Functions ----
+
+      function welcome(topic) {
+        return `Welcome to Quiz Master: ${topic}!`;
+      }
+
+      // ---- The game ----
+
+      console.log(welcome(topic));
+    output: |
+      Welcome to Quiz Master: Space!
+  - id: js-project-quiz-2
+    title: 'Questions in lists'
+    intro: |
+      A quiz needs questions. You keep them in two lists that go together: `questions[0]` is answered by `answers[0]`, `questions[1]` by `answers[1]`, and so on.
+
+      A for loop goes through the questions and prints each one with a heading like `Question 2/3:`. For now the program prints the answers too, so you can see that the two lists match.
+    card:
+      id: js-project-quiz-2
+      prompt: 'Write a function `questionLabel(n, total, question)` that returns the heading line of a question.'
+      steps:
+        - 'Return `Question `, then `n`, a slash, `total`, a colon and a space, and then `question`, all in one template literal.'
+      check: test
+      examples:
+        - { code: 'questionLabel(1, 3, "Which planet is the largest?")', result: '"Question 1/3: Which planet is the largest?"' }
+        - { code: 'questionLabel(10, 10, "Last one?")', result: '"Question 10/10: Last one?"' }
+      solution: |
+        function questionLabel(n, total, question) {
+          return `Question ${n}/${total}: ${question}`;
+        }
+    add: |
+      Add the two lists under `topic`, your `questionLabel` function under `welcome`, and the loop at the bottom.
+
+      The loop counts `i` from `0`, but people count from 1, so the heading gets `i + 1`.
+    file: |
+      // Quiz Master
+
+      const topic = "Space";
+      const questions = [
+        "Which planet is the largest?",
+        "What is the closest star to the Earth?",
+        "How many planets are in the solar system?",
+      ];
+      const answers = ["Jupiter", "The Sun", "8"];
+
+      // ---- Functions ----
+
+      function welcome(topic) {
+        return `Welcome to Quiz Master: ${topic}!`;
+      }
+
+      function questionLabel(n, total, question) {
+        return `Question ${n}/${total}: ${question}`;
+      }
+
+      // ---- The game ----
+
+      console.log(welcome(topic));
+      for (let i = 0; i < questions.length; i++) {
+        console.log(questionLabel(i + 1, questions.length, questions[i]));
+        console.log(`Answer: ${answers[i]}`);
+      }
+    output: |
+      Welcome to Quiz Master: Space!
+      Question 1/3: Which planet is the largest?
+      Answer: Jupiter
+      Question 2/3: What is the closest star to the Earth?
+      Answer: The Sun
+      Question 3/3: How many planets are in the solar system?
+      Answer: 8
+  - id: js-project-quiz-3
+    title: 'Check an answer'
+    intro: |
+      The player might type `jupiter`, `Jupiter` or ` JUPITER `. All of them should count as right. Before comparing, you make both answers lowercase and remove the spaces at the ends.
+
+      Today the program doesn't ask the player yet. It tries your function with a list of pretend answers, `tries`, and prints `true` or `false` for each one.
+    card:
+      id: js-project-quiz-3
+      prompt: 'Write a function `isCorrect(given, right)` that returns `true` when the player''s answer matches the right one, ignoring capitals and extra spaces.'
+      steps:
+        - 'Clean up `given`: remove the spaces at both ends with `.trim()` and make it lowercase with `.toLowerCase()`.'
+        - 'Do the same to `right`.'
+        - 'Return whether the two cleaned strings are equal (`===`).'
+      check: test
+      examples:
+        - { code: 'isCorrect("Jupiter", "Jupiter")', result: 'true' }
+        - { code: 'isCorrect(" jupiter ", "Jupiter")', result: 'true' }
+        - { code: 'isCorrect("THE SUN", "The Sun")', result: 'true' }
+        - { code: 'isCorrect("Mars", "Jupiter")', result: 'false' }
+        - { code: 'isCorrect("", "Jupiter")', result: 'false' }
+      solution: |
+        function isCorrect(given, right) {
+          return given.trim().toLowerCase() === right.trim().toLowerCase();
+        }
+    add: |
+      Add `isCorrect` under `questionLabel` and change the loop to try the pretend answers instead of printing the right ones.
+    file: |
+      // Quiz Master
+
+      const topic = "Space";
+      const questions = [
+        "Which planet is the largest?",
+        "What is the closest star to the Earth?",
+        "How many planets are in the solar system?",
+      ];
+      const answers = ["Jupiter", "The Sun", "8"];
+
+      // ---- Functions ----
+
+      function welcome(topic) {
+        return `Welcome to Quiz Master: ${topic}!`;
+      }
+
+      function questionLabel(n, total, question) {
+        return `Question ${n}/${total}: ${question}`;
+      }
+
+      function isCorrect(given, right) {
+        return given.trim().toLowerCase() === right.trim().toLowerCase();
+      }
+
+      // ---- The game ----
+
+      console.log(welcome(topic));
+      const tries = ["jupiter", "the moon", " 8 "];
+      for (let i = 0; i < questions.length; i++) {
+        console.log(questionLabel(i + 1, questions.length, questions[i]));
+        console.log(`"${tries[i]}" is correct: ${isCorrect(tries[i], answers[i])}`);
+      }
+    output: |
+      Welcome to Quiz Master: Space!
+      Question 1/3: Which planet is the largest?
+      "jupiter" is correct: true
+      Question 2/3: What is the closest star to the Earth?
+      "the moon" is correct: false
+      Question 3/3: How many planets are in the solar system?
+      " 8 " is correct: true
+  - id: js-project-quiz-4
+    title: 'Ask and keep score'
+    intro: |
+      Today the quiz becomes a game: it asks every question, waits for the player's answer and keeps score.
+
+      Reading what someone types needs code you haven't learned yet, so the project comes with a ready-made helper file, `ask.mjs`. Download it and put it in the same folder as `quiz.mjs`. You don't need to understand it yet. You use it like this:
+
+      ```js
+      import { ask, done } from "./ask.mjs";
+
+      const reply = await ask("> ");
+      ```
+
+      - `import` at the top of the file brings the `ask` and `done` functions in from `ask.mjs`.
+      - `ask("> ")` prints `> ` and waits until the player types something and presses Enter.
+      - `await` makes the program wait for that answer before going on. Always write it in front of `ask`.
+      - `done()` at the very end lets the program stop. Without it, it keeps waiting for the keyboard.
+    card:
+      id: js-project-quiz-4
+      prompt: 'Write a function `feedback(correct, right)` that returns what the game says after an answer.'
+      steps:
+        - 'If `correct` is `true`, return `"Correct!"`.'
+        - 'Otherwise return `Wrong, the answer was `, then `right` and a full stop, in a template literal.'
+      check: test
+      examples:
+        - { code: 'feedback(true, "Jupiter")', result: '"Correct!"' }
+        - { code: 'feedback(false, "Jupiter")', result: '"Wrong, the answer was Jupiter."' }
+        - { code: 'feedback(false, "8")', result: '"Wrong, the answer was 8."' }
+      solution: |
+        function feedback(correct, right) {
+          if (correct) {
+            return "Correct!";
+          }
+          return `Wrong, the answer was ${right}.`;
+        }
+    add: |
+      Add the `import` line at the very top, your `feedback` function under `isCorrect`, and replace the old loop with the game loop below.
+
+      - `score` starts at `0` and goes up by one for each right answer.
+      - `console.log("")` prints an empty line, so the questions don't run together.
+    file: |
+      import { ask, done } from "./ask.mjs";
+
+      // Quiz Master
+
+      const topic = "Space";
+      const questions = [
+        "Which planet is the largest?",
+        "What is the closest star to the Earth?",
+        "How many planets are in the solar system?",
+      ];
+      const answers = ["Jupiter", "The Sun", "8"];
+
+      // ---- Functions ----
+
+      function welcome(topic) {
+        return `Welcome to Quiz Master: ${topic}!`;
+      }
+
+      function questionLabel(n, total, question) {
+        return `Question ${n}/${total}: ${question}`;
+      }
+
+      function isCorrect(given, right) {
+        return given.trim().toLowerCase() === right.trim().toLowerCase();
+      }
+
+      function feedback(correct, right) {
+        if (correct) {
+          return "Correct!";
+        }
+        return `Wrong, the answer was ${right}.`;
+      }
+
+      // ---- The game ----
+
+      console.log(welcome(topic));
+      let score = 0;
+      for (let i = 0; i < questions.length; i++) {
+        console.log("");
+        console.log(questionLabel(i + 1, questions.length, questions[i]));
+        const reply = await ask("> ");
+        const correct = isCorrect(reply, answers[i]);
+        if (correct) {
+          score++;
+        }
+        console.log(`${feedback(correct, answers[i])} Score: ${score}`);
+      }
+      console.log("");
+      console.log(`Final score ${score}/${questions.length}`);
+      done();
+    input: ['jupiter', 'the moon', '8']
+    output: |
+      Welcome to Quiz Master: Space!
+
+      Question 1/3: Which planet is the largest?
+      > jupiter
+      Correct! Score: 1
+
+      Question 2/3: What is the closest star to the Earth?
+      > the moon
+      Wrong, the answer was The Sun. Score: 1
+
+      Question 3/3: How many planets are in the solar system?
+      > 8
+      Correct! Score: 2
+
+      Final score 2/3
+  - id: js-project-quiz-5
+    title: 'Grade the result'
+    intro: |
+      At the end the game should say how well the player did. A percentage works for any number of questions: 7 right out of 10 is 70 %, and so is 14 out of 20.
+    card:
+      id: js-project-quiz-5
+      prompt: 'Write a function `grade(score, total)` that returns a message based on how many answers were right.'
+      steps:
+        - 'Work out the percentage: `const percent = score / total * 100;`'
+        - 'If `percent` is at least 90, return `"Excellent!"`.'
+        - 'Else if it is at least 70, return `"Great job!"`.'
+        - 'Else if it is at least 50, return `"Not bad!"`.'
+        - 'Otherwise return `"Keep practising!"`.'
+      check: test
+      examples:
+        - { code: 'grade(10, 10)', result: '"Excellent!"' }
+        - { code: 'grade(9, 10)', result: '"Excellent!"' }
+        - { code: 'grade(7, 10)', result: '"Great job!"' }
+        - { code: 'grade(2, 3)', result: '"Not bad!"' }
+        - { code: 'grade(1, 10)', result: '"Keep practising!"' }
+        - { code: 'grade(0, 3)', result: '"Keep practising!"' }
+      solution: |
+        function grade(score, total) {
+          const percent = score / total * 100;
+          if (percent >= 90) {
+            return "Excellent!";
+          } else if (percent >= 70) {
+            return "Great job!";
+          } else if (percent >= 50) {
+            return "Not bad!";
+          }
+          return "Keep practising!";
+        }
+    add: |
+      Add `grade` under `feedback` and put the grade on the last line the game prints.
+    file: |
+      import { ask, done } from "./ask.mjs";
+
+      // Quiz Master
+
+      const topic = "Space";
+      const questions = [
+        "Which planet is the largest?",
+        "What is the closest star to the Earth?",
+        "How many planets are in the solar system?",
+      ];
+      const answers = ["Jupiter", "The Sun", "8"];
+
+      // ---- Functions ----
+
+      function welcome(topic) {
+        return `Welcome to Quiz Master: ${topic}!`;
+      }
+
+      function questionLabel(n, total, question) {
+        return `Question ${n}/${total}: ${question}`;
+      }
+
+      function isCorrect(given, right) {
+        return given.trim().toLowerCase() === right.trim().toLowerCase();
+      }
+
+      function feedback(correct, right) {
+        if (correct) {
+          return "Correct!";
+        }
+        return `Wrong, the answer was ${right}.`;
+      }
+
+      function grade(score, total) {
+        const percent = score / total * 100;
+        if (percent >= 90) {
+          return "Excellent!";
+        } else if (percent >= 70) {
+          return "Great job!";
+        } else if (percent >= 50) {
+          return "Not bad!";
+        }
+        return "Keep practising!";
+      }
+
+      // ---- The game ----
+
+      console.log(welcome(topic));
+      let score = 0;
+      for (let i = 0; i < questions.length; i++) {
+        console.log("");
+        console.log(questionLabel(i + 1, questions.length, questions[i]));
+        const reply = await ask("> ");
+        const correct = isCorrect(reply, answers[i]);
+        if (correct) {
+          score++;
+        }
+        console.log(`${feedback(correct, answers[i])} Score: ${score}`);
+      }
+      console.log("");
+      console.log(`Final score ${score}/${questions.length}: ${grade(score, questions.length)}`);
+      done();
+    input: ['jupiter', 'the moon', '8']
+    output: |
+      Welcome to Quiz Master: Space!
+
+      Question 1/3: Which planet is the largest?
+      > jupiter
+      Correct! Score: 1
+
+      Question 2/3: What is the closest star to the Earth?
+      > the moon
+      Wrong, the answer was The Sun. Score: 1
+
+      Question 3/3: How many planets are in the solar system?
+      > 8
+      Correct! Score: 2
+
+      Final score 2/3: Not bad!
+  - id: js-project-quiz-6
+    title: 'Multiple choice'
+    intro: |
+      Guessing a word out of nowhere is hard. Let's show the player a few options under each question.
+
+      Every question gets its own list of options, so `choices` is a list of lists: `choices[0]` is the list `["Mars", "Jupiter", "Venus"]`. The player still types the answer itself.
+    card:
+      id: js-project-quiz-6
+      prompt: 'Write a function `formatOptions(list)` that joins the answer options into one line, separated by ` / `.'
+      hint: 'Lists also have a ready-made method for this: `list.join(" / ")`. Both ways are fine.'
+      steps:
+        - 'Make a variable `text` that starts as an empty string `""`.'
+        - 'Loop with `i` from `0` to the length of `list`:'
+        - - 'If `i` is greater than `0`, add `" / "` to `text`.'
+          - 'Add `list[i]` to `text`.'
+        - 'Return `text`.'
+      check: test
+      examples:
+        - { code: 'formatOptions(["Mars", "Jupiter", "Venus"])', result: '"Mars / Jupiter / Venus"' }
+        - { code: 'formatOptions(["Yes", "No"])', result: '"Yes / No"' }
+        - { code: 'formatOptions(["Only one"])', result: '"Only one"' }
+      solution: |
+        function formatOptions(list) {
+          let text = "";
+          for (let i = 0; i < list.length; i++) {
+            if (i > 0) {
+              text += " / ";
+            }
+            text += list[i];
+          }
+          return text;
+        }
+    add: |
+      Add the `choices` list under `answers`, your function under `grade`, and one line in the loop that prints the options under the question.
+    file: |
+      import { ask, done } from "./ask.mjs";
+
+      // Quiz Master
+
+      const topic = "Space";
+      const questions = [
+        "Which planet is the largest?",
+        "What is the closest star to the Earth?",
+        "How many planets are in the solar system?",
+      ];
+      const answers = ["Jupiter", "The Sun", "8"];
+      const choices = [
+        ["Mars", "Jupiter", "Venus"],
+        ["Sirius", "The Sun", "Polaris"],
+        ["7", "8", "9"],
+      ];
+
+      // ---- Functions ----
+
+      function welcome(topic) {
+        return `Welcome to Quiz Master: ${topic}!`;
+      }
+
+      function questionLabel(n, total, question) {
+        return `Question ${n}/${total}: ${question}`;
+      }
+
+      function isCorrect(given, right) {
+        return given.trim().toLowerCase() === right.trim().toLowerCase();
+      }
+
+      function feedback(correct, right) {
+        if (correct) {
+          return "Correct!";
+        }
+        return `Wrong, the answer was ${right}.`;
+      }
+
+      function grade(score, total) {
+        const percent = score / total * 100;
+        if (percent >= 90) {
+          return "Excellent!";
+        } else if (percent >= 70) {
+          return "Great job!";
+        } else if (percent >= 50) {
+          return "Not bad!";
+        }
+        return "Keep practising!";
+      }
+
+      function formatOptions(list) {
+        let text = "";
+        for (let i = 0; i < list.length; i++) {
+          if (i > 0) {
+            text += " / ";
+          }
+          text += list[i];
+        }
+        return text;
+      }
+
+      // ---- The game ----
+
+      console.log(welcome(topic));
+      let score = 0;
+      for (let i = 0; i < questions.length; i++) {
+        console.log("");
+        console.log(questionLabel(i + 1, questions.length, questions[i]));
+        console.log(`  ${formatOptions(choices[i])}`);
+        const reply = await ask("> ");
+        const correct = isCorrect(reply, answers[i]);
+        if (correct) {
+          score++;
+        }
+        console.log(`${feedback(correct, answers[i])} Score: ${score}`);
+      }
+      console.log("");
+      console.log(`Final score ${score}/${questions.length}: ${grade(score, questions.length)}`);
+      done();
+    input: ['jupiter', 'polaris', '8']
+    output: |
+      Welcome to Quiz Master: Space!
+
+      Question 1/3: Which planet is the largest?
+        Mars / Jupiter / Venus
+      > jupiter
+      Correct! Score: 1
+
+      Question 2/3: What is the closest star to the Earth?
+        Sirius / The Sun / Polaris
+      > polaris
+      Wrong, the answer was The Sun. Score: 1
+
+      Question 3/3: How many planets are in the solar system?
+        7 / 8 / 9
+      > 8
+      Correct! Score: 2
+
+      Final score 2/3: Not bad!
+  - id: js-project-quiz-7
+    title: 'Three lives'
+    intro: |
+      Now the game gets exciting: the player has three lives, and every wrong answer takes one. When the lives run out, the game is over.
+
+      The loop goes on only while there are questions left **and** lives left: `i < questions.length && lives > 0`. When `lives` reaches `0`, the condition is `false` and the loop stops.
+    card:
+      id: js-project-quiz-7
+      prompt: 'Write a function `hearts(lives)` that returns one `♥` for each life left.'
+      steps:
+        - 'Make a variable `text` that starts as `""`.'
+        - 'Loop `lives` times (`i` from `0` while `i < lives`):'
+        - - 'Add `"♥"` to `text`.'
+        - 'Return `text`.'
+      check: test
+      examples:
+        - { code: 'hearts(3)', result: '"♥♥♥"' }
+        - { code: 'hearts(1)', result: '"♥"' }
+        - { code: 'hearts(0)', result: '""' }
+      solution: |
+        function hearts(lives) {
+          let text = "";
+          for (let i = 0; i < lives; i++) {
+            text += "♥";
+          }
+          return text;
+        }
+    add: |
+      Add `hearts` under `formatOptions`. In the game:
+
+      - add `let lives = 3;` and print the lives at the start,
+      - add `&& lives > 0` to the loop condition,
+      - take a life (`lives--`) in a new `else` branch,
+      - print `Game over!` after the loop if the lives ran out.
+
+      To copy the `♥` sign, use the copy button or paste it from here: ♥
+    file: |
+      import { ask, done } from "./ask.mjs";
+
+      // Quiz Master
+
+      const topic = "Space";
+      const questions = [
+        "Which planet is the largest?",
+        "What is the closest star to the Earth?",
+        "How many planets are in the solar system?",
+      ];
+      const answers = ["Jupiter", "The Sun", "8"];
+      const choices = [
+        ["Mars", "Jupiter", "Venus"],
+        ["Sirius", "The Sun", "Polaris"],
+        ["7", "8", "9"],
+      ];
+
+      // ---- Functions ----
+
+      function welcome(topic) {
+        return `Welcome to Quiz Master: ${topic}!`;
+      }
+
+      function questionLabel(n, total, question) {
+        return `Question ${n}/${total}: ${question}`;
+      }
+
+      function isCorrect(given, right) {
+        return given.trim().toLowerCase() === right.trim().toLowerCase();
+      }
+
+      function feedback(correct, right) {
+        if (correct) {
+          return "Correct!";
+        }
+        return `Wrong, the answer was ${right}.`;
+      }
+
+      function grade(score, total) {
+        const percent = score / total * 100;
+        if (percent >= 90) {
+          return "Excellent!";
+        } else if (percent >= 70) {
+          return "Great job!";
+        } else if (percent >= 50) {
+          return "Not bad!";
+        }
+        return "Keep practising!";
+      }
+
+      function formatOptions(list) {
+        let text = "";
+        for (let i = 0; i < list.length; i++) {
+          if (i > 0) {
+            text += " / ";
+          }
+          text += list[i];
+        }
+        return text;
+      }
+
+      function hearts(lives) {
+        let text = "";
+        for (let i = 0; i < lives; i++) {
+          text += "♥";
+        }
+        return text;
+      }
+
+      // ---- The game ----
+
+      console.log(welcome(topic));
+      let score = 0;
+      let lives = 3;
+      console.log(`Lives: ${hearts(lives)}`);
+      for (let i = 0; i < questions.length && lives > 0; i++) {
+        console.log("");
+        console.log(questionLabel(i + 1, questions.length, questions[i]));
+        console.log(`  ${formatOptions(choices[i])}`);
+        const reply = await ask("> ");
+        const correct = isCorrect(reply, answers[i]);
+        if (correct) {
+          score++;
+        } else {
+          lives--;
+        }
+        console.log(`${feedback(correct, answers[i])} Score: ${score}  Lives: ${hearts(lives)}`);
+      }
+      if (lives === 0) {
+        console.log("Game over!");
+      }
+      console.log("");
+      console.log(`Final score ${score}/${questions.length}: ${grade(score, questions.length)}`);
+      done();
+    input: ['jupiter', 'polaris', '7']
+    output: |
+      Welcome to Quiz Master: Space!
+      Lives: ♥♥♥
+
+      Question 1/3: Which planet is the largest?
+        Mars / Jupiter / Venus
+      > jupiter
+      Correct! Score: 1  Lives: ♥♥♥
+
+      Question 2/3: What is the closest star to the Earth?
+        Sirius / The Sun / Polaris
+      > polaris
+      Wrong, the answer was The Sun. Score: 1  Lives: ♥♥
+
+      Question 3/3: How many planets are in the solar system?
+        7 / 8 / 9
+      > 7
+      Wrong, the answer was 8. Score: 1  Lives: ♥
+
+      Final score 1/3: Keep practising!
+  - id: js-project-quiz-8
+    title: 'Random order'
+    intro: |
+      If the questions always come in the same order, the player learns the answers by heart. Let's shuffle them.
+
+      Two new tools:
+
+      - `Math.random()` gives a random decimal number from `0` up to (but not including) `1`, like `0.7312`.
+      - `Math.floor(x)` rounds a number down: `Math.floor(2.9)` is `2`.
+
+      So `Math.floor(Math.random() * 3)` is a random whole number `0`, `1` or `2`: a random index for a list of three.
+
+      Your function keeps picking random indexes and keeps the ones it hasn't picked yet, until it has all of them. Then the game asks the questions in that order. A `while` loop fits, because you don't know in advance how many tries it takes.
+    card:
+      id: js-project-quiz-8
+      prompt: 'Write a function `randomOrder(count)` that returns the numbers `0` to `count - 1` in a random order.'
+      steps:
+        - 'Make an empty list `order`.'
+        - 'While `order` has fewer than `count` items:'
+        - - 'Pick a random index: `const i = Math.floor(Math.random() * count);`'
+          - 'If `order` does **not** include `i` yet, push `i` to `order`.'
+        - 'Return `order`.'
+      check: test
+      examples:
+        - { code: 'randomOrder(1)', result: '[0]' }
+        - { code: 'randomOrder(0)', result: '[]' }
+        - { code: 'randomOrder(5).length', result: '5' }
+      tests:
+        - '[...randomOrder(5)].sort().join() === "0,1,2,3,4"'
+        - '[...randomOrder(10)].sort((a, b) => a - b).join() === "0,1,2,3,4,5,6,7,8,9"'
+      solution: |
+        function randomOrder(count) {
+          const order = [];
+          while (order.length < count) {
+            const i = Math.floor(Math.random() * count);
+            if (!order.includes(i)) {
+              order.push(i);
+            }
+          }
+          return order;
+        }
+    add: |
+      Add `randomOrder` under `hearts` and change the loop:
+
+      - the loop counter is now `n`: how many questions have been asked so far,
+      - `const i = order[n];` picks which question to ask next.
+
+      Run the game a few times: the order should change every time. (The answers below are an example; your order will differ.)
+    file: |
+      import { ask, done } from "./ask.mjs";
+
+      // Quiz Master
+
+      const topic = "Space";
+      const questions = [
+        "Which planet is the largest?",
+        "What is the closest star to the Earth?",
+        "How many planets are in the solar system?",
+      ];
+      const answers = ["Jupiter", "The Sun", "8"];
+      const choices = [
+        ["Mars", "Jupiter", "Venus"],
+        ["Sirius", "The Sun", "Polaris"],
+        ["7", "8", "9"],
+      ];
+
+      // ---- Functions ----
+
+      function welcome(topic) {
+        return `Welcome to Quiz Master: ${topic}!`;
+      }
+
+      function questionLabel(n, total, question) {
+        return `Question ${n}/${total}: ${question}`;
+      }
+
+      function isCorrect(given, right) {
+        return given.trim().toLowerCase() === right.trim().toLowerCase();
+      }
+
+      function feedback(correct, right) {
+        if (correct) {
+          return "Correct!";
+        }
+        return `Wrong, the answer was ${right}.`;
+      }
+
+      function grade(score, total) {
+        const percent = score / total * 100;
+        if (percent >= 90) {
+          return "Excellent!";
+        } else if (percent >= 70) {
+          return "Great job!";
+        } else if (percent >= 50) {
+          return "Not bad!";
+        }
+        return "Keep practising!";
+      }
+
+      function formatOptions(list) {
+        let text = "";
+        for (let i = 0; i < list.length; i++) {
+          if (i > 0) {
+            text += " / ";
+          }
+          text += list[i];
+        }
+        return text;
+      }
+
+      function hearts(lives) {
+        let text = "";
+        for (let i = 0; i < lives; i++) {
+          text += "♥";
+        }
+        return text;
+      }
+
+      function randomOrder(count) {
+        const order = [];
+        while (order.length < count) {
+          const i = Math.floor(Math.random() * count);
+          if (!order.includes(i)) {
+            order.push(i);
+          }
+        }
+        return order;
+      }
+
+      // ---- The game ----
+
+      console.log(welcome(topic));
+      let score = 0;
+      let lives = 3;
+      console.log(`Lives: ${hearts(lives)}`);
+      const order = randomOrder(questions.length);
+      for (let n = 0; n < order.length && lives > 0; n++) {
+        const i = order[n];
+        console.log("");
+        console.log(questionLabel(n + 1, questions.length, questions[i]));
+        console.log(`  ${formatOptions(choices[i])}`);
+        const reply = await ask("> ");
+        const correct = isCorrect(reply, answers[i]);
+        if (correct) {
+          score++;
+        } else {
+          lives--;
+        }
+        console.log(`${feedback(correct, answers[i])} Score: ${score}  Lives: ${hearts(lives)}`);
+      }
+      if (lives === 0) {
+        console.log("Game over!");
+      }
+      console.log("");
+      console.log(`Final score ${score}/${questions.length}: ${grade(score, questions.length)}`);
+      done();
+    input: ['jupiter', '9', 'the sun']
+    output: |
+      Welcome to Quiz Master: Space!
+      Lives: ♥♥♥
+
+      Question 1/3: Which planet is the largest?
+        Mars / Jupiter / Venus
+      > jupiter
+      Correct! Score: 1  Lives: ♥♥♥
+
+      Question 2/3: How many planets are in the solar system?
+        7 / 8 / 9
+      > 9
+      Wrong, the answer was 8. Score: 1  Lives: ♥♥
+
+      Question 3/3: What is the closest star to the Earth?
+        Sirius / The Sun / Polaris
+      > the sun
+      Correct! Score: 2  Lives: ♥♥
+
+      Final score 2/3: Not bad!
+  - id: js-project-quiz-9
+    title: 'Make it yours'
+    intro: |
+      Time to make the quiz your own! Pick a topic you know a lot about (football, a game, music, animals…) and write **at least ten** questions, each with its answer and three options.
+
+      With long lists it's easy to forget an answer or leave one empty, and then the game breaks in a strange way. Today's function checks the lists when the game starts and tells you what's wrong.
+    card:
+      id: js-project-quiz-9
+      prompt: 'Write a function `checkLists(questions, answers)` that finds mistakes in the quiz lists.'
+      steps:
+        - 'If `questions` and `answers` have different lengths, return `Questions: `, the number of questions, `, answers: `, the number of answers and `. They should match.` in one template literal.'
+        - 'Loop with `i` over `answers`:'
+        - - 'If `answers[i].trim()` is an empty string, return `Answer ${i + 1} is empty.`'
+        - 'Return `"OK"`.'
+      check: test
+      examples:
+        - { code: 'checkLists(["A?", "B?"], ["a", "b"])', result: '"OK"' }
+        - { code: 'checkLists(["A?", "B?"], ["a"])', result: '"Questions: 2, answers: 1. They should match."' }
+        - { code: 'checkLists(["A?", "B?", "C?"], ["a", " ", "c"])', result: '"Answer 2 is empty."' }
+      solution: |
+        function checkLists(questions, answers) {
+          if (questions.length !== answers.length) {
+            return `Questions: ${questions.length}, answers: ${answers.length}. They should match.`;
+          }
+          for (let i = 0; i < answers.length; i++) {
+            if (answers[i].trim() === "") {
+              return `Answer ${i + 1} is empty.`;
+            }
+          }
+          return "OK";
+        }
+    add: |
+      - Replace `topic`, `questions`, `answers` and `choices` with your own. The example below is about animals; yours can be about anything.
+      - Add `checkLists` under `randomOrder` and call it at the start of the game.
+
+      Keep each answer at the same position in `answers` as its question in `questions`, and make sure the right answer is one of the options.
+    file: |
+      import { ask, done } from "./ask.mjs";
+
+      // Quiz Master
+
+      const topic = "Animals";
+      const questions = [
+        "What is the largest animal in the world?",
+        "How many legs does a spider have?",
+        "Which bird cannot fly?",
+        "What do pandas mostly eat?",
+        "Which animal is the fastest on land?",
+      ];
+      const answers = ["Blue whale", "8", "Penguin", "Bamboo", "Cheetah"];
+      const choices = [
+        ["Elephant", "Blue whale", "Giraffe"],
+        ["6", "8", "10"],
+        ["Eagle", "Penguin", "Owl"],
+        ["Fish", "Bamboo", "Grass"],
+        ["Lion", "Horse", "Cheetah"],
+      ];
+
+      // ---- Functions ----
+
+      function welcome(topic) {
+        return `Welcome to Quiz Master: ${topic}!`;
+      }
+
+      function questionLabel(n, total, question) {
+        return `Question ${n}/${total}: ${question}`;
+      }
+
+      function isCorrect(given, right) {
+        return given.trim().toLowerCase() === right.trim().toLowerCase();
+      }
+
+      function feedback(correct, right) {
+        if (correct) {
+          return "Correct!";
+        }
+        return `Wrong, the answer was ${right}.`;
+      }
+
+      function grade(score, total) {
+        const percent = score / total * 100;
+        if (percent >= 90) {
+          return "Excellent!";
+        } else if (percent >= 70) {
+          return "Great job!";
+        } else if (percent >= 50) {
+          return "Not bad!";
+        }
+        return "Keep practising!";
+      }
+
+      function formatOptions(list) {
+        let text = "";
+        for (let i = 0; i < list.length; i++) {
+          if (i > 0) {
+            text += " / ";
+          }
+          text += list[i];
+        }
+        return text;
+      }
+
+      function hearts(lives) {
+        let text = "";
+        for (let i = 0; i < lives; i++) {
+          text += "♥";
+        }
+        return text;
+      }
+
+      function randomOrder(count) {
+        const order = [];
+        while (order.length < count) {
+          const i = Math.floor(Math.random() * count);
+          if (!order.includes(i)) {
+            order.push(i);
+          }
+        }
+        return order;
+      }
+
+      function checkLists(questions, answers) {
+        if (questions.length !== answers.length) {
+          return `Questions: ${questions.length}, answers: ${answers.length}. They should match.`;
+        }
+        for (let i = 0; i < answers.length; i++) {
+          if (answers[i].trim() === "") {
+            return `Answer ${i + 1} is empty.`;
+          }
+        }
+        return "OK";
+      }
+
+      // ---- The game ----
+
+      console.log(welcome(topic));
+      const problem = checkLists(questions, answers);
+      if (problem !== "OK") {
+        console.log(`Check your lists: ${problem}`);
+      }
+      let score = 0;
+      let lives = 3;
+      console.log(`Lives: ${hearts(lives)}`);
+      const order = randomOrder(questions.length);
+      for (let n = 0; n < order.length && lives > 0; n++) {
+        const i = order[n];
+        console.log("");
+        console.log(questionLabel(n + 1, questions.length, questions[i]));
+        console.log(`  ${formatOptions(choices[i])}`);
+        const reply = await ask("> ");
+        const correct = isCorrect(reply, answers[i]);
+        if (correct) {
+          score++;
+        } else {
+          lives--;
+        }
+        console.log(`${feedback(correct, answers[i])} Score: ${score}  Lives: ${hearts(lives)}`);
+      }
+      if (lives === 0) {
+        console.log("Game over!");
+      }
+      console.log("");
+      console.log(`Final score ${score}/${questions.length}: ${grade(score, questions.length)}`);
+      done();
+    input: [' Blue Whale', 'bamboo', 'eagle', '8', 'CHEETAH']
+    output: |
+      Welcome to Quiz Master: Animals!
+      Lives: ♥♥♥
+
+      Question 1/5: What is the largest animal in the world?
+        Elephant / Blue whale / Giraffe
+      >  Blue Whale
+      Correct! Score: 1  Lives: ♥♥♥
+
+      Question 2/5: What do pandas mostly eat?
+        Fish / Bamboo / Grass
+      > bamboo
+      Correct! Score: 2  Lives: ♥♥♥
+
+      Question 3/5: Which bird cannot fly?
+        Eagle / Penguin / Owl
+      > eagle
+      Wrong, the answer was Penguin. Score: 2  Lives: ♥♥
+
+      Question 4/5: How many legs does a spider have?
+        6 / 8 / 10
+      > 8
+      Correct! Score: 3  Lives: ♥♥
+
+      Question 5/5: Which animal is the fastest on land?
+        Lion / Horse / Cheetah
+      > CHEETAH
+      Correct! Score: 4  Lives: ♥♥
+
+      Final score 4/5: Great job!
+  - id: js-project-quiz-10
+    title: 'Run it and show it'
+    intro: |
+      No new code today. Check that the whole game works on your own computer from a clean start, try to break it, and then show it to someone.
+
+      You used variables, strings, conditionals, nine functions, lists, a list of lists, `for` and `while` loops, booleans and random numbers. That's a real program!
+    input: ['blue whale', 'grass', 'eagle', '6']
+    output: |
+      Welcome to Quiz Master: Animals!
+      Lives: ♥♥♥
+
+      Question 1/5: What is the largest animal in the world?
+        Elephant / Blue whale / Giraffe
+      > blue whale
+      Correct! Score: 1  Lives: ♥♥♥
+
+      Question 2/5: What do pandas mostly eat?
+        Fish / Bamboo / Grass
+      > grass
+      Wrong, the answer was Bamboo. Score: 1  Lives: ♥♥
+
+      Question 3/5: Which bird cannot fly?
+        Eagle / Penguin / Owl
+      > eagle
+      Wrong, the answer was Penguin. Score: 1  Lives: ♥
+
+      Question 4/5: How many legs does a spider have?
+        6 / 8 / 10
+      > 6
+      Wrong, the answer was 8. Score: 1  Lives: 
+      Game over!
+
+      Final score 1/5: Keep practising!
+    checklist:
+      - 'Start from a clean terminal: close it, open a new one and `cd` into your `quiz` folder.'
+      - 'Play to the end: answer every question and see your grade.'
+      - 'Try answers in CAPITALS and with extra spaces. They should still count as right.'
+      - 'Lose on purpose: answer three wrong. The game should say `Game over!` and stop.'
+      - 'Let your teacher or a friend play one round.'

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { diffAnswer, type DiffPart } from '../src/ui/diff'
+import { diffAnswer, diffLines, type DiffPart } from '../src/ui/diff'
 
 const changed = (parts: DiffPart[]) => parts.filter((p) => p.changed).map((p) => p.text)
 
@@ -35,5 +35,22 @@ describe('diffAnswer', () => {
     expect(d.answer.map((p) => p.text).join('')).toBe(answer)
     expect(d.model.map((p) => p.text).join('')).toBe(model)
     expect(changed(d.model)).toEqual(['='])
+  })
+})
+
+describe('diffLines', () => {
+  test('marks added and removed lines in file order', () => {
+    const d = diffLines('a\nb\nc\n', 'a\nx\nc\nd\n')
+    expect(d).toEqual([
+      { text: 'a', kind: 'same' },
+      { text: 'b', kind: 'del' },
+      { text: 'x', kind: 'add' },
+      { text: 'c', kind: 'same' },
+      { text: 'd', kind: 'add' },
+    ])
+  })
+
+  test('a new file is all additions', () => {
+    expect(diffLines('', 'a\nb').map((l) => l.kind)).toEqual(['add', 'add'])
   })
 })

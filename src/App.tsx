@@ -13,6 +13,8 @@ import { StatsPage } from './pages/StatsPage'
 import { CheatSheetPage } from './pages/CheatSheetPage'
 import { NotFound } from './pages/NotFound'
 import { LandingPage } from './pages/LandingPage'
+import { ProjectPage } from './pages/ProjectPage'
+import { MilestonePage } from './pages/MilestonePage'
 
 function Page({ route }: { route: Route }) {
   switch (route.name) {
@@ -40,6 +42,10 @@ function Page({ route }: { route: Route }) {
       return <StatsPage trackId={route.track} />
     case 'cheatsheet':
       return <CheatSheetPage trackId={route.track} />
+    case 'project':
+      return <ProjectPage projectId={route.projectId} />
+    case 'milestone':
+      return <MilestonePage milestoneId={route.milestoneId} />
     case 'notFound':
       return <NotFound />
   }

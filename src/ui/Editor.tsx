@@ -15,6 +15,8 @@ type Props = {
   placeholder: string
   ariaLabel: string
   autoFocus?: boolean
+  /** Text to start with, e.g. code the learner saved earlier. Read only when the editor mounts. */
+  initialValue?: string
 }
 
 /**
@@ -22,7 +24,7 @@ type Props = {
  * must recall every character. JavaScript and Python are multi-line (Ctrl/Cmd+Enter submits); shell
  * commands are single-line (Enter submits). Remount with a new `key` to clear it.
  */
-export function Editor({ language, onChange, onSubmit, placeholder, ariaLabel, autoFocus = true }: Props) {
+export function Editor({ language, onChange, onSubmit, placeholder, ariaLabel, autoFocus = true, initialValue = '' }: Props) {
   const host = useRef<HTMLDivElement>(null)
   const handlers = useRef({ onChange, onSubmit })
   handlers.current = { onChange, onSubmit }
@@ -63,10 +65,11 @@ export function Editor({ language, onChange, onSubmit, placeholder, ariaLabel, a
     }
     const view = new EditorView({
       parent: host.current!,
-      state: EditorState.create({ doc: '', extensions }),
+      state: EditorState.create({ doc: initialValue, extensions }),
     })
     if (autoFocus) view.focus()
     return () => view.destroy()
+    // initialValue is read only on mount, like an uncontrolled input's defaultValue.
   }, [language, placeholder, ariaLabel, autoFocus])
 
   return <div ref={host} className={`editor editor-${language}`} />

@@ -8,6 +8,8 @@ Every JavaScript and Python lesson also has **bonus exercises**: more cards like
 
 The JavaScript track has **daily exercises**: two new cards every day, shown on the home page and the track page. Claude writes them a week ahead, and they're published only after passing the same checks as every other card (see [Daily exercises](#daily-exercises)).
 
+The JavaScript track has a **project**, Quiz Master: a terminal quiz game built over about two weeks in ten milestones. Each milestone's function is written and tested in the app like a card, then added to `quiz.mjs` on the learner's own computer (the app shows the change as a diff) and run there with `node quiz.mjs`. By the end the learner has a whole program running on their machine (see [Projects](#projects)).
+
 Content, in **Finnish and English**:
 
 - **JavaScript**: 18 lessons, from installing Node.js to modules
@@ -43,6 +45,7 @@ Pushing to `main` runs the tests and deploys `dist/` to GitHub Pages (`.github/w
 - **Grading is automatic** (`src/srs/scheduler.ts`): wrong is Again, a hint makes it Hard, fast recall of a known card is Easy, otherwise Good. Missed cards come back once at the end of the round, and the retype step highlights how the answer differs from the model answer (`src/ui/diff.ts`). After a correct answer, the learner's code is shown, with the model answer below it when it was written differently (formatting aside).
 - **Rounds** are always 10 cards (`src/pages/PracticePage.tsx`): a track round (due → new → soonest upcoming), a single-lesson round, or the learner's weakest cards from the stats page (`src/session/weak.ts`). A bonus round (`#/bonus/<lesson>`) is all of a lesson's bonus exercises; it's logged with `mode: "bonus"` but doesn't touch the schedule or the stats.
 - **Daily exercises** (`src/content/daily.ts`, `src/session/daily.ts`, `src/practice/DailyPanel.tsx`): the panel shows the day's two exercises for the learner's local date, or the latest earlier day if the generator has fallen behind. Each one unlocks when the lesson it `requires` is completed. A daily round (`#/daily/js`) is logged with `mode: "daily"`, records solved exercises in `progress.daily` and, like bonus rounds, never touches the review schedule.
+- **Projects** (`src/content/project.ts`, `src/session/project.ts`, `src/practice/ProjectsPanel.tsx`, `src/pages/ProjectPage.tsx`, `src/pages/MilestonePage.tsx`): a project opens once its `requires` lessons are completed, and its milestones open one at a time (`#/project/<id>`, `#/milestone/<id>`). A milestone's card is checked like any test card and logged with `mode: "project"`; the passing answer is saved in `progress.projects`. The milestone is done when the learner ticks "it ran on my machine" (after any `checklist`). "Download my project" builds the file from the milestone files with the learner's own answers swapped in for the model answers. Projects never touch the review schedule.
 - **Timed challenge** (`src/pages/ChallengePage.tsx`): as many correct answers as possible in 60 seconds, with a personal best per track. It's logged for the stats but doesn't change review scheduling.
 - **Landing page** (`src/pages/LandingPage.tsx`, strings in `src/i18n/landing/`): a marketing page at `#/welcome`. It's linked from the home page footer, and the URL can be shared directly. Its "try it now" section runs three real cards through the real checker without logging or scheduling anything.
 - **Data for the teacher:** the "download answer history (JSON)" button on the home page exports every attempt (answer, correct, time, hint, override), so struggling cards can be spotted.
@@ -113,6 +116,41 @@ Put the cards that combine the lesson's topic with earlier lessons at the end of
 `bun run test` checks every card and bonus exercise in every language: each model answer must pass its own tests (JavaScript in Bun, Python with `python3`), an empty answer must fail, exercises must be well-formed, and every language must have the same tracks, lessons and cards in the same order.
 
 Card ids are what learners' progress is stored under, so don't rename them once published. Because ids are shared, progress carries over when a learner switches language.
+
+## Projects
+
+A project is one YAML file in `src/content/<locale>/projects/<track>/NN-slug.yaml`, listed in `src/content/<locale>/projects/index.ts`. Schema: `projectSchema` in `src/content/project.ts`.
+
+```yaml
+id: js-project-quiz            # <track>-project-…, the same in every language
+title: Quiz Master
+summary: One line for the track page.
+intro: |                       # block markdown
+  ...
+requires: [js-funktiot, js-taulukot, js-silmukat]
+file: quiz.mjs                 # the file the learner writes (.mjs: top-level await and import work)
+helpers:                       # ready-made files the learner downloads
+  - name: ask.mjs
+    code: |
+      ...
+milestones:
+  - id: js-project-quiz-4      # <project id>-n
+    title: Ask and keep score
+    intro: |                   # what it adds, and anything new it teaches
+      ...
+    card:                      # optional test card; its id is the milestone id
+      ...
+    add: |                     # how to change the file; the app shows the diff under it
+      ...
+    file: |                    # the whole file after this milestone (left out when unchanged)
+      ...
+    input: [jupiter, the moon, '8']   # what the learner types when running it
+    output: |                  # what the terminal shows, typed lines included
+      ...
+    checklist: [...]           # optional: things to check by hand before it counts as done
+```
+
+The content tests check each card like any other, that the card's model answer is in the milestone's `file` verbatim (so the learner's own code can replace it in the download), and that every milestone's file really runs with Bun: given `input` on stdin, with `Math.random` seeded, it must print exactly `output`. The helper `ask.mjs` echoes typed lines when stdin isn't a terminal, so the piped output looks like a real session. When you change a milestone's `file`, later milestones that build on it usually need the same change, and `bun run test` shows any `output` that no longer matches.
 
 ## Daily exercises
 

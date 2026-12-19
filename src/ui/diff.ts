@@ -61,3 +61,34 @@ export function diffAnswer(answer: string, model: string): { answer: DiffPart[];
 
   return { answer: parts(ta, matchedA), model: parts(tb, matchedB) }
 }
+
+export type LineChange = { text: string; kind: 'same' | 'add' | 'del' }
+
+/**
+ * Line-level diff between two versions of a file (longest common subsequence), for showing what a
+ * project milestone changes: kept lines, lines to add and lines to remove, in file order.
+ */
+export function diffLines(before: string, after: string): LineChange[] {
+  const a = before ? before.replace(/\n$/, '').split('\n') : []
+  const b = after ? after.replace(/\n$/, '').split('\n') : []
+  const lcs = Array.from({ length: a.length + 1 }, () => new Uint16Array(b.length + 1))
+  for (let i = a.length - 1; i >= 0; i--) {
+    for (let j = b.length - 1; j >= 0; j--) {
+      lcs[i]![j] = a[i] === b[j] ? lcs[i + 1]![j + 1]! + 1 : Math.max(lcs[i + 1]![j]!, lcs[i]![j + 1]!)
+    }
+  }
+  const out: LineChange[] = []
+  let i = 0
+  let j = 0
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) {
+      out.push({ text: a[i]!, kind: 'same' })
+      i++
+      j++
+    } else if (lcs[i + 1]![j]! >= lcs[i]![j + 1]!) out.push({ text: a[i++]!, kind: 'del' })
+    else out.push({ text: b[j++]!, kind: 'add' })
+  }
+  while (i < a.length) out.push({ text: a[i++]!, kind: 'del' })
+  while (j < b.length) out.push({ text: b[j++]!, kind: 'add' })
+  return out
+}
