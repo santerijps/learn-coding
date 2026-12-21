@@ -39,23 +39,14 @@ export function MilestonePage({ milestoneId }: { milestoneId: string }) {
     </nav>
   )
 
-  if (!status.unlocked || state === 'locked') {
+  if (state === 'locked') {
     return (
       <div className="page">
         {crumbs}
         <h1>{milestone.title}</h1>
-        <p className="lead">
-          {status.unlocked
-            ? m.milestoneLockedLong
-            : m.projectLocked(
-                project.requires
-                  .filter((id) => !progress.lessons[id])
-                  .map((id) => course.trackById.get(project.track)?.lessons.find((l) => l.id === id)?.title ?? id)
-                  .join(', '),
-              )}
-        </p>
-        <a className="btn btn-primary" href={status.current && status.unlocked ? href({ name: 'milestone', milestoneId: status.current.id }) : href({ name: 'project', projectId: project.id })}>
-          {status.current && status.unlocked ? m.continueWith(status.current.title) : m.backToProject}
+        <p className="lead">{m.milestoneLockedLong}</p>
+        <a className="btn btn-primary" href={status.current ? href({ name: 'milestone', milestoneId: status.current.id }) : href({ name: 'project', projectId: project.id })}>
+          {status.current ? m.continueWith(status.current.title) : m.backToProject}
         </a>
       </div>
     )

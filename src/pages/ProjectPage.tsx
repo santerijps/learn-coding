@@ -49,11 +49,9 @@ export function ProjectPage({ projectId }: { projectId: string }) {
                 {m.downloadFile(h.name)}
               </button>
             ))}
-            {status.unlocked ? (
-              <button className="btn btn-ghost" onClick={() => downloadText(project.file, downloadableFile(project, progress))}>
-                {m.projectDownload}
-              </button>
-            ) : null}
+            <button className="btn btn-ghost" onClick={() => downloadText(project.file, downloadableFile(project, progress))}>
+              {m.projectDownload}
+            </button>
           </div>
         </section>
         <section className="project-box">
@@ -64,22 +62,10 @@ export function ProjectPage({ projectId }: { projectId: string }) {
                 {m.projectNeedSetup} (<a href={href({ name: 'lesson', lessonId: setupLesson.id })}>{setupLesson.title}</a>)
               </li>
             ) : null}
-            {project.requires.map((id) => {
-              const lesson = track.lessons.find((l) => l.id === id)
-              const done = !!progress.lessons[id]
-              return (
-                <li key={id} className={done ? 'is-done' : undefined}>
-                  {done ? <span aria-hidden="true">✓ </span> : null}
-                  <a href={href({ name: 'lesson', lessonId: id })}>{lesson?.title ?? id}</a>
-                  {done ? <span className="visually-hidden"> ({m.lessonDone})</span> : null}
-                </li>
-              )
-            })}
+            <li>{m.projectNeedEditor}</li>
           </ul>
         </section>
       </div>
-
-      {!status.unlocked ? <p className="feedback feedback-wrong">{m.projectLockedLong}</p> : null}
 
       <div className="project-progress">
         <span>{m.milestonesDone(status.done, total)}</span>
@@ -106,7 +92,7 @@ export function ProjectPage({ projectId }: { projectId: string }) {
               </span>
             </>
           )
-          const open = status.unlocked && state !== 'locked'
+          const open = state !== 'locked'
           return (
             <li key={ms.id}>
               {open ? (

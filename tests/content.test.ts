@@ -58,7 +58,6 @@ describe('languages', () => {
       courses[l].projects.map((p) => ({
         track: p.track,
         id: p.id,
-        requires: p.requires,
         helpers: p.helpers.length,
         milestones: p.milestones.map((ms) => `${ms.id}:${ms.card?.check ?? '-'}:${ms.input.length}:${ms.checklist.length}`),
       }))

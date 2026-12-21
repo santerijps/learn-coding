@@ -4,7 +4,7 @@ import { cardSchema, type DeckCard, type Track, type TrackId } from './schema'
 /**
  * Projects: one real program built over about two weeks, in milestones of 20–40 minutes. Each
  * milestone's function is written and tested in the app like a card, then added to a file on the
- * learner's own computer and run there with Node. Projects live in
+ * learner's own computer and run there with Node. A project can be started at any time. Projects live in
  * src/content/<locale>/projects/<track>/NN-slug.yaml and, like bonus exercises, never enter the
  * review schedule.
  */
@@ -40,8 +40,6 @@ export const projectSchema = z.strictObject({
   summary: z.string().min(1),
   /** Block markdown, shown at the top of the project page. */
   intro: z.string().min(1),
-  /** Lessons that must be completed before the project opens. */
-  requires: z.array(z.string().min(1)).min(1),
   /** The file the learner writes. */
   file: fileName,
   /** Ready-made files the learner downloads and doesn't need to understand yet. */
@@ -83,7 +81,6 @@ export function buildProjects(sources: ProjectSource[], tracks: Track[], claim: 
       const p = result.data
       claim(p.id, src.track)
       if (!p.id.startsWith(`${track.id}-project-`)) throw new Error(`${p.id}: project ids start with ${track.id}-project-`)
-      for (const r of p.requires) if (!track.lessons.some((l) => l.id === r)) throw new Error(`${p.id}: unknown lesson "${r}"`)
       let file = ''
       const milestones = p.milestones.map((ms, index): Milestone => {
         claim(ms.id, p.id)

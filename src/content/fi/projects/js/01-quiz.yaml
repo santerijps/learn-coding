@@ -10,8 +10,7 @@ intro: |
   - **Lisää se tiedostoosi:** sovellus näyttää tarkalleen, mitä tiedostoon `visa.mjs` muutetaan.
   - **Aja se omalla koneellasi:** aja `node visa.mjs` ja vertaa tulosta siihen, mitä sovellus näyttää.
 
-  Ohjelma toimii ensimmäisestä päivästä lähtien ja kasvaa joka päivä vähän. Tarvitset vain sitä, minkä jo osaat: muuttujia, merkkijonoja, ehtolauseita, funktioita, listoja ja silmukoita. Ne muutamat uudet asiat selitetään sitten, kun niitä tarvitaan.
-requires: [js-funktiot, js-taulukot, js-silmukat]
+  Ohjelma toimii ensimmäisestä päivästä lähtien ja kasvaa joka päivä vähän. Siinä käytetään muuttujia, merkkijonoja, ehtolauseita, funktioita, listoja ja silmukoita. Voit aloittaa heti: jos jokin niistä on uusi, sitä käsittelevä oppitunti auttaa, ja muutamat muut uudet asiat selitetään sitten, kun niitä tarvitaan.
 file: visa.mjs
 helpers:
   - name: kysy.mjs

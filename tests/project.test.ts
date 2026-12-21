@@ -2,12 +2,11 @@ import { describe, expect, test } from 'bun:test'
 import { courses } from '../src/content'
 import { learnerFile, milestoneStates } from '../src/content/project'
 import { downloadableFile, projectStatus } from '../src/session/project'
-import { emptyProgress, updateMilestone, type Progress } from '../src/storage/progress'
+import { emptyProgress, updateMilestone } from '../src/storage/progress'
 
 const project = courses.en.projectById.get('js-project-quiz')!
 const [first, second, third] = project.milestones
 
-const withLessons = (p: Progress): Progress => ({ ...p, lessons: Object.fromEntries(project.requires.map((id) => [id, '2026-12-01'])) })
 
 describe('projects', () => {
   test('milestones open one at a time', () => {
@@ -15,14 +14,12 @@ describe('projects', () => {
     expect(milestoneStates(project, (id) => id === first!.id).slice(0, 3)).toEqual(['done', 'open', 'locked'])
   })
 
-  test('a project opens once its required lessons are completed', () => {
-    expect(projectStatus(project, emptyProgress()).unlocked).toBe(false)
-    const status = projectStatus(project, withLessons(emptyProgress()))
-    expect(status).toMatchObject({ unlocked: true, done: 0, current: { id: first!.id } })
+  test('a project can be started right away, without completed lessons', () => {
+    expect(projectStatus(project, emptyProgress())).toMatchObject({ done: 0, current: { id: first!.id } })
   })
 
   test('a milestone is done once it ran on the learner’s machine', () => {
-    let p = withLessons(emptyProgress())
+    let p = emptyProgress()
     p = { ...p, projects: updateMilestone(p.projects, first!.id, { code: 'x', passed: 'now' }) }
     expect(projectStatus(project, p).done).toBe(0)
     p = { ...p, projects: updateMilestone(p.projects, first!.id, { done: 'now' }) }
@@ -48,7 +45,7 @@ describe('projects', () => {
   })
 
   test('the downloaded file goes as far as the learner has got', () => {
-    let p = withLessons(emptyProgress())
+    let p = emptyProgress()
     expect(downloadableFile(project, p)).toBe(first!.file)
     p = { ...p, projects: updateMilestone(p.projects, second!.id, { code: second!.card!.solution, passed: 'now' }) }
     expect(downloadableFile(project, p)).toBe(second!.file)
