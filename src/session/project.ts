@@ -2,8 +2,6 @@ import { learnerFile, milestoneStates, type Milestone, type MilestoneState, type
 import type { Progress } from '../storage/progress'
 
 export type ProjectStatus = {
-  /** All the required lessons are completed. */
-  unlocked: boolean
   states: MilestoneState[]
   done: number
   /** The milestone to work on next, or undefined when the project is finished. */
@@ -14,7 +12,6 @@ export function projectStatus(project: Project, progress: Progress): ProjectStat
   const states = milestoneStates(project, (id) => !!progress.projects[id]?.done)
   const open = states.indexOf('open')
   return {
-    unlocked: project.requires.every((id) => !!progress.lessons[id]),
     states,
     done: states.filter((s) => s === 'done').length,
     current: open >= 0 ? project.milestones[open] : undefined,

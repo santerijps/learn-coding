@@ -10,8 +10,7 @@ intro: |
   - **Add it to your file:** the app shows exactly what to change in `quiz.mjs`.
   - **Run it on your machine:** run `node quiz.mjs` and compare with what the app shows.
 
-  The program runs from the first day and grows a little every day. You only need what you already know: variables, strings, conditionals, functions, lists and loops. The few new things are explained when you need them.
-requires: [js-funktiot, js-taulukot, js-silmukat]
+  The program runs from the first day and grows a little every day. It uses variables, strings, conditionals, functions, lists and loops. You can start right away: if something is new to you, the lesson on it helps, and the few extra things are explained when you need them.
 file: quiz.mjs
 helpers:
   - name: ask.mjs
